@@ -218,6 +218,7 @@ def run_solve_task(
     aux_lm: Optional[LMCallable] = None,
     use_confirmatory_agent: bool = True,
     max_agent_turns: int = 15,
+    on_progress: Optional[Callable[[Dict[str, Any]], None]] = None,
 ) -> Dict[str, Any]:
     """Orchestrate the full workflow-first pipeline strictly from SolverTaskInput."""
     from dealroom_harness.data import load_vdr_corpus
@@ -229,21 +230,29 @@ def run_solve_task(
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    def _emit(stage: str, status: str, detail: str = "", duration_ms: float = 0.0) -> None:
+        if on_progress is not None:
+            try:
+                on_progress({"stage": stage, "status": status, "detail": detail, "duration_ms": round(duration_ms, 1)})
+            except Exception:
+                pass
+
     # 1. Turn-0 Data Room Manifest
     import time as _time
     stage_events: List[Dict[str, Any]] = []
+    _emit("manifest", "running", "Loading Turn-0 Data Room Manifest...")
     t_st = _time.perf_counter()
     manifest = get_room_manifest(task_input.documents_dir)
-    stage_events.append({
-        "stage": "manifest",
-        "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
-        "detail": f"Loaded Turn-0 manifest ({manifest.get('file_count', 0)} files, {manifest.get('estimated_tokens', 0)} tokens, mode={manifest.get('mode')})",
-    })
+    _d_ms = (_time.perf_counter() - t_st) * 1000.0
+    _m_det = f"Loaded Turn-0 manifest ({manifest.get('file_count', 0)} files, {manifest.get('estimated_tokens', 0)} tokens, mode={manifest.get('mode')})"
+    stage_events.append({"stage": "manifest", "duration_ms": _d_ms, "detail": _m_det})
+    _emit("manifest", "done", _m_det, _d_ms)
 
     # 2. Load corpus and open/build persistent SQLite BM25 index (fast cache reuse on large VDRs)
     import os as _os_idx
     from dealroom_harness.pipelines.room_index import build_or_open_vdr_index
 
+    _emit("room_index", "running", "Opening/building persistent SQLite BM25 index...")
     t_st = _time.perf_counter()
     use_sqlite_idx = _os_idx.environ.get("DEALROOM_USE_SQLITE_INDEX", "1").strip().lower() not in (
         "0",
@@ -260,13 +269,12 @@ def run_solve_task(
         room_index = run_build_room_index(docs)
         idx_detail = f"Indexed {len(docs)} documents in memory for BM25 search & read_doc"
     docs_by_id: Dict[str, DocRecord] = {d.doc_id: d for d in docs}
-    stage_events.append({
-        "stage": "room_index",
-        "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
-        "detail": idx_detail,
-    })
+    _d_ms = (_time.perf_counter() - t_st) * 1000.0
+    stage_events.append({"stage": "room_index", "duration_ms": _d_ms, "detail": idx_detail})
+    _emit("room_index", "done", idx_detail, _d_ms)
 
     # 3. Pipeline 2: Anchor Digest -> DealBaselineCard
+    _emit("anchor_digest", "running", "Extracting Deal Baseline Card from anchor documents...")
     t_st = _time.perf_counter()
     baseline = run_anchor_digest(
         docs,
@@ -274,11 +282,10 @@ def run_solve_task(
         helper_lm,
         task_instructions=task_input.instructions,
     )
-    stage_events.append({
-        "stage": "anchor_digest",
-        "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
-        "detail": f"Deal={baseline.deal_name or task_input.title} | Buyer={baseline.buyer} | Target={baseline.target} | EV={baseline.enterprise_value}",
-    })
+    _d_ms = (_time.perf_counter() - t_st) * 1000.0
+    _a_det = f"Deal={baseline.deal_name or task_input.title} | Buyer={baseline.buyer} | Target={baseline.target} | EV={baseline.enterprise_value}"
+    stage_events.append({"stage": "anchor_digest", "duration_ms": _d_ms, "detail": _a_det})
+    _emit("anchor_digest", "done", _a_det, _d_ms)
 
     # 4. Strategy Router -> select flat_exhaustive vs. beam_search vs. mcts vs. hybrid_beam_mcts
     from concurrent.futures import ThreadPoolExecutor
@@ -312,6 +319,8 @@ def run_solve_task(
         "duration_ms": 0.0,
         "detail": router_detail,
     })
+    _emit("strategy_router", "done", router_detail, 0.0)
+    _emit(chosen_strategy, "running", f"Running {chosen_strategy} exploration...")
 
     triage_cards: List[TriageCard] = []
     findings: List[FindingRecord] = []
@@ -328,7 +337,7 @@ def run_solve_task(
 
         # Pipeline 4: Cross-Document QA -> initial Findings
         t_st = _time.perf_counter()
-        qa_cap = None if _os.environ.get("DEALROOM_MAX_QA_QUESTIONS", "").strip() else (40 if len(docs) <= 50 else 60)
+        qa_cap = None if _os.environ.get("DEALROOM_MAX_QA_QUESTIONS", "").strip() else (55 if len(docs) <= 50 else 60)
         questions = build_verification_questions(baseline, triage_cards, manifest, max_questions=qa_cap)
 
         def _run_qa(q: str) -> FindingRecord:
@@ -446,6 +455,10 @@ def run_solve_task(
             "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
             "detail": f"Hybrid: Beam({beam_res.beams_evaluated}) + MCTS({mcts_res.rollouts_completed}) -> {len(findings)} findings",
         })
+
+    _emit(chosen_strategy, "done", f"{chosen_strategy} complete -> {len(findings)} findings")
+    if use_confirmatory_agent:
+        _emit("part2_agent", "running", "Running Part 2 confirmatory agent...")
 
     final_findings = list(findings)
     transcript: List[Dict[str, Any]] = []

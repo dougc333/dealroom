@@ -228,6 +228,7 @@ def evaluate_task(
     aux_lm: Optional[LMCallable] = None,
     judge_lm: Optional[LMCallable] = None,
     skip_judge: bool = False,
+    on_progress: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """Run solver (or baseline stub), deterministic checks, and rubric judge; save record.json."""
     started = time.time()
@@ -260,6 +261,7 @@ def evaluate_task(
             aux_lm=aux_lm,
             use_confirmatory_agent=use_agent,
             max_agent_turns=max_agent_turns,
+            on_progress=on_progress,
         )
         written_files = dict(solve_res.get("written_files") or {})
         transcript = list(solve_res.get("transcript") or [])
@@ -267,16 +269,38 @@ def evaluate_task(
             "triage_count": solve_res.get("triage_count", 0),
             "findings_count": solve_res.get("findings_count", 0),
         }
+        if on_progress is not None and use_agent:
+            try:
+                on_progress({"stage": "part2_agent", "status": "done", "detail": f"Deliverables compiled ({len(written_files)} files)"})
+            except Exception:
+                pass
 
     checks: List[CheckResult] = run_deliverable_checks(
         solver_input,
         written_files,
         transcript=transcript,
     )
+    if on_progress is not None:
+        try:
+            on_progress({
+                "stage": "checks",
+                "status": "done",
+                "detail": f"Deterministic checks: {sum(1 for c in checks if c.passed)}/{len(checks)} passed",
+                "checks": [asdict(c) for c in checks],
+                "checks_passed": sum(1 for c in checks if c.passed),
+                "checks_total": len(checks),
+            })
+        except Exception:
+            pass
 
     verdicts: List[CriterionVerdict] = []
     summary: Dict[str, Any] = summarize_verdicts([])
     if not skip_judge:
+        if on_progress is not None:
+            try:
+                on_progress({"stage": "judge", "status": "running", "detail": f"Judging rubric criteria (slice={eval_slice or 'all'})..."})
+            except Exception:
+                pass
         if judge_lm is None:
             from dealroom_harness.llm import LM
 
@@ -288,6 +312,15 @@ def evaluate_task(
             eval_slice=eval_slice,
         )
         summary = summarize_verdicts(verdicts)
+        if on_progress is not None:
+            try:
+                on_progress({
+                    "stage": "judge",
+                    "status": "done",
+                    "detail": f"Rubric score: {summary.get('passed', 0)}/{summary.get('total', 0)}",
+                })
+            except Exception:
+                pass
 
     elapsed = round(time.time() - started, 2)
     new_usd = round(max(0.0, _ledger_total() - cost_before), 6)

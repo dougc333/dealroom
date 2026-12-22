@@ -141,6 +141,7 @@ def _start_eval_run(
     eval_slice: Optional[int] = 10,
     use_agent: bool = True,
     skip_judge: bool = False,
+    strategy: Optional[str] = None,
 ) -> Dict[str, Any]:
     tj = _find_task_json(slug)
     if not tj:
@@ -158,6 +159,8 @@ def _start_eval_run(
         "eval_slice": eval_slice,
         "started_at": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "elapsed_seconds": 0.0,
+        "current_stage": "starting",
+        "stages": [],
         "checks_passed": 0,
         "checks_total": 0,
         "summary": {},
@@ -168,7 +171,44 @@ def _start_eval_run(
     with _EVAL_LOCK:
         _ACTIVE_EVALS[rid] = state
 
+    def _on_progress(ev: Dict[str, Any]) -> None:
+        stage_name = str(ev.get("stage") or "")
+        st_status = str(ev.get("status") or "running")
+        detail = str(ev.get("detail") or "")
+        with _EVAL_LOCK:
+            cur = _ACTIVE_EVALS.get(rid)
+            if not cur:
+                return
+            cur["elapsed_seconds"] = round(time.time() - t0, 1)
+            if stage_name:
+                cur["current_stage"] = f"{stage_name}: {detail}" if detail else stage_name
+                stages = list(cur.get("stages") or [])
+                found = False
+                for s in stages:
+                    if s.get("stage") == stage_name:
+                        s["status"] = st_status
+                        s["detail"] = detail
+                        if ev.get("duration_ms"):
+                            s["duration_ms"] = ev["duration_ms"]
+                        found = True
+                        break
+                if not found:
+                    stages.append({
+                        "stage": stage_name,
+                        "status": st_status,
+                        "detail": detail,
+                        "duration_ms": ev.get("duration_ms", 0.0),
+                    })
+                cur["stages"] = stages
+            if "checks" in ev:
+                cur["checks"] = ev["checks"]
+                cur["checks_passed"] = ev.get("checks_passed", 0)
+                cur["checks_total"] = ev.get("checks_total", 0)
+
     def _runner() -> None:
+        prev_strat = os.environ.get("DEALROOM_STRATEGY")
+        if strategy:
+            os.environ["DEALROOM_STRATEGY"] = strategy
         try:
             rec = evaluate_task(
                 tj,
@@ -176,9 +216,11 @@ def _start_eval_run(
                 eval_slice=eval_slice if (eval_slice and eval_slice > 0) else None,
                 use_agent=use_agent,
                 skip_judge=skip_judge,
+                on_progress=_on_progress,
             )
             with _EVAL_LOCK:
-                _ACTIVE_EVALS[rid] = {**rec, "status": "completed"}
+                prev_stages = list((_ACTIVE_EVALS.get(rid) or {}).get("stages") or [])
+                _ACTIVE_EVALS[rid] = {**rec, "status": "completed", "stages": prev_stages, "current_stage": "completed"}
         except Exception as exc:
             with _EVAL_LOCK:
                 st = _ACTIVE_EVALS.get(rid, {})
@@ -186,6 +228,12 @@ def _start_eval_run(
                 st["error"] = f"{type(exc).__name__}: {exc}"
                 st["elapsed_seconds"] = round(time.time() - t0, 2)
                 _ACTIVE_EVALS[rid] = st
+        finally:
+            if strategy:
+                if prev_strat is None:
+                    os.environ.pop("DEALROOM_STRATEGY", None)
+                else:
+                    os.environ["DEALROOM_STRATEGY"] = prev_strat
 
     threading.Thread(target=_runner, daemon=True).start()
     return {**state, "recent_ledger": _read_recent_ledger(12)}
@@ -933,7 +981,14 @@ class TasksHandler(BaseHTTPRequestHandler):
                 eval_slice = int(raw_slice) if raw_slice not in (None, "", 0, "0") else None
                 use_agent = bool(body.get("use_agent", True))
                 skip_judge = bool(body.get("skip_judge", False))
-                st = _start_eval_run(slug, eval_slice=eval_slice, use_agent=use_agent, skip_judge=skip_judge)
+                strategy = str(body.get("strategy") or "").strip() or None
+                st = _start_eval_run(
+                    slug,
+                    eval_slice=eval_slice,
+                    use_agent=use_agent,
+                    skip_judge=skip_judge,
+                    strategy=strategy,
+                )
                 self._send_json(HTTPStatus.ACCEPTED, st)
                 return
 

@@ -255,7 +255,7 @@ def triage_document(
         if not windows:
             return []
     else:
-        windows = _split_windows(doc.text)
+        windows = _split_windows(doc.text, max_windows=12)
 
     base_txt = _baseline_summary(baseline)
     sys_prompt = _TRIAGE_SYSTEM_PROMPT + ("\n/no_think" if _triage_no_think_enabled() else "")

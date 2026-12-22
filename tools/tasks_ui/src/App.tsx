@@ -213,6 +213,8 @@ interface EvalRunRecord {
   checks?: Array<{ name: string; passed: boolean; detail: string }>
   new_usd?: number
   elapsed_seconds?: number
+  current_stage?: string
+  stages?: Array<{ stage: string; status: string; detail: string; duration_ms?: number }>
   error?: string
   recent_ledger?: LedgerEntry[]
 }
@@ -1102,21 +1104,50 @@ export default function App() {
                     )}
 
                     {activeEval && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, fontSize: 12, color: '#cbd5e1', alignItems: 'center' }}>
-                        <span className={`badge ${activeEval.status === 'completed' ? 'small' : activeEval.status === 'failed' ? 'err' : 'accent'}`}>
-                          {activeEval.status}
-                        </span>
-                        <span>Checks: <strong>{activeEval.checks_passed}/{activeEval.checks_total}</strong></span>
-                        {activeEval.summary?.total ? (
-                          <span>
-                            Rubric Score: <strong style={{ color: '#34d399' }}>{activeEval.summary.passed}/{activeEval.summary.total}</strong>
-                            {activeEval.summary.issue_recall ? ` (Issues ${activeEval.summary.issue_recall.passed}/${activeEval.summary.issue_recall.total})` : ''}
-                            {activeEval.summary.distractor_precision ? ` (Distractors ${activeEval.summary.distractor_precision.passed}/${activeEval.summary.distractor_precision.total})` : ''}
+                      <>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, fontSize: 12, color: '#cbd5e1', alignItems: 'center' }}>
+                          <span className={`badge ${activeEval.status === 'completed' ? 'small' : activeEval.status === 'failed' ? 'err' : 'accent'}`}>
+                            {activeEval.status}
                           </span>
-                        ) : null}
-                        {activeEval.elapsed_seconds ? <span>Time: <strong>{activeEval.elapsed_seconds}s</strong></span> : null}
-                        {activeEval.error ? <span style={{ color: '#f87171' }}>{activeEval.error}</span> : null}
-                      </div>
+                          <span>Checks: <strong>{activeEval.checks_passed}/{activeEval.checks_total}</strong></span>
+                          {activeEval.summary?.total ? (
+                            <span>
+                              Rubric Score: <strong style={{ color: '#34d399' }}>{activeEval.summary.passed}/{activeEval.summary.total}</strong>
+                              {activeEval.summary.issue_recall ? ` (Issues ${activeEval.summary.issue_recall.passed}/${activeEval.summary.issue_recall.total})` : ''}
+                              {activeEval.summary.distractor_precision ? ` (Distractors ${activeEval.summary.distractor_precision.passed}/${activeEval.summary.distractor_precision.total})` : ''}
+                            </span>
+                          ) : null}
+                          {activeEval.elapsed_seconds ? <span>Time: <strong>{activeEval.elapsed_seconds}s</strong></span> : null}
+                          {activeEval.error ? <span style={{ color: '#f87171' }}>{activeEval.error}</span> : null}
+                        </div>
+                        {activeEval.stages && activeEval.stages.length > 0 && (
+                          <div style={{ marginTop: 10, padding: '8px 10px', background: '#0b0f17', border: '1px solid #1e293b', borderRadius: 6 }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                              {activeEval.stages.map((st, idx) => (
+                                <span
+                                  key={`${st.stage}-${idx}`}
+                                  title={st.detail}
+                                  style={{
+                                    fontSize: 11,
+                                    padding: '2px 8px',
+                                    borderRadius: 999,
+                                    border: `1px solid ${st.status === 'done' ? '#14532d' : '#1d4ed8'}`,
+                                    background: st.status === 'done' ? '#052e16' : '#172554',
+                                    color: st.status === 'done' ? '#86efac' : '#93c5fd',
+                                  }}
+                                >
+                                  {st.status === 'done' ? '✓' : '⟳'} {st.stage}
+                                </span>
+                              ))}
+                            </div>
+                            {activeEval.current_stage && activeEval.status === 'running' && (
+                              <div style={{ marginTop: 6, fontSize: 11, color: '#94a3b8' }}>
+                                {activeEval.current_stage}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
 
