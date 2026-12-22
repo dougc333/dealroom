@@ -172,6 +172,34 @@ def build_anchor_digest(
         )
 
     data = _extract_json_object(raw)
+    if data is None and hasattr(lm, "with_reasoning_effort"):
+        # Retry once with reasoning disabled so reasoning models (e.g. Fireworks deepseek-v4p1-flash)
+        # do not exhaust max_tokens on internal thinking before emitting the baseline JSON.
+        try:
+            retry_lm = lm.with_reasoning_effort("none")
+            retry_messages: List[Message] = [
+                {
+                    "role": "system",
+                    "content": _ANCHOR_SYSTEM_PROMPT
+                    + "\nRespond immediately with ONLY the raw JSON object (no preamble, no markdown).\n/no_think",
+                },
+                messages[1],
+            ]
+            retry_raw = retry_lm(retry_messages)
+            retry_data = _extract_json_object(retry_raw)
+            if retry_data is not None:
+                data = retry_data
+                raw = retry_raw
+                truncated = False
+        except OutputTruncated as exc:
+            retry_data = _extract_json_object(exc.text or "")
+            if retry_data is not None:
+                data = retry_data
+                raw = exc.text or ""
+                truncated = False
+        except Exception:
+            pass
+
     if data is None:
         fallback = (raw or "").strip()[:1200]
         if truncated and fallback:
