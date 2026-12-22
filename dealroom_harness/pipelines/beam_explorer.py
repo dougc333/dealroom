@@ -362,31 +362,79 @@ class BeamExplorer:
                 )
             )
 
-        # 3. Fallback BM25 probes if no triage cards / claims were provided
-        if not candidates:
-            try:
-                hits = self.search_fn("discrepancy overstatement violation change of control liability", k=self.config.beam_width)
-            except TypeError:
-                hits = self.search_fn("discrepancy overstatement violation change of control liability")
-            for h in hits:
-                q = f"Investigate potential red flags in {h['doc_id']} (line {h['start_line']}) and cross-check governing deal terms."
-                if q.lower() in self._seen_questions:
-                    continue
-                self._seen_questions.add(q.lower())
-                fld = _top_folder(h["doc_id"])
-                candidates.append(
-                    BeamState(
-                        beam_id=self._new_beam_id(0),
-                        parent_id=None,
-                        depth=0,
-                        title=f"Audit {h['doc_id']}",
-                        question=q,
-                        folder=None if fld == "root" else fld,
-                        risk_category="Other",
-                        prior=0.50,
-                        cumulative_score=0.50,
+        # 3. Folder-scoped BM25 probes when no triage cards were provided (fast zero-triage mode)
+        if not actionable:
+            folder_queries = [
+                ("financ", "adjusted EBITDA OIBDA bridge add-back overstatement trial balance reserve accrual"),
+                ("account", "adjusted EBITDA OIBDA bridge add-back overstatement trial balance reserve accrual"),
+                ("transact", "success fee engagement letter retention pool change of control escrow holdback"),
+                ("commerc", "change of control anti-assignment consent termination notice renewal"),
+                ("litig", "litigation complaint damages demand settlement reserve accrual uncapped"),
+                ("legal", "litigation complaint damages demand settlement reserve accrual uncapped"),
+                ("regulat", "notice of violation permit untransferred penalty enforcement inquiry"),
+                ("tax", "tax audit deficiency nexus unreserved liability indemnity"),
+                ("insur", "key exclusion gradual contamination tail policy coverage gap"),
+                ("employ", "retention pool severance change of control union NLRB ERISA"),
+                ("labor", "retention pool severance change of control union NLRB ERISA"),
+                ("ip", "open source license infringement ownership assignment dispute"),
+                ("tech", "open source license infringement ownership assignment dispute"),
+            ]
+            top_folders = sorted({_top_folder(did) for did in self.docs_by_id})
+            probed_folders = [f for f in top_folders if f != "root"] or ["root"]
+
+            for fld in probed_folders:
+                fld_low = fld.lower()
+                q_terms = "discrepancy overstatement violation change of control unaccrued liability"
+                cat = "Other"
+                prior = 0.60
+                for key, terms in folder_queries:
+                    if key in fld_low:
+                        q_terms = terms
+                        prior = 0.85 if key in ("financ", "account", "transact") else 0.72
+                        if key in ("financ", "account"):
+                            cat = "Financial/Valuation"
+                        elif key in ("litig", "legal"):
+                            cat = "Litigation"
+                        elif key in ("commerc", "transact"):
+                            cat = "Contractual/Commercial"
+                        elif key == "regulat":
+                            cat = "Environmental/Regulatory"
+                        elif key == "tax":
+                            cat = "Tax"
+                        elif key == "insur":
+                            cat = "Insurance"
+                        elif key in ("employ", "labor"):
+                            cat = "Employment/Labor"
+                        elif key in ("ip", "tech"):
+                            cat = "IP/Technology"
+                        break
+                try:
+                    hits = self.search_fn(q_terms, k=3, folder=None if fld == "root" else fld)
+                except TypeError:
+                    hits = self.search_fn(q_terms, k=3)
+                for h in hits[:2]:
+                    q = (
+                        f"Audit {h['doc_id']} (around line {h['start_line']}) in folder '{fld}' for "
+                        f"material financial discrepancies, unaccrued liabilities, overstatements, or "
+                        f"contractual/regulatory red flags, and cross-check against governing deal terms "
+                        f"and trial balances."
                     )
-                )
+                    if q.lower() in self._seen_questions:
+                        continue
+                    self._seen_questions.add(q.lower())
+                    candidates.append(
+                        BeamState(
+                            beam_id=self._new_beam_id(0),
+                            parent_id=None,
+                            depth=0,
+                            title=f"{fld}: {h['doc_id'].rsplit('/', 1)[-1]}"[:100],
+                            question=q,
+                            folder=None if fld == "root" else fld,
+                            risk_category=cat,
+                            prior=prior,
+                            cumulative_score=prior,
+                        )
+                    )
 
         return prune_diverse_beams(
             candidates,

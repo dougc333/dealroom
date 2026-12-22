@@ -280,20 +280,11 @@ def run_solve_task(
         "detail": f"Deal={baseline.deal_name or task_input.title} | Buyer={baseline.buyer} | Target={baseline.target} | EV={baseline.enterprise_value}",
     })
 
-    # 4. Pipeline 3: Document Triage -> TriageCards
-    t_st = _time.perf_counter()
-    triage_cards = run_doc_triage(docs, baseline, helper_lm)
-    stage_events.append({
-        "stage": "doc_triage",
-        "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
-        "detail": f"Extracted {len(triage_cards)} triage cards across {len(docs)} docs",
-    })
-
-    # 5. Pipeline 4: Cross-Document QA -> initial Findings
-    t_st = _time.perf_counter()
-    import os as _os_qa
-    qa_cap = None if _os_qa.environ.get("DEALROOM_MAX_QA_QUESTIONS", "").strip() else (40 if len(docs) <= 50 else 60)
-    questions = build_verification_questions(baseline, triage_cards, manifest, max_questions=qa_cap)
+    # 4. Strategy Router -> select flat_exhaustive vs. beam_search vs. mcts vs. hybrid_beam_mcts
+    from concurrent.futures import ThreadPoolExecutor
+    import os as _os
+    from dealroom_harness.llm import ScriptedLM as _ScriptedLM, _resolve_budget_usd
+    from dealroom_harness.pipelines.strategy_router import profile_vdr_corpus, recommend_strategy
 
     def _search_fn(query: str, k: int = 8, folder: Optional[str] = None) -> List[SearchResult]:
         return run_search_room(room_index, query, k=k, folder=folder)
@@ -301,39 +292,160 @@ def run_solve_task(
     def _read_fn(doc_id: str, start_line: int = 1) -> DocWindow:
         return run_read_doc(room_index, doc_id, start_line=start_line)
 
-    from concurrent.futures import ThreadPoolExecutor
-    import os as _os
-    from dealroom_harness.llm import ScriptedLM as _ScriptedLM
-
     baseline_brief = _format_baseline_brief(baseline)
     try:
         qa_workers = 1 if isinstance(helper_lm, _ScriptedLM) else max(1, int(_os.environ.get("DEALROOM_CONCURRENCY", "6")))
     except ValueError:
         qa_workers = 6
 
-    def _run_qa(q: str) -> FindingRecord:
-        return run_cross_doc_qa(
-            q,
-            _search_fn,
-            _read_fn,
-            docs_by_id,
-            helper_lm,
-            hop_budget=3,
-            baseline_context=baseline_brief,
+    explicit_strategy = _os.environ.get("DEALROOM_STRATEGY", "auto").strip().lower()
+    if explicit_strategy in ("flat_exhaustive", "beam_search", "mcts", "hybrid_beam_mcts"):
+        chosen_strategy = explicit_strategy
+        router_detail = f"Explicit DEALROOM_STRATEGY={chosen_strategy}"
+    else:
+        prof = profile_vdr_corpus(task_input.documents_dir)
+        rec = recommend_strategy(prof, budget_usd=_resolve_budget_usd(), concurrency=qa_workers)
+        chosen_strategy = rec.strategy
+        router_detail = f"Auto-routed to {chosen_strategy} (conf={rec.confidence:.2f}, docs={prof.doc_count}, gini={prof.folder_gini:.2f})"
+    stage_events.append({
+        "stage": "strategy_router",
+        "duration_ms": 0.0,
+        "detail": router_detail,
+    })
+
+    triage_cards: List[TriageCard] = []
+    findings: List[FindingRecord] = []
+
+    if chosen_strategy == "flat_exhaustive":
+        # Pipeline 3: Document Triage -> TriageCards
+        t_st = _time.perf_counter()
+        triage_cards = run_doc_triage(docs, baseline, helper_lm)
+        stage_events.append({
+            "stage": "doc_triage",
+            "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
+            "detail": f"Extracted {len(triage_cards)} triage cards across {len(docs)} docs",
+        })
+
+        # Pipeline 4: Cross-Document QA -> initial Findings
+        t_st = _time.perf_counter()
+        qa_cap = None if _os.environ.get("DEALROOM_MAX_QA_QUESTIONS", "").strip() else (40 if len(docs) <= 50 else 60)
+        questions = build_verification_questions(baseline, triage_cards, manifest, max_questions=qa_cap)
+
+        def _run_qa(q: str) -> FindingRecord:
+            return run_cross_doc_qa(
+                q,
+                _search_fn,
+                _read_fn,
+                docs_by_id,
+                helper_lm,
+                hop_budget=3,
+                baseline_context=baseline_brief,
+            )
+
+        if qa_workers <= 1 or len(questions) <= 1:
+            for q in questions:
+                findings.append(_run_qa(q))
+        else:
+            with ThreadPoolExecutor(max_workers=min(qa_workers, len(questions))) as pool:
+                findings = list(pool.map(_run_qa, questions))
+        stage_events.append({
+            "stage": "cross_doc_qa",
+            "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
+            "detail": f"Verified {len(questions)} cross-doc questions (workers={qa_workers}) -> {len(findings)} findings",
+        })
+    elif chosen_strategy == "beam_search":
+        from dealroom_harness.pipelines.beam_explorer import (
+            BeamConfig,
+            export_beam_trace,
+            run_beam_exploration,
         )
 
-    findings: List[FindingRecord] = []
-    if qa_workers <= 1 or len(questions) <= 1:
-        for q in questions:
-            findings.append(_run_qa(q))
-    else:
-        with ThreadPoolExecutor(max_workers=min(qa_workers, len(questions))) as pool:
-            findings = list(pool.map(_run_qa, questions))
-    stage_events.append({
-        "stage": "cross_doc_qa",
-        "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
-        "detail": f"Verified {len(questions)} cross-doc questions (workers={qa_workers}) -> {len(findings)} findings",
-    })
+        t_st = _time.perf_counter()
+        beam_cfg = BeamConfig.from_env(max_workers=qa_workers)
+        beam_res = run_beam_exploration(
+            baseline,
+            docs_by_id,
+            _search_fn,
+            _read_fn,
+            helper_lm,
+            triage_cards=triage_cards,
+            config=beam_cfg,
+            baseline_context=baseline_brief,
+        )
+        export_beam_trace(beam_res, out_path / "beam_trace.json")
+        findings = list(beam_res.findings)
+        stage_events.append({
+            "stage": "beam_search",
+            "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
+            "detail": f"Diverse Beam Search: {beam_res.beams_evaluated} beams across {beam_res.depths_completed} depths -> {len(findings)} findings",
+        })
+    elif chosen_strategy == "mcts":
+        from dealroom_harness.pipelines.mcts_explorer import (
+            MCTSConfig,
+            export_mcts_tree,
+            run_mcts_exploration,
+        )
+
+        t_st = _time.perf_counter()
+        mcts_cfg = MCTSConfig.from_env()
+        mcts_res = run_mcts_exploration(
+            baseline,
+            docs_by_id,
+            _search_fn,
+            _read_fn,
+            helper_lm,
+            triage_cards=triage_cards,
+            config=mcts_cfg,
+            baseline_context=baseline_brief,
+        )
+        export_mcts_tree(mcts_res, out_path / "mcts_tree.json")
+        findings = list(mcts_res.findings)
+        stage_events.append({
+            "stage": "mcts_exploration",
+            "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
+            "detail": f"MCTS: {mcts_res.rollouts_completed} rollouts across {len(mcts_res.nodes)} nodes -> {len(findings)} findings",
+        })
+    else:  # hybrid_beam_mcts
+        from dealroom_harness.pipelines.beam_explorer import (
+            BeamConfig,
+            export_beam_trace,
+            run_beam_exploration,
+        )
+        from dealroom_harness.pipelines.mcts_explorer import (
+            MCTSConfig,
+            export_mcts_tree,
+            run_mcts_exploration,
+        )
+
+        t_st = _time.perf_counter()
+        beam_res = run_beam_exploration(
+            baseline,
+            docs_by_id,
+            _search_fn,
+            _read_fn,
+            helper_lm,
+            triage_cards=triage_cards,
+            config=BeamConfig.from_env(max_depth=1, max_workers=qa_workers),
+            baseline_context=baseline_brief,
+        )
+        export_beam_trace(beam_res, out_path / "beam_trace.json")
+        mcts_res = run_mcts_exploration(
+            baseline,
+            docs_by_id,
+            _search_fn,
+            _read_fn,
+            helper_lm,
+            triage_cards=triage_cards,
+            config=MCTSConfig.from_env(),
+            baseline_context=baseline_brief,
+        )
+        export_mcts_tree(mcts_res, out_path / "mcts_tree.json")
+        findings = list(beam_res.findings) + list(mcts_res.findings)
+        stage_events.append({
+            "stage": "hybrid_beam_mcts",
+            "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
+            "detail": f"Hybrid: Beam({beam_res.beams_evaluated}) + MCTS({mcts_res.rollouts_completed}) -> {len(findings)} findings",
+        })
 
     final_findings = list(findings)
     transcript: List[Dict[str, Any]] = []
