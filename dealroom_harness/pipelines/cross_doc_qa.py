@@ -47,10 +47,10 @@ At each turn respond with ONLY ONE valid JSON object — choose one action:
    }
 
 Rules:
-- Cite ONLY doc_ids you actually retrieved via search or read in this session.
+- Cite ONLY exact verbatim doc_ids you actually retrieved via search or read in this session (in both `support_docs` and prose `summary` — NEVER invent, shorten, or abbreviate `.docx`/`.xlsx`/`.pdf` filenames).
 - Copy verbatim quotes exactly from retrieved text.
 - Cross-check governing LOI definitions (Net Debt, Transaction Expenses, Holdback/Survival) against debt prepayment premiums, change-of-control severance, and unreserved liabilities, and cross-check insurance exclusions against known environmental/litigation reports.
-- Sum ALL individual executive/contract dollar amounts (do not stop at the first two entries) and itemize individual EBITDA add-backs or customer concentration percentages when present.
+- Sum ALL individual executive/contract dollar amounts (do not stop at the first two entries), itemize individual EBITDA add-backs and top-10 customer concentration figures when present, and preserve exact case/docket numbers, statutory/FAR citations, prepayment premium percentages/amounts, asset age vs. useful life comparisons, and explicit Closing-condition recommendations.
 - Classify material issues (>$500K exposure, regulatory/permit violations, uninsured environmental liabilities, change-of-control triggers, omitted labor/ERISA compliance violations) as "Critical" or "High".
 - Mark harmless distractors (timely renewals, standard commercial TFC clauses, automatic copyright vesting, normal appraisals) as "cleared_non_issue" rather than red flags."""
 
@@ -360,14 +360,33 @@ def build_verification_questions(
         ),
     )
 
+    # On small rooms (<= 25 distinct docs with actionable cards), guarantee up to 2 top-scoring
+    # cards per distinct document FIRST so zero-dollar HR/regulatory/environmental red flags
+    # (e.g., NLRB petition, 401(k) safe harbor, stale Phase II ESA) are never crowded out by $M cards.
     prioritized_cards: List[TriageCard] = []
+    guaranteed_ids: Set[int] = set()
+    by_doc_all: Dict[str, List[TriageCard]] = {}
+    for card in actionable:
+        by_doc_all.setdefault(card.doc_id or "", []).append(card)
+    if 1 < len(by_doc_all) <= 25:
+        for d_key in sorted(by_doc_all.keys()):
+            by_doc_all[d_key].sort(key=lambda c: -scores[id(c)])
+        for pass_idx in range(2):
+            for d_key in sorted(by_doc_all.keys()):
+                if pass_idx < len(by_doc_all[d_key]):
+                    c = by_doc_all[d_key][pass_idx]
+                    prioritized_cards.append(c)
+                    guaranteed_ids.add(id(c))
+
     pos = 0
     while True:
         added_any = False
         for cat in cat_order:
             stream = ranked_cat_streams[cat]
             if pos < len(stream):
-                prioritized_cards.append(stream[pos])
+                c = stream[pos]
+                if id(c) not in guaranteed_ids:
+                    prioritized_cards.append(c)
                 added_any = True
         if not added_any:
             break

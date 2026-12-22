@@ -49,9 +49,9 @@ _DOLLAR_RE = re.compile(
 class BeamConfig:
     """Hyperparameters and guardrails for Diverse Beam Search VDR exploration."""
 
-    beam_width: int = 8
+    beam_width: int = 10
     max_depth: int = 3
-    branch_factor: int = 2
+    branch_factor: int = 1
     hop_budget: int = 2
     max_findings: int = 40
     diversity_penalty: float = 0.25
@@ -362,79 +362,110 @@ class BeamExplorer:
                 )
             )
 
-        # 3. Folder-scoped BM25 probes when no triage cards were provided (fast zero-triage mode)
+        # 3. Folder-scoped multi-angle BM25 probes when no triage cards were provided (fast zero-triage mode)
         if not actionable:
-            folder_queries = [
-                ("financ", "adjusted EBITDA OIBDA bridge add-back overstatement trial balance reserve accrual"),
-                ("account", "adjusted EBITDA OIBDA bridge add-back overstatement trial balance reserve accrual"),
-                ("transact", "success fee engagement letter retention pool change of control escrow holdback"),
-                ("commerc", "change of control anti-assignment consent termination notice renewal"),
-                ("litig", "litigation complaint damages demand settlement reserve accrual uncapped"),
-                ("legal", "litigation complaint damages demand settlement reserve accrual uncapped"),
-                ("regulat", "notice of violation permit untransferred penalty enforcement inquiry"),
-                ("tax", "tax audit deficiency nexus unreserved liability indemnity"),
-                ("insur", "key exclusion gradual contamination tail policy coverage gap"),
-                ("employ", "retention pool severance change of control union NLRB ERISA"),
-                ("labor", "retention pool severance change of control union NLRB ERISA"),
-                ("ip", "open source license infringement ownership assignment dispute"),
-                ("tech", "open source license infringement ownership assignment dispute"),
-            ]
+            folder_query_angles: Dict[str, List[Tuple[str, str, float]]] = {
+                "financ": [
+                    ("adjusted EBITDA OIBDA bridge overstatement normalization add-back", "Financial/Valuation", 0.95),
+                    ("trial balance accrued reserve contingency legal settlement fee", "Financial/Valuation", 0.92),
+                    ("KPI paid subscribers revenue recognition deferred churn redemption", "Financial/Valuation", 0.88),
+                    ("retention pool severance change of control transaction expense", "Financial/Valuation", 0.88),
+                ],
+                "account": [
+                    ("adjusted EBITDA OIBDA bridge overstatement normalization add-back", "Financial/Valuation", 0.95),
+                    ("trial balance accrued reserve contingency legal settlement fee", "Financial/Valuation", 0.92),
+                ],
+                "transact": [
+                    ("success fee engagement letter advisor contingent fee add-back", "Contractual/Commercial", 0.92),
+                    ("merger agreement indemnity cap escrow holdback net debt definition", "Contractual/Commercial", 0.88),
+                ],
+                "commerc": [
+                    ("change of control anti-assignment consent termination notice renewal", "Contractual/Commercial", 0.85),
+                    ("customer redemption refund pricing credit rebate dispute", "Contractual/Commercial", 0.82),
+                ],
+                "litig": [
+                    ("litigation complaint damages demand settlement reserve accrual uncapped", "Litigation", 0.85),
+                ],
+                "legal": [
+                    ("litigation complaint damages demand settlement reserve accrual uncapped", "Litigation", 0.85),
+                ],
+                "regulat": [
+                    ("notice of violation permit untransferred penalty enforcement inquiry", "Environmental/Regulatory", 0.82),
+                ],
+                "tax": [
+                    ("tax audit deficiency nexus unreserved liability indemnity", "Tax", 0.78),
+                ],
+                "insur": [
+                    ("key exclusion gradual contamination tail policy coverage gap", "Insurance", 0.78),
+                ],
+                "employ": [
+                    ("retention pool severance change of control union NLRB ERISA", "Employment/Labor", 0.84),
+                ],
+                "labor": [
+                    ("retention pool severance change of control union NLRB ERISA", "Employment/Labor", 0.84),
+                ],
+                "ip": [
+                    ("open source license infringement ownership assignment dispute", "IP/Technology", 0.75),
+                ],
+                "tech": [
+                    ("open source license infringement ownership assignment dispute", "IP/Technology", 0.75),
+                ],
+            }
             top_folders = sorted({_top_folder(did) for did in self.docs_by_id})
             probed_folders = [f for f in top_folders if f != "root"] or ["root"]
 
             for fld in probed_folders:
                 fld_low = fld.lower()
-                q_terms = "discrepancy overstatement violation change of control unaccrued liability"
-                cat = "Other"
-                prior = 0.60
-                for key, terms in folder_queries:
+                angles: List[Tuple[str, str, float]] = []
+                for key, key_angles in folder_query_angles.items():
                     if key in fld_low:
-                        q_terms = terms
-                        prior = 0.85 if key in ("financ", "account", "transact") else 0.72
-                        if key in ("financ", "account"):
-                            cat = "Financial/Valuation"
-                        elif key in ("litig", "legal"):
-                            cat = "Litigation"
-                        elif key in ("commerc", "transact"):
-                            cat = "Contractual/Commercial"
-                        elif key == "regulat":
-                            cat = "Environmental/Regulatory"
-                        elif key == "tax":
-                            cat = "Tax"
-                        elif key == "insur":
-                            cat = "Insurance"
-                        elif key in ("employ", "labor"):
-                            cat = "Employment/Labor"
-                        elif key in ("ip", "tech"):
-                            cat = "IP/Technology"
+                        angles = key_angles
                         break
-                try:
-                    hits = self.search_fn(q_terms, k=3, folder=None if fld == "root" else fld)
-                except TypeError:
-                    hits = self.search_fn(q_terms, k=3)
-                for h in hits[:2]:
-                    q = (
-                        f"Audit {h['doc_id']} (around line {h['start_line']}) in folder '{fld}' for "
-                        f"material financial discrepancies, unaccrued liabilities, overstatements, or "
-                        f"contractual/regulatory red flags, and cross-check against governing deal terms "
-                        f"and trial balances."
-                    )
-                    if q.lower() in self._seen_questions:
-                        continue
-                    self._seen_questions.add(q.lower())
-                    candidates.append(
-                        BeamState(
-                            beam_id=self._new_beam_id(0),
-                            parent_id=None,
-                            depth=0,
-                            title=f"{fld}: {h['doc_id'].rsplit('/', 1)[-1]}"[:100],
-                            question=q,
-                            folder=None if fld == "root" else fld,
-                            risk_category=cat,
-                            prior=prior,
-                            cumulative_score=prior,
+                if not angles:
+                    angles = [("discrepancy overstatement violation change of control unaccrued liability", "Other", 0.62)]
+
+                seen_doc_in_fld: Set[str] = set()
+                for q_terms, cat, prior in angles:
+                    try:
+                        hits = self.search_fn(q_terms, k=6, folder=None if fld == "root" else fld)
+                    except TypeError:
+                        hits = self.search_fn(q_terms, k=6)
+                    # Boost .xlsx schedules in Financial/Accounting folders so numeric bridges are not drowned out by prose memos
+                    if cat == "Financial/Valuation":
+                        hits = sorted(
+                            hits,
+                            key=lambda h: (0 if str(h.get("doc_id", "")).lower().endswith(".xlsx") else 1),
                         )
-                    )
+                    added_for_angle = 0
+                    for h in hits:
+                        if h["doc_id"] in seen_doc_in_fld:
+                            continue
+                        seen_doc_in_fld.add(h["doc_id"])
+                        q = (
+                            f"Audit {h['doc_id']} (around line {h['start_line']}) in folder '{fld}' "
+                            f"regarding {q_terms}. Quantify exact dollar discrepancies, unaccrued "
+                            f"liabilities, overstatements, or contractual triggers, and cross-check "
+                            f"against governing deal agreements and trial balances."
+                        )
+                        if q.lower() in self._seen_questions:
+                            continue
+                        self._seen_questions.add(q.lower())
+                        candidates.append(
+                            BeamState(
+                                beam_id=self._new_beam_id(0),
+                                parent_id=None,
+                                depth=0,
+                                title=f"{fld}: {h['doc_id'].rsplit('/', 1)[-1]}"[:100],
+                                question=q,
+                                folder=None if fld == "root" else fld,
+                                risk_category=cat,
+                                prior=prior,
+                                cumulative_score=prior,
+                            )
+                        )
+                        added_for_angle += 1
+                        if added_for_angle >= 2:
+                            break
 
         return prune_diverse_beams(
             candidates,
