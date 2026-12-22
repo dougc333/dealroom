@@ -240,15 +240,30 @@ def run_solve_task(
         "detail": f"Loaded Turn-0 manifest ({manifest.get('file_count', 0)} files, {manifest.get('estimated_tokens', 0)} tokens, mode={manifest.get('mode')})",
     })
 
-    # 2. Load corpus and build room index
+    # 2. Load corpus and open/build persistent SQLite BM25 index (fast cache reuse on large VDRs)
+    import os as _os_idx
+    from dealroom_harness.pipelines.room_index import build_or_open_vdr_index
+
     t_st = _time.perf_counter()
-    docs, _emails = load_vdr_corpus(task_input.documents_dir)
-    room_index = run_build_room_index(docs)
+    use_sqlite_idx = _os_idx.environ.get("DEALROOM_USE_SQLITE_INDEX", "1").strip().lower() not in (
+        "0",
+        "false",
+        "no",
+        "off",
+    )
+    if use_sqlite_idx:
+        room_index = build_or_open_vdr_index(task_input.documents_dir)
+        docs = room_index.load_docs()
+        idx_detail = f"Loaded {len(docs)} documents via persistent SQLite BM25 index ({room_index.db_path.name})"
+    else:
+        docs, _emails = load_vdr_corpus(task_input.documents_dir)
+        room_index = run_build_room_index(docs)
+        idx_detail = f"Indexed {len(docs)} documents in memory for BM25 search & read_doc"
     docs_by_id: Dict[str, DocRecord] = {d.doc_id: d for d in docs}
     stage_events.append({
         "stage": "room_index",
         "duration_ms": (_time.perf_counter() - t_st) * 1000.0,
-        "detail": f"Indexed {len(docs)} documents for BM25 search & read_doc",
+        "detail": idx_detail,
     })
 
     # 3. Pipeline 2: Anchor Digest -> DealBaselineCard

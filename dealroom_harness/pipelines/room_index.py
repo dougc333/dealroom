@@ -661,6 +661,33 @@ class SQLiteRoomIndex:
             "text": "\n".join(buf),
         }
 
+    def load_docs(self) -> List[DocRecord]:
+        """Load all persisted DocRecords from SQLite without re-parsing source VDR files."""
+        conn = self._connect()
+        try:
+            rows = conn.execute(
+                "SELECT doc_id, rel_path, title, ext, doc_type, is_anchor, full_text "
+                "FROM docs ORDER BY doc_id"
+            ).fetchall()
+        finally:
+            conn.close()
+        out: List[DocRecord] = []
+        for doc_id, rel_path, title, ext, doc_type, is_anchor, full_text in rows:
+            txt = str(full_text or "")
+            out.append(
+                DocRecord(
+                    doc_id=str(doc_id),
+                    rel_path=str(rel_path),
+                    title=str(title),
+                    ext=str(ext),
+                    doc_type=str(doc_type),
+                    is_anchor=bool(is_anchor),
+                    text=txt,
+                    lines=txt.splitlines() if txt else [],
+                )
+            )
+        return out
+
 
 def open_room_index_sqlite(db_path: str | Path) -> SQLiteRoomIndex:
     return SQLiteRoomIndex(db_path)
