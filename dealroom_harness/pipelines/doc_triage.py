@@ -9,7 +9,7 @@ import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from dealroom_harness.data import verify_quote_in_text
-from dealroom_harness.llm import OutputTruncated, ScriptedLM, split_thinking
+from dealroom_harness.llm import LM, OutputTruncated, ScriptedLM, _resolve_base_url, split_thinking
 from dealroom_harness.types import DealBaselineCard, DocRecord, LMCallable, Message, TriageCard
 
 SMALL_ROOM_THRESHOLD = 50
@@ -204,6 +204,26 @@ def _triage_no_think_enabled() -> bool:
     return raw not in ("0", "false", "no", "off")
 
 
+def _prepare_triage_lm(lm: LMCallable) -> LMCallable:
+    """Disable API-level reasoning tokens during bulk doc_triage when supported.
+
+    Qwen3 on vLLM respects `/no_think` in the system prompt, whereas Fireworks
+    serverless reasoning models (e.g. `deepseek-v4p1-flash`) ignore `/no_think`
+    and require `"reasoning_effort": "none"` to avoid truncating at max_tokens.
+    """
+    if not _triage_no_think_enabled() or not isinstance(lm, LM):
+        return lm
+    if lm.reasoning_effort is not None:
+        return lm
+    override = os.environ.get("DEALROOM_TRIAGE_REASONING_EFFORT", "").strip()
+    if override:
+        return lm.with_reasoning_effort(override)
+    base_url = _resolve_base_url().lower()
+    if "fireworks.ai" in base_url:
+        return lm.with_reasoning_effort("none")
+    return lm
+
+
 def _default_concurrency(lm: LMCallable, override: Optional[int] = None) -> int:
     if isinstance(lm, ScriptedLM):
         return 1
@@ -242,6 +262,7 @@ def triage_document(
     cards: List[TriageCard] = []
     seen_keys: Set[Tuple[str, str, str]] = set()
 
+    triage_lm = _prepare_triage_lm(lm)
     for win_idx, excerpt in enumerate(windows, start=1):
         label = (
             f"Document: {doc.doc_id} (type={doc.doc_type}, window {win_idx}/{len(windows)})"
@@ -261,7 +282,7 @@ def triage_document(
 
         raw = ""
         try:
-            raw = lm(messages)
+            raw = triage_lm(messages)
         except OutputTruncated as exc:
             raw = exc.text or ""
         except Exception:

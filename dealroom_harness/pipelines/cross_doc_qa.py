@@ -161,6 +161,69 @@ def _normalize_status(raw: Any) -> str:
     return s if s in VALID_STATUSES else "unsubstantiated"
 
 
+_DOLLAR_RE = re.compile(
+    r"\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(billion|bn|b|million|mm|mn|m|thousand|k)?\b",
+    re.IGNORECASE,
+)
+_HIGH_SIGNAL_RE = re.compile(
+    r"\b(?:"
+    r"overstat\w*|understat\w*|discrepanc\w*|unreconcil\w*|add[- ]?back|"
+    r"oibda|ebitda|bridge|trial\s+balance|success\s+fee|"
+    r"change[- ]of[- ]control|anti[- ]assignment|novation|untransferred|"
+    r"violation|penalt\w*|exclusion|gradual|unaccrued|unreserved|"
+    r"breach|default|prepayment|erisa|nlrb|severance|indemnit\w*|vapor\s+intrusion"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _extract_max_dollar_amount(text: str) -> float:
+    """Return the largest USD magnitude mentioned in text (0.0 if none)."""
+    if not text:
+        return 0.0
+    best = 0.0
+    for m in _DOLLAR_RE.finditer(text):
+        raw_num = m.group(1).replace(",", "")
+        unit = (m.group(2) or "").lower()
+        try:
+            val = float(raw_num)
+        except ValueError:
+            continue
+        if unit in ("billion", "bn", "b"):
+            val *= 1_000_000_000.0
+        elif unit in ("million", "mm", "mn", "m"):
+            val *= 1_000_000.0
+        elif unit in ("thousand", "k"):
+            val *= 1_000.0
+        if val > best:
+            best = val
+    return best
+
+
+def _score_triage_card(card: TriageCard, entity_doc_freq: Dict[str, int]) -> float:
+    """Materiality score for ranking triage cards across large VDRs."""
+    score = 2.5 if card.classification == "candidate_red_flag" else 1.5
+    if card.quote_verified:
+        score += 3.0
+    blob = " ".join([card.title or "", card.reason or "", " ".join(card.numbers or [])])
+    max_usd = _extract_max_dollar_amount(blob)
+    if max_usd >= 100_000_000.0:
+        score += 8.0
+    elif max_usd >= 10_000_000.0:
+        score += 6.0
+    elif max_usd >= 1_000_000.0:
+        score += 4.0
+    elif max_usd >= 100_000.0:
+        score += 2.0
+    elif max_usd > 0.0:
+        score += 0.5
+    sig_hits = len({m.group(0).lower() for m in _HIGH_SIGNAL_RE.finditer(blob)})
+    score += min(3.0, float(sig_hits))
+    if any(entity_doc_freq.get(e.strip().lower(), 0) >= 2 for e in (card.entities or []) if e.strip()):
+        score += 1.5
+    return score
+
+
 def _norm_title_tokens(text: str) -> Set[str]:
     stop = {"the", "and", "for", "with", "from", "that", "this", "issue", "risk", "flag", "potential"}
     toks = {t for t in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(t) >= 3 and t not in stop}
@@ -224,35 +287,91 @@ def build_verification_questions(
         questions.append(cleaned)
         return True
 
-    def _round_robin_by_doc(cards: List[TriageCard]) -> List[TriageCard]:
-        """Interleave cards across distinct `doc_id`s so early docs cannot starve later docs."""
-        buckets: Dict[str, List[TriageCard]] = {}
-        order: List[str] = []
-        for card in cards:
+    def _interleave_ranked_by_doc(
+        cards: List[TriageCard], scores: Dict[int, float]
+    ) -> List[TriageCard]:
+        """Sort each doc's cards by materiality score descending, then round-robin across docs."""
+        buckets: Dict[str, List[Tuple[float, int, TriageCard]]] = {}
+        for idx_c, card in enumerate(cards):
             key = card.doc_id or ""
-            if key not in buckets:
-                buckets[key] = []
-                order.append(key)
-            buckets[key].append(card)
+            buckets.setdefault(key, []).append((scores[id(card)], idx_c, card))
+        for doc_key in buckets:
+            buckets[doc_key].sort(key=lambda t: (-t[0], t[1]))
+        doc_order = sorted(
+            buckets.keys(),
+            key=lambda k: (-buckets[k][0][0], buckets[k][0][1]),
+        )
         out: List[TriageCard] = []
-        idx = 0
+        pos = 0
         while True:
             added_any = False
-            for key in order:
-                if idx < len(buckets[key]):
-                    out.append(buckets[key][idx])
+            for doc_key in doc_order:
+                if pos < len(buckets[doc_key]):
+                    out.append(buckets[doc_key][pos][2])
                     added_any = True
             if not added_any:
                 break
-            idx += 1
+            pos += 1
         return out
 
-    # Prioritize candidate_red_flag first, then cross_check_needed (round-robin across docs)
-    prioritized_cards = _round_robin_by_doc(
-        [c for c in triage_cards if c.classification == "candidate_red_flag"]
-    ) + _round_robin_by_doc(
-        [c for c in triage_cards if c.classification == "cross_check_needed"]
+    # Reserve up to 5 slots for headline claims on larger caps so management claims are always checked.
+    if effective_cap >= 10 and baseline.headline_claims:
+        for claim in baseline.headline_claims[:5]:
+            if len(questions) >= effective_cap:
+                break
+            _add(
+                f"Cross-check headline management claim '{claim}' against underlying supporting "
+                f"schedules, contracts, and summaries for discrepancies or omissions.",
+                cat="headline_claim",
+                title=claim,
+            )
+
+    actionable = [
+        c for c in triage_cards if c.classification in ("candidate_red_flag", "cross_check_needed")
+    ]
+
+    # Count how many distinct documents mention each entity (cross-doc corroboration signal).
+    entity_docs: Dict[str, Set[str]] = {}
+    for card in actionable:
+        did = card.doc_id or ""
+        for ent in card.entities or []:
+            low = ent.strip().lower()
+            if len(low) >= 3:
+                entity_docs.setdefault(low, set()).add(did)
+    entity_doc_freq = {k: len(v) for k, v in entity_docs.items()}
+
+    scores: Dict[int, float] = {id(c): _score_triage_card(c, entity_doc_freq) for c in actionable}
+
+    # Group by risk_category, rank within each category (doc-diverse), then round-robin across categories.
+    cat_buckets: Dict[str, List[TriageCard]] = {}
+    for card in actionable:
+        cat = (card.risk_category or "Other").strip() or "Other"
+        cat_buckets.setdefault(cat, []).append(card)
+
+    ranked_cat_streams: Dict[str, List[TriageCard]] = {
+        cat: _interleave_ranked_by_doc(cards, scores) for cat, cards in cat_buckets.items()
+    }
+    cat_order = sorted(
+        ranked_cat_streams.keys(),
+        key=lambda cat: (
+            0 if cat.lower().startswith("financial") else 1,
+            -(scores[id(ranked_cat_streams[cat][0])] if ranked_cat_streams[cat] else 0.0),
+            cat.lower(),
+        ),
     )
+
+    prioritized_cards: List[TriageCard] = []
+    pos = 0
+    while True:
+        added_any = False
+        for cat in cat_order:
+            stream = ranked_cat_streams[cat]
+            if pos < len(stream):
+                prioritized_cards.append(stream[pos])
+                added_any = True
+        if not added_any:
+            break
+        pos += 1
 
     for card in prioritized_cards:
         if len(questions) >= effective_cap:

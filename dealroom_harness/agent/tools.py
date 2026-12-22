@@ -212,18 +212,22 @@ def parse_response(text: str) -> ParsedResponse:
             error=f"Malformed JSON inside {OPEN_TAG}: {exc.msg}",
         )
 
-    # Skip whitespace after parsed JSON object and verify exact closing marker
+    # Skip whitespace after parsed JSON object and verify closing marker
+    # (accept standard </TOOL_CALL> as well as DeepSeek native </｜DSML｜...> stop tags).
     tail_idx = end_idx
     while tail_idx < len(text) and text[tail_idx].isspace():
         tail_idx += 1
-    if not text.startswith(CLOSE_TAG, tail_idx):
+    if text[tail_idx : tail_idx + len(CLOSE_TAG)].upper() == CLOSE_TAG:
+        after_close = tail_idx + len(CLOSE_TAG)
+    elif text.startswith("</\uff5cDSML\uff5c", tail_idx) or text.startswith("</|DSML|", tail_idx):
+        after_close = len(text)
+    else:
         return ParsedResponse(
             text=lead_text,
             tool_call=None,
             error=f"Missing or misplaced {CLOSE_TAG} immediately after JSON tool call.",
         )
 
-    after_close = tail_idx + len(CLOSE_TAG)
     remainder = text[after_close:]
     if OPEN_TAG in remainder:
         return ParsedResponse(

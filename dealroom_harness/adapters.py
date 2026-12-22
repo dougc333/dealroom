@@ -277,8 +277,8 @@ def run_solve_task(
     # 5. Pipeline 4: Cross-Document QA -> initial Findings
     t_st = _time.perf_counter()
     import os as _os_qa
-    small_room_cap = None if _os_qa.environ.get("DEALROOM_MAX_QA_QUESTIONS", "").strip() else (40 if len(docs) <= 50 else 25)
-    questions = build_verification_questions(baseline, triage_cards, manifest, max_questions=small_room_cap)
+    qa_cap = None if _os_qa.environ.get("DEALROOM_MAX_QA_QUESTIONS", "").strip() else (40 if len(docs) <= 50 else 60)
+    questions = build_verification_questions(baseline, triage_cards, manifest, max_questions=qa_cap)
 
     def _search_fn(query: str, k: int = 8, folder: Optional[str] = None) -> List[SearchResult]:
         return run_search_room(room_index, query, k=k, folder=folder)
