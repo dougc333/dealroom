@@ -59,6 +59,11 @@ _MODEL_PRICING_PER_1M: List[Tuple[str, Tuple[float, float]]] = [
     ("qwen/qwen3-32b-awq", (0.0, 0.0)),
     ("qwen/qwen3-14b-awq", (0.0, 0.0)),
     ("qwen/qwen3-30b-a3b", (0.0, 0.0)),
+    ("accounts/fireworks/models/deepseek-v4p1-flash", (0.15, 0.60)),
+    ("accounts/fireworks/models/glm-5p3-flash", (0.15, 0.60)),
+    ("accounts/fireworks/models/qwen4-max", (0.50, 1.50)),
+    ("accounts/fireworks/models/qwen3p8-max", (0.50, 1.50)),
+    ("accounts/fireworks/models/kimi-k3", (0.50, 1.50)),
     ("accounts/fireworks/models/qwen3-30b-a3b", (0.15, 0.60)),
     ("accounts/fireworks/models/qwen3-32b", (0.20, 0.60)),
     ("accounts/fireworks/models/qwen3-235b-a22b", (0.22, 0.88)),
@@ -251,13 +256,16 @@ def _cache_key(
     temperature: float,
     max_tokens: int,
     messages: Sequence[Message],
+    reasoning_effort: Optional[str] = None,
 ) -> str:
-    payload = {
+    payload: Dict[str, Any] = {
         "model": model,
         "temperature": float(temperature),
         "max_tokens": int(max_tokens),
         "messages": [{"role": m.get("role", ""), "content": m.get("content", "")} for m in messages],
     }
+    if reasoning_effort:
+        payload["reasoning_effort"] = str(reasoning_effort)
     encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode(
         "utf-8"
     )
@@ -368,6 +376,7 @@ class LM:
         cache_dir: Optional[Path] = None,
         tag: str = "",
         timeout: float = 120.0,
+        reasoning_effort: Optional[str] = None,
     ) -> None:
         self.role_or_model = role_or_model
         self.model = _resolve_model(role_or_model)
@@ -376,7 +385,20 @@ class LM:
         self.cache_dir = Path(cache_dir) if cache_dir is not None else DEFAULT_CACHE_DIR
         self.tag = tag
         self.timeout = float(timeout)
+        self.reasoning_effort = (reasoning_effort or "").strip() or None
         self.last_cached: bool = False
+
+    def with_reasoning_effort(self, reasoning_effort: Optional[str]) -> "LM":
+        """Return a shallow clone of this LM with an overridden reasoning_effort."""
+        return LM(
+            self.model,
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+            cache_dir=self.cache_dir,
+            tag=self.tag,
+            timeout=self.timeout,
+            reasoning_effort=reasoning_effort,
+        )
 
     def _response_cache_path(self, key: str) -> Path:
         return self.cache_dir / "responses" / key[:2] / f"{key}.json"
@@ -431,18 +453,21 @@ class LM:
             )
         base_url = _resolve_base_url()
         url = f"{base_url}/chat/completions"
-        body = {
+        body: Dict[str, Any] = {
             "model": self.model,
             "messages": [{"role": m.get("role", "user"), "content": m.get("content", "")} for m in messages],
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
         }
+        if self.reasoning_effort:
+            body["reasoning_effort"] = self.reasoning_effort
         req = urllib.request.Request(
             url,
             data=json.dumps(body).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
+                "User-Agent": "dealroom-harness/1.0",
             },
             method="POST",
         )
@@ -469,6 +494,7 @@ class LM:
             temperature=self.temperature,
             max_tokens=self.max_tokens,
             messages=messages,
+            reasoning_effort=self.reasoning_effort,
         )
         cached = self._read_cache(key)
         if cached is not None:

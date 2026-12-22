@@ -625,6 +625,10 @@ export default function App() {
   }, [activeEval?.run_id])
 
   useEffect(() => {
+    setActiveEval(null)
+  }, [selectedSlug])
+
+  useEffect(() => {
     if (selectedSlug) loadEvalRuns(selectedSlug)
   }, [selectedSlug, loadEvalRuns])
 
