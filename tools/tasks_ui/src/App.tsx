@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 interface TaskSummary {
   slug: string
@@ -603,34 +603,41 @@ export default function App() {
     }
   }
 
-  const loadEvalRuns = useCallback(async (slug?: string, selectRunId?: string) => {
+  // The task and run on screen right now. Refs, so a slow response can tell it is out of date.
+  const currentSlugRef = useRef('')
+  const wantedRunRef = useRef('')
+
+  const loadEvalRuns = useCallback(async (slug: string, selectRunId?: string) => {
+    if (!slug || currentSlugRef.current !== slug) return
+    if (selectRunId) wantedRunRef.current = selectRunId
     try {
-      const q = slug ? `?slug=${encodeURIComponent(slug)}` : ''
-      const res = await fetch(`/api/eval/runs${q}`)
+      const res = await fetch(`/api/eval/runs?slug=${encodeURIComponent(slug)}`)
       if (!res.ok) return
       const data = await res.json()
+      if (currentSlugRef.current !== slug) return
       const list: EvalRunRecord[] = data.runs || []
       setEvalRuns(list)
       setRecentLedger(data.recent_ledger || [])
-      const targetId = selectRunId || activeEval?.run_id || list[0]?.run_id
-      if (targetId) {
-        const dRes = await fetch(`/api/eval/runs/${encodeURIComponent(targetId)}`)
-        if (dRes.ok) {
-          const det: EvalRunRecord = await dRes.json()
-          setActiveEval(det)
-          if (det.recent_ledger) setRecentLedger(det.recent_ledger)
-        }
-      }
+      const targetId = wantedRunRef.current || list[0]?.run_id
+      if (!targetId) return
+      const dRes = await fetch(`/api/eval/runs/${encodeURIComponent(targetId)}`)
+      if (!dRes.ok) return
+      const det: EvalRunRecord = await dRes.json()
+      // Drop the response if the user switched task or picked another run while it loaded.
+      if (currentSlugRef.current !== slug || (wantedRunRef.current && wantedRunRef.current !== targetId)) return
+      wantedRunRef.current = targetId
+      setActiveEval(det)
+      if (det.recent_ledger) setRecentLedger(det.recent_ledger)
     } catch {
       // ignore transient errors
     }
-  }, [activeEval?.run_id])
+  }, [])
 
   useEffect(() => {
+    currentSlugRef.current = selectedSlug
+    wantedRunRef.current = ''
     setActiveEval(null)
-  }, [selectedSlug])
-
-  useEffect(() => {
+    setEvalRuns([])
     if (selectedSlug) loadEvalRuns(selectedSlug)
   }, [selectedSlug, loadEvalRuns])
 
@@ -658,6 +665,8 @@ export default function App() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to start eval')
+      if (currentSlugRef.current !== selectedTask.slug) return
+      wantedRunRef.current = data.run_id
       setActiveEval(data)
       if (data.recent_ledger) setRecentLedger(data.recent_ledger)
       await loadEvalRuns(selectedTask.slug, data.run_id)
@@ -680,6 +689,8 @@ export default function App() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to rescore run')
+      if (currentSlugRef.current !== selectedTask.slug) return
+      wantedRunRef.current = data.run_id
       setActiveEval(data)
       if (data.recent_ledger) setRecentLedger(data.recent_ledger)
       await loadEvalRuns(selectedTask.slug, data.run_id)
@@ -1085,11 +1096,12 @@ export default function App() {
                         <label>Saved / Active Eval Runs ({evalRuns.length})</label>
                         <select
                           value={activeEval?.run_id || ''}
-                          onChange={async (e) => {
+                          onChange={(e) => {
                             const rid = e.target.value
                             if (!rid) return
-                            const r = await fetch(`/api/eval/runs/${encodeURIComponent(rid)}`)
-                            if (r.ok) setActiveEval(await r.json())
+                            // Show the picked run's summary at once; its verdicts follow when loaded.
+                            setActiveEval(evalRuns.find((er) => er.run_id === rid) || null)
+                            loadEvalRuns(selectedSlug, rid)
                           }}
                         >
                           {evalRuns.map((er) => (
@@ -1244,6 +1256,7 @@ export default function App() {
                     <div className="card">
                       <div className="section-title">
                         <span>Criterion Verdicts ({activeEval.verdicts.filter((v) => v.passed).length}/{activeEval.verdicts.length} PASS)</span>
+                        <code style={{ color: '#94a3b8', fontSize: 11 }}>{activeEval.task_id} · {activeEval.run_id}</code>
                       </div>
                       <table className="data-table">
                         <thead>
