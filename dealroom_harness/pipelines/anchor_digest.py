@@ -47,6 +47,44 @@ Be strictly factual and grounded in the excerpts provided."""
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
 
+# Notice sections name each side's lawyers, e.g. "If to the Buyer: ... With a copy to: <firm>".
+_BUYER_NOTICE_RE = re.compile(
+    r"\bIf to (?:the )?(?:Buyer|Parent|Purchaser|Acquir[eo]r)\b[^\n:]{0,120}:(?P<body>.{0,1500}?)(?=\bIf to\b|\Z)",
+    re.DOTALL | re.IGNORECASE,
+)
+_COPY_TO_COUNSEL_RE = re.compile(
+    r"with a copy\b[^\n:]{0,120}:\s*(?P<firm>[^\n]{2,90}?\b(?:LLP|L\.L\.P\.|PLLC|LLC|P\.C\.|PC)(?![A-Za-z]))(?P<rest>.*)",
+    re.DOTALL | re.IGNORECASE,
+)
+_ATTENTION_RE = re.compile(r"\b(?:Attn|Attention)\.?:\s*([^\n]{2,120})", re.IGNORECASE)
+
+
+def find_buyer_counsel(docs: List[DocRecord]) -> str:
+    """Return the buyer's law firm (and contact) from a deal document's notice section, or ""."""
+    for doc in docs:
+        for notice in _BUYER_NOTICE_RE.finditer(doc.text or ""):
+            copy = _COPY_TO_COUNSEL_RE.search(notice.group("body"))
+            if copy is None:
+                continue
+            firm = copy.group("firm").strip()
+            contact = _ATTENTION_RE.search(copy.group("rest"))
+            return f"{firm} ({contact.group(1).strip()})" if contact else firm
+    return ""
+
+
+def _resolve_buyer_counsel(extracted: str, anchors: List[DocRecord], task_instructions: str) -> str:
+    """Prefer the notice section over the model, which only sees the start of each document."""
+    from_notice = find_buyer_counsel(anchors)
+    if not from_notice:
+        return extracted
+    firm = from_notice.split(" (", 1)[0].lower()
+    if firm in extracted.lower():
+        return extracted  # same firm, possibly with more contact names
+    named = extracted.split("(", 1)[0].strip().lower()
+    if named and named in (task_instructions or "").lower():
+        return extracted  # the task itself names the counsel
+    return from_notice
+
 
 def _extract_json_object(raw: str) -> Optional[Dict[str, Any]]:
     if not raw or not raw.strip():
@@ -213,7 +251,9 @@ def build_anchor_digest(
         deal_name=_as_str(data.get("deal_name")),
         buyer=_as_str(data.get("buyer")),
         buyer_recipients=_as_str(data.get("buyer_recipients")),
-        buyer_counsel=_as_str(data.get("buyer_counsel")),
+        buyer_counsel=_resolve_buyer_counsel(
+            _as_str(data.get("buyer_counsel")), anchors, task_instructions
+        ),
         target=_as_str(data.get("target")),
         subsidiaries=_as_str_list(data.get("subsidiaries")),
         structure=_as_str(data.get("structure")),

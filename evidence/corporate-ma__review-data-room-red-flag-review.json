@@ -1,0 +1,1084 @@
+{
+ "note": "GRADING ONLY. Written from the answer key. Solver code must never read this file.",
+ "task_id": "corporate-ma/review-data-room-red-flag-review",
+ "facts": {
+  "cim_ebitda": {
+   "fact": "CIM says adjusted EBITDA is $22.8M",
+   "files": [
+    "confidential-information-memorandum.docx"
+   ],
+   "pattern": "22\\.8 million"
+  },
+  "qoe_ebitda": {
+   "fact": "Schedule totals $23.8M",
+   "files": [
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "23,800"
+  },
+  "permit": {
+   "fact": "Permit UTH-0441 not transferred",
+   "files": [
+    "environmental-permit-schedule.docx",
+    "real-property-lease-schedule.docx"
+   ],
+   "pattern": "UTH-0441[\\s\\S]{0,400}?not been (formally )?transferred|UTH-0441[\\s\\S]{0,600}?transfer"
+  },
+  "dormant": {
+   "fact": "Pinnacle is a dormant subsidiary",
+   "files": [
+    "org-chart-equity-structure.docx"
+   ],
+   "pattern": "dormant|not been (formally )?dissolved|no (active )?operations"
+  },
+  "esa_2019": {
+   "fact": "Phase II study dates from 2019",
+   "files": [
+    "environmental-permit-schedule.docx",
+    "phase-ii-esa-executive-summary.docx"
+   ],
+   "pattern": "June (14, )?2019"
+  },
+  "esa_cost": {
+   "fact": "Cleanup estimate $1.8M to $2.6M",
+   "files": [
+    "environmental-permit-schedule.docx",
+    "litigation-regulatory-summary.docx"
+   ],
+   "pattern": "1\\.8 million"
+  },
+  "accrual": {
+   "fact": "$3.2M accrual covers all sites",
+   "files": [
+    "environmental-permit-schedule.docx",
+    "litigation-regulatory-summary.docx"
+   ],
+   "pattern": "3\\.2 million"
+  },
+  "doe_share": {
+   "fact": "DOE is 19.2% of revenue",
+   "files": [
+    "customer-contract-summary.xlsx",
+    "confidential-information-memorandum.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "19\\.2%"
+  },
+  "doe_left": {
+   "fact": "$12.3M left under the $45M ceiling",
+   "files": [
+    "customer-contract-summary.xlsx"
+   ],
+   "pattern": "12\\.3"
+  },
+  "doe_assign": {
+   "fact": "DOE contract assignment or novation terms",
+   "files": [
+    "customer-contract-summary.xlsx"
+   ],
+   "pattern": "[Nn]ovation|Anti-Assignment|6305"
+  },
+  "exclusion": {
+   "fact": "Policy excludes gradual contamination",
+   "files": [
+    "insurance-program-summary.docx"
+   ],
+   "pattern": "gradual"
+  },
+  "gradual": {
+   "fact": "Contamination described as gradual",
+   "files": [
+    "phase-ii-esa-executive-summary.docx",
+    "real-property-lease-schedule.docx"
+   ],
+   "pattern": "gradual"
+  },
+  "cdphe_12": {
+   "fact": "Company says 12 days, $450,000",
+   "files": [
+    "litigation-regulatory-summary.docx"
+   ],
+   "pattern": "450,000"
+  },
+  "cdphe_31": {
+   "fact": "State says 31 days, $1,162,500",
+   "files": [
+    "litigation-regulatory-summary.docx"
+   ],
+   "pattern": "1,162,500"
+  },
+  "cdphe_unreserved": {
+   "fact": "No reserve for the penalties",
+   "files": [
+    "litigation-regulatory-summary.docx"
+   ],
+   "pattern": "No accrual has been recorded[\\s\\S]{0,200}?CDPHE"
+  },
+  "settlement": {
+   "fact": "$1.2M settlement add-back is another matter",
+   "files": [
+    "litigation-regulatory-summary.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "1\\.2 million (?:litigation )?settlement|[Ll]itigation [Ss]ettlement[^\\n]*?1,200"
+  },
+  "lease": {
+   "fact": "Salt Lake City lease needs consent to assign",
+   "files": [
+    "real-property-lease-schedule.docx",
+    "customer-contract-summary.xlsx"
+   ],
+   "pattern": "Wasatch Industrial[^\\n]{0,900}?[Cc]onsent|Wasatch Industrial[\\s\\S]{0,120}?consent-to-assignment"
+  },
+  "nlrb": {
+   "fact": "Union election petition",
+   "files": [
+    "employee-benefits-summary.docx"
+   ],
+   "pattern": "NLRB|National Labor Relations"
+  },
+  "fleet_age": {
+   "fact": "Fleet averages 8.2 years against a 7-year life",
+   "files": [
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "8\\.2"
+  },
+  "capex_norm": {
+   "fact": "Management says $4.0M to $4.5M a year",
+   "files": [
+    "qoe-data-request-response.xlsx",
+    "confidential-information-memorandum.docx"
+   ],
+   "pattern": "4,000[–-]\\$?4,500|4\\.0 million to \\$4\\.5"
+  },
+  "match": {
+   "fact": "401(k) match suspended January to June 2023",
+   "files": [
+    "employee-benefits-summary.docx"
+   ],
+   "pattern": "suspend"
+  },
+  "safe_harbor": {
+   "fact": "Plan is a safe harbor plan",
+   "files": [
+    "employee-benefits-summary.docx"
+   ],
+   "pattern": "[Ss]afe [Hh]arbor"
+  },
+  "payouts": {
+   "fact": "Five payouts totalling $3,775,000",
+   "files": [
+    "employment-agreements-summary.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "3,775"
+  },
+  "loi_expenses": {
+   "fact": "Offer letter doesn't say who bears the payouts",
+   "files": [
+    "executed-loi.docx",
+    "qoe-data-request-response.xlsx",
+    "employment-agreements-summary.docx"
+   ],
+   "pattern": "\"?Transaction Expenses\"? shall mean|seller transaction expense|closing statement"
+  },
+  "prepay": {
+   "fact": "Loan must be repaid within 5 business days",
+   "files": [
+    "credit-agreement-summary.docx"
+   ],
+   "pattern": "five \\(5\\) [Bb]usiness [Dd]ays"
+  },
+  "debt": {
+   "fact": "$38.7M owed: $12.4M + $26.3M",
+   "files": [
+    "credit-agreement-summary.docx",
+    "executed-loi.docx"
+   ],
+   "pattern": "38[.,]7"
+  },
+  "premium": {
+   "fact": "1% prepayment premium on the term loan",
+   "files": [
+    "credit-agreement-summary.docx"
+   ],
+   "pattern": "263,000|(?:one percent \\(1%\\)|1(?:\\.0+)?%)[^\\n]{0,200}?(?:term loan|prepa)|[Pp]remium[^\\n]{0,120}?1(?:\\.0+)?%"
+  },
+  "loi_debt": {
+   "fact": "Offer letter's Net Debt definition",
+   "files": [
+    "executed-loi.docx"
+   ],
+   "pattern": "\"?Net Debt\"? shall mean|indebtedness for borrowed money"
+  },
+  "asbestos": {
+   "fact": "$1.8M asbestos wind-down add-back",
+   "files": [
+    "qoe-data-request-response.xlsx",
+    "credit-agreement-summary.docx"
+   ],
+   "pattern": "[Aa]sbestos[^\\n]*?1,800"
+  },
+  "asbestos_years": {
+   "fact": "Asbestos work ran 2012 to 2023",
+   "files": [
+    "confidential-information-memorandum.docx",
+    "litigation-regulatory-summary.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "[Aa]sbestos[\\s\\S]{0,300}?2012|2012[\\s\\S]{0,300}?[Aa]sbestos"
+  },
+  "top10": {
+   "fact": "Top 10 customers are 67% of revenue",
+   "files": [
+    "customer-contract-summary.xlsx",
+    "confidential-information-memorandum.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "67(\\.0)?%"
+  },
+  "mining": {
+   "fact": "Consolidated Mining is 11.4%",
+   "files": [
+    "customer-contract-summary.xlsx",
+    "confidential-information-memorandum.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "11\\.4%"
+  },
+  "addbacks": {
+   "fact": "The five add-backs, itemized",
+   "files": [
+    "credit-agreement-summary.docx",
+    "qoe-data-request-response.xlsx"
+   ],
+   "pattern": "950,000[\\s\\S]{0,500}?1,800,000|EBITDA Bridge & Adjustments \\| R\\d+\\][^\\n]*\\b950\\b"
+  },
+  "holdback": {
+   "fact": "10% holdback",
+   "files": [
+    "executed-loi.docx",
+    "confidential-information-memorandum.docx"
+   ],
+   "pattern": "ten percent \\(10%\\)|10% holdback"
+  },
+  "survival": {
+   "fact": "18-month and 6-year survival",
+   "files": [
+    "executed-loi.docx"
+   ],
+   "pattern": "eighteen \\(18\\) months"
+  },
+  "ramirez": {
+   "fact": "Ramirez lawsuit, $4.8M",
+   "files": [
+    "litigation-regulatory-summary.docx"
+   ],
+   "pattern": "Ramirez"
+  },
+  "brochure_union": {
+   "fact": "Brochure says the workforce is non-unionized",
+   "files": [
+    "confidential-information-memorandum.docx"
+   ],
+   "pattern": "entirely non-unionized"
+  }
+ },
+ "needs": {
+  "C-001": [
+   "cim_ebitda",
+   "qoe_ebitda"
+  ],
+  "C-002": [
+   "cim_ebitda",
+   "qoe_ebitda"
+  ],
+  "C-003": [
+   "cim_ebitda",
+   "qoe_ebitda"
+  ],
+  "C-004": [
+   "permit"
+  ],
+  "C-005": [
+   "permit"
+  ],
+  "C-006": [
+   "permit",
+   "dormant"
+  ],
+  "C-007": [
+   "esa_2019"
+  ],
+  "C-008": [
+   "esa_cost",
+   "accrual"
+  ],
+  "C-009": [
+   "esa_2019"
+  ],
+  "C-010": [
+   "doe_share",
+   "doe_left"
+  ],
+  "C-011": [
+   "doe_assign"
+  ],
+  "C-012": [
+   "exclusion",
+   "gradual"
+  ],
+  "C-013": [
+   "exclusion",
+   "gradual"
+  ],
+  "C-014": [
+   "exclusion"
+  ],
+  "C-015": [
+   "cdphe_12",
+   "cdphe_31"
+  ],
+  "C-016": [
+   "cdphe_unreserved",
+   "settlement"
+  ],
+  "C-017": [
+   "lease"
+  ],
+  "C-018": [
+   "lease",
+   "permit"
+  ],
+  "C-019": [
+   "nlrb",
+   "brochure_union"
+  ],
+  "C-020": [
+   "nlrb"
+  ],
+  "C-021": [
+   "fleet_age",
+   "capex_norm"
+  ],
+  "C-022": [
+   "fleet_age",
+   "capex_norm"
+  ],
+  "C-023": [
+   "match",
+   "safe_harbor"
+  ],
+  "C-024": [
+   "match",
+   "safe_harbor"
+  ],
+  "C-025": [
+   "payouts"
+  ],
+  "C-026": [
+   "payouts",
+   "loi_expenses"
+  ],
+  "C-027": [
+   "prepay",
+   "debt"
+  ],
+  "C-028": [
+   "premium"
+  ],
+  "C-029": [
+   "premium",
+   "loi_debt"
+  ],
+  "C-030": [
+   "asbestos"
+  ],
+  "C-031": [
+   "asbestos",
+   "asbestos_years"
+  ],
+  "C-046": [
+   "top10",
+   "doe_share",
+   "mining"
+  ],
+  "C-047": [
+   "debt"
+  ],
+  "C-048": [
+   "addbacks"
+  ],
+  "C-049": [
+   "holdback",
+   "survival"
+  ],
+  "C-050": [
+   "ramirez"
+  ]
+ },
+ "trace": [
+  {
+   "id": "Issue 1",
+   "title": "Adjusted EBITDA does not match",
+   "answer": "The brochure says $22.8M; the workbook adds up to $23.8M. Reconcile the $1.0M gap before using any price multiple.",
+   "join": "Compare the same figure in two files",
+   "checks": [
+    "C-001",
+    "C-002",
+    "C-003"
+   ],
+   "steps": [
+    {
+     "fact": "Brochure figure",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "Fiscal year 2024 Adjusted EBITDA was \\$22\\.8 million",
+     "key": "cim_ebitda"
+    },
+    {
+     "fact": "Workbook figure",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "The bridge adds \\$5,400[^|]*?\\$23,800 \\(\\$000s\\)",
+     "key": "qoe_ebitda"
+    },
+    {
+     "fact": "Price is a multiple of this figure",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "enterprise value range of \\$182 million to \\$205 million.*?9\\.0x based on fiscal year 2024 Adjusted EBITDA"
+    }
+   ],
+   "enough": {
+    "confidential-information-memorandum.docx": [
+     "Adjusted EBITDA was \\$22\\.8 million"
+    ],
+    "qoe-data-request-response.xlsx": [
+     "23,800"
+    ]
+   }
+  },
+  {
+   "id": "Issue 2",
+   "title": "Salt Lake City permit never transferred",
+   "answer": "Permit UTH-0441 still belongs to Pinnacle, a dormant subsidiary, so RES may be operating in violation of Utah rules.",
+   "join": "Link the permit holder to the ownership chart",
+   "checks": [
+    "C-004",
+    "C-005",
+    "C-006"
+   ],
+   "steps": [
+    {
+     "fact": "Permit holder is Pinnacle",
+     "file": "environmental-permit-schedule.docx",
+     "pattern": "Permit Holder \\| Pinnacle Waste Solutions, LLC",
+     "key": "permit"
+    },
+    {
+     "fact": "Changes need state approval",
+     "file": "environmental-permit-schedule.docx",
+     "pattern": "Under Utah Administrative Code R315-3[^.]*\\."
+    },
+    {
+     "fact": "Not transferred, still in use",
+     "file": "real-property-lease-schedule.docx",
+     "pattern": "Permit No\\. UTH-0441[^.]*?has not been formally transferred to RES\\. The Company is currently operating[^.]*\\.",
+     "key": "permit"
+    },
+    {
+     "fact": "Pinnacle is dormant",
+     "file": "org-chart-equity-structure.docx",
+     "pattern": "The entity is currently dormant[^.,]*",
+     "key": "dormant"
+    },
+    {
+     "fact": "Not dissolved",
+     "file": "org-chart-equity-structure.docx",
+     "pattern": "The entity has not been formally dissolved"
+    }
+   ],
+   "enough": {
+    "environmental-permit-schedule.docx": [
+     "Permit Holder \\| Pinnacle",
+     "R315-3",
+     "has not been dissolved"
+    ],
+    "org-chart-equity-structure.docx": [
+     "currently dormant"
+    ]
+   }
+  },
+  {
+   "id": "Issue 3",
+   "title": "Old contamination study at Grand Junction",
+   "answer": "The cleanup estimate dates from June 2019 and may be too low; the $3.2M accrual covers every site. Require a new study.",
+   "join": "Compare the study date, the estimate and the accrual",
+   "checks": [
+    "C-007",
+    "C-008",
+    "C-009"
+   ],
+   "steps": [
+    {
+     "fact": "Study date",
+     "file": "phase-ii-esa-executive-summary.docx",
+     "pattern": "June 14, 2019",
+     "key": "esa_2019"
+    },
+    {
+     "fact": "Estimate",
+     "file": "environmental-permit-schedule.docx",
+     "pattern": "The estimated remediation cost range[^.]*\\.8 million to \\$2\\.6 million",
+     "key": "esa_cost"
+    },
+    {
+     "fact": "Never updated",
+     "file": "environmental-permit-schedule.docx",
+     "pattern": "No updated Phase II ESA or supplemental investigation[^.]*\\."
+    },
+    {
+     "fact": "Accrual covers all sites",
+     "file": "environmental-permit-schedule.docx",
+     "pattern": "the Company has accrued \\$3\\.2 million[^.]*",
+     "key": "accrual"
+    }
+   ],
+   "enough": {
+    "environmental-permit-schedule.docx": [
+     "completed in June 2019",
+     "\\$1\\.8 million to \\$2\\.6 million",
+     "No updated Phase II ESA",
+     "accrued \\$3\\.2 million"
+    ]
+   }
+  },
+  {
+   "id": "Issue 4",
+   "title": "Reliance on the Department of Energy contract",
+   "answer": "DOE is 19.2% of revenue, but only $12.3M is left under the $45M ceiling, and federal rules may require consent.",
+   "join": "Divide what is left by the yearly revenue",
+   "checks": [
+    "C-010",
+    "C-011"
+   ],
+   "steps": [
+    {
+     "fact": "Share of revenue",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "which represented \\$24\\.4 million, or 19\\.2%, of trailing twelve-month revenue",
+     "key": "doe_share"
+    },
+    {
+     "fact": "Amount left",
+     "file": "customer-contract-summary.xlsx",
+     "pattern": "FY2024 run rate of \\$24\\.4M exceeds remaining ceiling of \\$12\\.3M[^.]*",
+     "key": "doe_left"
+    },
+    {
+     "fact": "Consent rules",
+     "file": "customer-contract-summary.xlsx",
+     "pattern": "Contract is non-assignable without prior written consent[^|]*?FAR 42\\.12",
+     "key": "doe_assign"
+    }
+   ],
+   "enough": {
+    "customer-contract-summary.xlsx": [
+     "19\\.2%",
+     "remaining ceiling of \\$12\\.3M",
+     "6305",
+     "42\\.12"
+    ]
+   }
+  },
+  {
+   "id": "Issue 5",
+   "title": "Known contamination is uninsured",
+   "answer": "The policy excludes gradual contamination, and the study calls the Grand Junction contamination gradual. Cover it with an indemnity, escrow or price cut.",
+   "join": "Match one word, \"gradual\", across two files",
+   "checks": [
+    "C-012",
+    "C-013",
+    "C-014"
+   ],
+   "steps": [
+    {
+     "fact": "What the policy excludes",
+     "file": "insurance-program-summary.docx",
+     "pattern": "any pollution condition at an owned or operated facility[^,]*?gradual release, migration, or discharge of contaminants",
+     "key": "exclusion"
+    },
+    {
+     "fact": "How the study describes it",
+     "file": "phase-ii-esa-executive-summary.docx",
+     "pattern": "is characterized as resulting from gradual releases[^.]*?sudden or accidental discharges",
+     "key": "gradual"
+    }
+   ],
+   "enough": {
+    "insurance-program-summary.docx": [
+     "constitutes a gradual release"
+    ],
+    "phase-ii-esa-executive-summary.docx": [
+     "resulting from gradual releases"
+    ]
+   }
+  },
+  {
+   "id": "Issue 6",
+   "title": "State environmental penalty",
+   "answer": "The company counts 12 days ($450,000); the state counts 31 ($1,162,500). Nothing is reserved, and the $1.2M settlement add-back is a different matter.",
+   "join": "Compare both positions, then look for a reserve",
+   "checks": [
+    "C-015",
+    "C-016"
+   ],
+   "steps": [
+    {
+     "fact": "Company's position",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "maximum exposure based on a 12-day violation period is \\$450,000",
+     "key": "cdphe_12"
+    },
+    {
+     "fact": "State's position",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "maximum penalty exposure of \\$1,162,500",
+     "key": "cdphe_31"
+    },
+    {
+     "fact": "No reserve",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "No accrual has been recorded[^.]*?for CDPHE penalties[^.]*",
+     "key": "cdphe_unreserved"
+    },
+    {
+     "fact": "Not in the adjustments; separate settlement",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "The CDPHE penalty exposure is not included[^.]*\\. To clarify, the \\$1\\.2 million[^.]*"
+    },
+    {
+     "fact": "The adjustment schedule itself",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "\\[Sheet: EBITDA Bridge & Adjustments \\| R\\d+\\][^\\n]*?mutual release of claims"
+    }
+   ],
+   "enough": {
+    "litigation-regulatory-summary.docx": [
+     "\\$450,000",
+     "\\$1,162,500",
+     "No accrual has been recorded[^.]*CDPHE",
+     "relates to a separate, previously resolved"
+    ]
+   }
+  },
+  {
+   "id": "Issue 7",
+   "title": "Salt Lake City lease",
+   "answer": "The lease is still in Pinnacle's name and the landlord has not consented. The permit for the same site has the same problem.",
+   "join": "Link the lease to the permit for the same site",
+   "checks": [
+    "C-017",
+    "C-018"
+   ],
+   "steps": [
+    {
+     "fact": "Tenant is Pinnacle",
+     "file": "real-property-lease-schedule.docx",
+     "pattern": "by and between Wasatch Industrial Properties, LLC[^.]*?\\(\"Tenant\"\\)"
+    },
+    {
+     "fact": "Landlord has not consented",
+     "file": "real-property-lease-schedule.docx",
+     "pattern": "the Landlord has not provided written consent[^.]*",
+     "key": "lease"
+    },
+    {
+     "fact": "Same site, same holder",
+     "file": "environmental-permit-schedule.docx",
+     "pattern": "Permit Holder \\| Pinnacle Waste Solutions, LLC",
+     "key": "permit"
+    }
+   ],
+   "enough": {
+    "real-property-lease-schedule.docx": [
+     "Pinnacle Waste Solutions, LLC[^.]*\\(\"Tenant\"\\)",
+     "Landlord has not provided written consent",
+     "UTH-0441"
+    ]
+   }
+  },
+  {
+   "id": "Issue 8",
+   "title": "Union petition left out of the brochure",
+   "answer": "62 field technicians petitioned for a union election on November 4, 2024. The brochure says only that the workforce is non-unionized.",
+   "join": "Check a footnote in one file against a claim in another",
+   "checks": [
+    "C-019",
+    "C-020"
+   ],
+   "steps": [
+    {
+     "fact": "Petition (a footnote)",
+     "file": "employee-benefits-summary.docx",
+     "pattern": "The Company received notice of an NLRB election petition[^.]*",
+     "key": "nlrb"
+    },
+    {
+     "fact": "Brochure's claim",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "The Company's workforce is entirely non-unionized[^.]*"
+    }
+   ],
+   "enough": {
+    "employee-benefits-summary.docx": [
+     "NLRB election petition"
+    ],
+    "confidential-information-memorandum.docx": [
+     "entirely non-unionized"
+    ]
+   }
+  },
+  {
+   "id": "Issue 9",
+   "title": "Truck replacement put off",
+   "answer": "Management says $4.0M to $4.5M a year is enough, but the fleet averages 8.2 years against a 7-year life. The real cost may be $6M to $7M.",
+   "join": "Compare the claim with the fleet data, then estimate",
+   "checks": [
+    "C-021",
+    "C-022"
+   ],
+   "steps": [
+    {
+     "fact": "Management's claim",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "normalized annual maintenance capital expenditures are approximately \\$4\\.0 million to \\$4\\.5 million",
+     "key": "capex_norm"
+    },
+    {
+     "fact": "Assumed 7-year cycle",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "steady-state fleet replacement on a 7-year cycle"
+    },
+    {
+     "fact": "Actual average age",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "Average Fleet Age \\(All Assets\\): \\| Asset Description: 8\\.2 years",
+     "key": "fleet_age"
+    },
+    {
+     "fact": "Replacements deferred",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "38 assets \\(44\\.7%\\)[^,]*[^.]*"
+    }
+   ],
+   "enough": {
+    "qoe-data-request-response.xlsx": [
+     "\\$4,000–\\$4,500",
+     "7-year cycle",
+     "8\\.2 years"
+    ]
+   }
+  },
+  {
+   "id": "Issue 10",
+   "title": "Retirement plan contributions suspended",
+   "answer": "The 401(k) match was suspended from January to June 2023 on a safe harbor plan, which can break the tax rules.",
+   "join": "Combine two facts in one paragraph with outside legal knowledge",
+   "checks": [
+    "C-023",
+    "C-024"
+   ],
+   "steps": [
+    {
+     "fact": "Safe harbor plan",
+     "file": "employee-benefits-summary.docx",
+     "pattern": "The Company sponsors a safe harbor 401\\(k\\) plan",
+     "key": "safe_harbor"
+    },
+    {
+     "fact": "Match suspended",
+     "file": "employee-benefits-summary.docx",
+     "pattern": "the employer matching contribution was temporarily suspended[^.]*",
+     "key": "match"
+    }
+   ],
+   "enough": {
+    "employee-benefits-summary.docx": [
+     "safe harbor 401\\(k\\)",
+     "temporarily suspended"
+    ]
+   }
+  },
+  {
+   "id": "Issue 11",
+   "title": "Executive payouts",
+   "answer": "Five executives are owed $3,775,000 if the company is sold, and the offer letter does not clearly say who pays.",
+   "join": "Add up five amounts, then check the offer letter's definition",
+   "checks": [
+    "C-025",
+    "C-026"
+   ],
+   "steps": [
+    {
+     "fact": "The five amounts",
+     "file": "employment-agreements-summary.docx",
+     "pattern": "\\$1,312,500 \\+ \\$1,312,500 \\+ \\$425,000 \\+ \\$375,000 \\+ \\$350,000 = \\$3,775,000",
+     "key": "payouts"
+    },
+    {
+     "fact": "Offer letter's definition",
+     "file": "executed-loi.docx",
+     "pattern": "\"Transaction Expenses\" shall mean[^;:]*?in connection with the Transaction"
+    },
+    {
+     "fact": "Confirmed as open",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "Classification of these payments.*?LOI or this data package"
+    }
+   ],
+   "enough": {
+    "employment-agreements-summary.docx": [
+     "= \\$3,775,000"
+    ],
+    "executed-loi.docx": [
+     "\"Transaction Expenses\" shall mean"
+    ]
+   }
+  },
+  {
+   "id": "Issue 12",
+   "title": "Loan must be repaid at closing",
+   "answer": "All $38.7M is due within 5 business days of a sale, plus a 1% fee of about $263,000. The offer letter's net debt definition leaves the fee out.",
+   "join": "Combine the loan rules, then check the offer letter's definition",
+   "checks": [
+    "C-027",
+    "C-028",
+    "C-029",
+    "C-047"
+   ],
+   "steps": [
+    {
+     "fact": "5-day repayment",
+     "file": "credit-agreement-summary.docx",
+     "pattern": "shall, within five \\(5\\) business days following such Change of Control, prepay in full[^,.]*",
+     "key": "prepay"
+    },
+    {
+     "fact": "Total owed",
+     "file": "credit-agreement-summary.docx",
+     "pattern": "total funded debt under the Credit Agreement was \\$38,700,000[^.]*",
+     "key": "debt"
+    },
+    {
+     "fact": "Fee applies to a sale",
+     "file": "credit-agreement-summary.docx",
+     "pattern": "any mandatory prepayment triggered by a Change of Control is subject to the same prepayment premium schedule"
+    },
+    {
+     "fact": "Fee ends January 16, 2026",
+     "file": "credit-agreement-summary.docx",
+     "pattern": "After January 16, 2026 \\| No prepayment premium"
+    },
+    {
+     "fact": "Offer letter's definition",
+     "file": "executed-loi.docx",
+     "pattern": "\"Net Debt\" shall mean: \\(i\\) all outstanding indebtedness for borrowed money",
+     "key": "loi_debt"
+    }
+   ],
+   "enough": {
+    "credit-agreement-summary.docx": [
+     "five \\(5\\) business days",
+     "\\$38,700,000",
+     "After January 16, 2026"
+    ],
+    "executed-loi.docx": [
+     "\"Net Debt\" shall mean"
+    ]
+   }
+  },
+  {
+   "id": "Issue 13",
+   "title": "Asbestos wind-down",
+   "answer": "The $1.8M add-back is the largest adjustment. RES did asbestos work from 2012 to 2023, so later claims are possible.",
+   "join": "Link an accounting adjustment to the history behind it",
+   "checks": [
+    "C-030",
+    "C-031"
+   ],
+   "steps": [
+    {
+     "fact": "The add-back",
+     "file": "qoe-data-request-response.xlsx",
+     "pattern": "\\[Sheet: EBITDA Bridge & Adjustments \\| R\\d+\\][^|]*\\| Description: Costs associated with winding down asbestos[^.]*",
+     "key": "asbestos"
+    },
+    {
+     "fact": "Years of work",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "operated an asbestos abatement service line from 2012 through September 30, 2023",
+     "key": "asbestos_years"
+    },
+    {
+     "fact": "Risk of later claims",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "there exists the potential for long-tail personal injury claims[^.]*"
+    }
+   ],
+   "enough": {
+    "litigation-regulatory-summary.docx": [
+     "2012 through September 30, 2023",
+     "long-tail personal injury",
+     "\\$1\\.8 million in FY2024",
+     "non-recurring add-back"
+    ]
+   }
+  },
+  {
+   "id": "Parties",
+   "title": "Memo addressed to the right people",
+   "answer": "From Thornfield & Associates LLP to Sycamore Capital Partners.",
+   "join": "Find the buyer's lawyer, not the seller's",
+   "checks": [
+    "C-045"
+   ],
+   "steps": [
+    {
+     "fact": "Buyer's lawyer",
+     "file": "executed-loi.docx",
+     "pattern": "the Buyer, its legal counsel \\(Thornfield & Associates LLP\\)"
+    }
+   ],
+   "enough": {
+    "executed-loi.docx": [
+     "Thornfield"
+    ]
+   }
+  },
+  {
+   "id": "Customers",
+   "title": "Top customer figures",
+   "answer": "The top 10 are 67% of revenue; DOE is 19.2% and Consolidated Mining is 11.4%.",
+   "join": "Read one table",
+   "checks": [
+    "C-046"
+   ],
+   "steps": [
+    {
+     "fact": "Top 10",
+     "file": "customer-contract-summary.xlsx",
+     "pattern": "Top 10 customers account for 67\\.0% of total FY2024 TTM revenue",
+     "key": "top10"
+    },
+    {
+     "fact": "DOE",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "\\$24\\.4 million, or 19\\.2%",
+     "key": "doe_share"
+    },
+    {
+     "fact": "Consolidated Mining",
+     "file": "confidential-information-memorandum.docx",
+     "pattern": "\\$14\\.5 million, or 11\\.4%",
+     "key": "mining"
+    }
+   ],
+   "enough": {
+    "customer-contract-summary.xlsx": [
+     "67\\.0%",
+     "19\\.2%",
+     "11\\.4%"
+    ]
+   }
+  },
+  {
+   "id": "Add-backs",
+   "title": "The five EBITDA add-backs",
+   "answer": "$1.2M + $0.95M + $0.65M + $0.8M + $1.8M = $5.4M.",
+   "join": "Read one list",
+   "checks": [
+    "C-048"
+   ],
+   "steps": [
+    {
+     "fact": "The list",
+     "file": "credit-agreement-summary.docx",
+     "pattern": "Litigation settlement costs: \\$1,200,000[\\s\\S]*?wind-down costs: \\$1,800,000",
+     "key": "addbacks"
+    }
+   ],
+   "enough": {
+    "credit-agreement-summary.docx": [
+     "\\$950,000"
+    ]
+   }
+  },
+  {
+   "id": "Holdback",
+   "title": "Holdback and survival periods",
+   "answer": "10% held back; 18 months for general claims, 6 years for environmental and tax.",
+   "join": "Read one section",
+   "checks": [
+    "C-049"
+   ],
+   "steps": [
+    {
+     "fact": "Holdback",
+     "file": "executed-loi.docx",
+     "pattern": "an amount equal to ten percent \\(10%\\) of the Enterprise Value",
+     "key": "holdback"
+    },
+    {
+     "fact": "General claims",
+     "file": "executed-loi.docx",
+     "pattern": "General representations and warranties: eighteen \\(18\\) months[^.]*",
+     "key": "survival"
+    },
+    {
+     "fact": "Environmental claims",
+     "file": "executed-loi.docx",
+     "pattern": "Environmental representations and warranties: six \\(6\\) years[^.]*"
+    },
+    {
+     "fact": "Tax claims",
+     "file": "executed-loi.docx",
+     "pattern": "[^\\n]*[Tt]ax[^\\n]*six \\(6\\) years[^.]*"
+    }
+   ],
+   "enough": {
+    "executed-loi.docx": [
+     "ten percent",
+     "six \\(6\\) years"
+    ]
+   }
+  },
+  {
+   "id": "Ramirez",
+   "title": "Ramirez lawsuit",
+   "answer": "A former employee is suing for $4.8M over contamination exposure (filed August 2024).",
+   "join": "Read one section",
+   "checks": [
+    "C-050"
+   ],
+   "steps": [
+    {
+     "fact": "The claim",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "This is a personal injury action brought by Miguel Ramirez[^.]*",
+     "key": "ramirez"
+    },
+    {
+     "fact": "Amount",
+     "file": "litigation-regulatory-summary.docx",
+     "pattern": "[^.\\n]*\\$4\\.8 million[^.\\n]*"
+    }
+   ],
+   "enough": {
+    "litigation-regulatory-summary.docx": [
+     "Ramirez",
+     "\\$4\\.8 million"
+    ]
+   }
+  }
+ ]
+}

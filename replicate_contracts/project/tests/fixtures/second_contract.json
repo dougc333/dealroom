@@ -1,0 +1,47 @@
+{
+  "contracts": [
+    {
+      "doc_id": "SYNTHETIC_EXCITE_SEARCH_SERVICES_AGREEMENT",
+      "title": "Search Services Agreement (synthetic test contract)",
+      "contract_type": "Services",
+      "agreement_date": "1999-03-01",
+      "effective_date": "1999-03-01",
+      "expiration_date": "2001-02-28",
+      "term_text": "This Agreement begins on the Effective Date and ends on February 28, 2001.",
+      "auto_renew": false,
+      "notice_period_days": 30
+    }
+  ],
+  "parties": [
+    {"name": "Excite, Inc.", "aliases": ["Excite"]},
+    {"name": "Acme Search Corp.", "aliases": ["Provider"]}
+  ],
+  "clauses": [
+    {
+      "clause_id": "a1000000-0000-4000-8000-000000000001",
+      "category": "Anti-Assignment",
+      "text": "Provider may not assign this Agreement without the prior written consent of Excite.",
+      "chunk_id": "c2000000-0000-4000-8000-000000000002"
+    },
+    {
+      "clause_id": "a1000000-0000-4000-8000-000000000002",
+      "category": "Non-Compete",
+      "text": "During the term, Provider shall not offer search services to any other web portal.",
+      "chunk_id": "c2000000-0000-4000-8000-000000000003"
+    }
+  ],
+  "jurisdictions": [
+    {"name": "New York"}
+  ],
+  "relationships": [
+    {"type": "PARTY_TO", "source": "Excite, Inc.", "target": "SYNTHETIC_EXCITE_SEARCH_SERVICES_AGREEMENT", "chunk_id": "c2000000-0000-4000-8000-000000000001", "role": "Excite"},
+    {"type": "PARTY_TO", "source": "Acme Search Corp.", "target": "SYNTHETIC_EXCITE_SEARCH_SERVICES_AGREEMENT", "chunk_id": "c2000000-0000-4000-8000-000000000001", "role": "Provider"},
+    {"type": "GOVERNED_BY", "source": "SYNTHETIC_EXCITE_SEARCH_SERVICES_AGREEMENT", "target": "New York", "chunk_id": "c2000000-0000-4000-8000-000000000003", "role": null},
+    {"type": "HAS_CLAUSE", "source": "SYNTHETIC_EXCITE_SEARCH_SERVICES_AGREEMENT", "target": "a1000000-0000-4000-8000-000000000001", "chunk_id": "c2000000-0000-4000-8000-000000000002", "role": null},
+    {"type": "BINDS", "source": "a1000000-0000-4000-8000-000000000001", "target": "Acme Search Corp.", "chunk_id": "c2000000-0000-4000-8000-000000000002", "role": null},
+    {"type": "BENEFITS", "source": "a1000000-0000-4000-8000-000000000001", "target": "Excite, Inc.", "chunk_id": "c2000000-0000-4000-8000-000000000002", "role": null},
+    {"type": "HAS_CLAUSE", "source": "SYNTHETIC_EXCITE_SEARCH_SERVICES_AGREEMENT", "target": "a1000000-0000-4000-8000-000000000002", "chunk_id": "c2000000-0000-4000-8000-000000000003", "role": null},
+    {"type": "BINDS", "source": "a1000000-0000-4000-8000-000000000002", "target": "Acme Search Corp.", "chunk_id": "c2000000-0000-4000-8000-000000000003", "role": null},
+    {"type": "BENEFITS", "source": "a1000000-0000-4000-8000-000000000002", "target": "Excite, Inc.", "chunk_id": "c2000000-0000-4000-8000-000000000003", "role": null}
+  ]
+}

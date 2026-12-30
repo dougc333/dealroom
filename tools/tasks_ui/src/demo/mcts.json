@@ -1,0 +1,1059 @@
+{
+ "settings": {
+  "rollouts": 16,
+  "exploration_c": 1.414,
+  "branch_factor": 3,
+  "max_depth": 3,
+  "hop_budget": 2
+ },
+ "topics": [
+  {
+   "id": "n1",
+   "label": "Commercial/Contracts"
+  },
+  {
+   "id": "n2",
+   "label": "Employment/Benefits"
+  },
+  {
+   "id": "n3",
+   "label": "Environmental/Permits"
+  },
+  {
+   "id": "n4",
+   "label": "Financial/QoE"
+  },
+  {
+   "id": "n5",
+   "label": "Insurance"
+  },
+  {
+   "id": "n6",
+   "label": "Litigation/Regulatory"
+  },
+  {
+   "id": "n7",
+   "label": "Corporate/Structure"
+  }
+ ],
+ "tries": [
+  {
+   "n": 1,
+   "topic": "n1",
+   "status": "confirmed_red_flag",
+   "score": 2.2093,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "topic": "n2",
+   "status": "confirmed_red_flag",
+   "score": 2.1077,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 0.0,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "topic": "n3",
+   "status": "confirmed_red_flag",
+   "score": 2.2088,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 0.8326,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 0.8326,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "topic": "n4",
+   "status": "confirmed_red_flag",
+   "score": 1.25,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 1.0481,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.0481,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.0481,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "topic": "n5",
+   "status": "confirmed_red_flag",
+   "score": 2.2094,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 1.1774,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.1774,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.1774,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.1774,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "topic": "n6",
+   "status": "confirmed_red_flag",
+   "score": 1.45,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 1.2686,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.2686,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.2686,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.2686,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 1,
+     "average": 2.2094,
+     "curiosity": 1.2686,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "topic": "n7",
+   "status": "duplicate",
+   "score": -0.25,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 1.3386,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.3386,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.3386,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.3386,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 1,
+     "average": 2.2094,
+     "curiosity": 1.3386,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 1,
+     "average": 1.45,
+     "curiosity": 1.3386,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 0,
+     "average": 0.0,
+     "curiosity": null,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "topic": "n5",
+   "status": "confirmed_red_flag",
+   "score": 1.8565,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 1.395,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.395,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.395,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.395,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 1,
+     "average": 2.2094,
+     "curiosity": 1.395,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 1,
+     "average": 1.45,
+     "curiosity": 1.395,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.395,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "topic": "n1",
+   "status": "confirmed_red_flag",
+   "score": 1.25,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 1,
+     "average": 2.2093,
+     "curiosity": 1.442,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.442,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.442,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.442,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 2,
+     "average": 2.033,
+     "curiosity": 1.0197,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 1,
+     "average": 1.45,
+     "curiosity": 1.442,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.442,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "topic": "n3",
+   "status": "confirmed_red_flag",
+   "score": 1.45,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.0481,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.4823,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 1,
+     "average": 2.2088,
+     "curiosity": 1.4823,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.4823,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 2,
+     "average": 2.033,
+     "curiosity": 1.0481,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 1,
+     "average": 1.45,
+     "curiosity": 1.4823,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.4823,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "topic": "n2",
+   "status": "confirmed_red_flag",
+   "score": 1.8044,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.073,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 1,
+     "average": 2.1077,
+     "curiosity": 1.5174,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 2,
+     "average": 1.8294,
+     "curiosity": 1.073,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.5174,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 2,
+     "average": 2.033,
+     "curiosity": 1.073,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 1,
+     "average": 1.45,
+     "curiosity": 1.5174,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.5174,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "topic": "n6",
+   "status": "confirmed_red_flag",
+   "score": 2.0153,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.095,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 2,
+     "average": 1.956,
+     "curiosity": 1.095,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 2,
+     "average": 1.8294,
+     "curiosity": 1.095,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.5485,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 2,
+     "average": 2.033,
+     "curiosity": 1.095,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 1,
+     "average": 1.45,
+     "curiosity": 1.5485,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.5485,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "topic": "n5",
+   "status": "duplicate",
+   "score": -0.25,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.1147,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 2,
+     "average": 1.956,
+     "curiosity": 1.1147,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 2,
+     "average": 1.8294,
+     "curiosity": 1.1147,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.5764,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 2,
+     "average": 2.033,
+     "curiosity": 1.1147,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 2,
+     "average": 1.7327,
+     "curiosity": 1.1147,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.5764,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "topic": "n2",
+   "status": "confirmed_red_flag",
+   "score": 1.25,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.1325,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 2,
+     "average": 1.956,
+     "curiosity": 1.1325,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 2,
+     "average": 1.8294,
+     "curiosity": 1.1325,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.6015,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 3,
+     "average": 1.272,
+     "curiosity": 0.9247,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 2,
+     "average": 1.7327,
+     "curiosity": 1.1325,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.6015,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "topic": "n4",
+   "status": "cleared_non_issue",
+   "score": 0.35,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.1487,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 3,
+     "average": 1.7207,
+     "curiosity": 0.9379,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 2,
+     "average": 1.8294,
+     "curiosity": 1.1487,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 1,
+     "average": 1.25,
+     "curiosity": 1.6245,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 3,
+     "average": 1.272,
+     "curiosity": 0.9379,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 2,
+     "average": 1.7327,
+     "curiosity": 1.1487,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.6245,
+     "headStart": 0.0375
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "topic": "n3",
+   "status": "confirmed_red_flag",
+   "score": 2.2088,
+   "options": [
+    {
+     "id": "n1",
+     "visits": 2,
+     "average": 1.7296,
+     "curiosity": 1.1636,
+     "headStart": 0.075
+    },
+    {
+     "id": "n2",
+     "visits": 3,
+     "average": 1.7207,
+     "curiosity": 0.9501,
+     "headStart": 0.075
+    },
+    {
+     "id": "n3",
+     "visits": 2,
+     "average": 1.8294,
+     "curiosity": 1.1636,
+     "headStart": 0.075
+    },
+    {
+     "id": "n4",
+     "visits": 2,
+     "average": 0.8,
+     "curiosity": 1.1636,
+     "headStart": 0.075
+    },
+    {
+     "id": "n5",
+     "visits": 3,
+     "average": 1.272,
+     "curiosity": 0.9501,
+     "headStart": 0.075
+    },
+    {
+     "id": "n6",
+     "visits": 2,
+     "average": 1.7327,
+     "curiosity": 1.1636,
+     "headStart": 0.075
+    },
+    {
+     "id": "n7",
+     "visits": 1,
+     "average": -0.25,
+     "curiosity": 1.6456,
+     "headStart": 0.0375
+    }
+   ]
+  }
+ ],
+ "theories": [
+  "Change of Control Definition Discrepancy",
+  "Executive Compensation and Change of Control Implications",
+  "Assignment and Change-of-Control Clause in Customer Contracts"
+ ],
+ "spotlight": [
+  {
+   "reply": {
+    "hypotheses": [
+     {
+      "title": "Change of Control Definition Discrepancy",
+      "question": "Does the definition of 'Change of Control' in the employment agreements align with the treatment of Change of Control provisions in the credit agreement, particularly regarding breach and cure periods?"
+     },
+     {
+      "title": "Executive Compensation and Change of Control Implications",
+      "question": "Are there specific provisions in Sandra Oakes' employment agreement (dated September 1) that address Change of Control scenarios, and do these align with the broader company-wide definitions and covenants?"
+     },
+     {
+      "title": "Assignment and Change-of-Control Clause in Customer Contracts",
+      "question": "Does the customer contract with an assignment/change-of-control clause require notification or consent in the event of a Change of Control, and is this consistent with the definitions in employment and credit agreements?"
+     }
+    ]
+   },
+   "seconds": 15.4,
+   "result": null
+  },
+  {
+   "reply": {
+    "action": "search",
+    "query": "Change of Control employment agreements credit agreement"
+   },
+   "seconds": 2.2,
+   "result": {
+    "type": "search",
+    "query": "Change of Control employment agreements credit agreement",
+    "hits": [
+     {
+      "doc": "employment-agreements-summary.docx",
+      "text": "For purposes of these agreements, \"Change of Control\" is defined in each agreement as any transaction or series of related transactions resulting in a change of more than 50% of the outstanding voting equity of the Company, including without limitation a stock acquisition, merger, consolidation, or sale of substantially all of the assets of the Company. Each agreement specifies that the applicable change-of-control severance payment is due within 30 days of the closing of the qualifying transaction.\nSection 3: Detailed Narrative — Derek Calloway, Chief Executive Officer"
+     },
+     {
+      "doc": "credit-agreement-summary.docx",
+      "text": "Mandatory Prepayment upon Change of Control. Section 2.11(c) of the Credit Agreement provides that upon the occurrence of a Change of Control, the Borrower shall immediately notify the Lender and shall, within five (5) business days following such Change of Control, prepay in full all outstanding Obligations under the Credit Agreement. \"Obligations\" includes all outstanding principal, accrued and unpaid interest, fees, and any applicable prepayment premium (as described in Section 9 below). As of September 30, 2024, total outstanding Obligations under the Credit Agreement include $12,400,000 u"
+     },
+     {
+      "doc": "qoe-data-request-response.xlsx",
+      "text": "[Sheet: Executive Compensation | R12] Name: Note: Total Change-of-Control Severance Obligation: | Title: All five employment agreements define 'Change of Contro"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "action": "read",
+    "doc_id": "employment-agreements-summary.docx",
+    "start_line": 30
+   },
+   "seconds": 2.9,
+   "result": {
+    "type": "read",
+    "doc": "employment-agreements-summary.docx",
+    "from": 30,
+    "to": 46,
+    "total": 106,
+    "text": "For purposes of these agreements, \"Change of Control\" is defined in each agreement as any transaction or series of related transactions resulting in a change of more than 50% of the outstanding voting equity of the Company, including without limitation a stock acquisition, merger, consolidation, or sale of substantially all of the assets of the Company. Each agreement specifies that the applicable change-of-control severance payment is due within 30 days of the closing of the qualifying transaction.\nSection 3: Detailed Narrative — Derek Calloway, Chief Executive Officer\nDerek Calloway co-founded Ridgeline Environmental Services in 2009 and has served as Chief Executive Officer since the Company's inception. His employment agreement was originally executed in 2009 and was subsequently amended and restated effective January 1, 2018, to reflect updated compensation terms and expanded restri"
+   }
+  },
+  {
+   "reply": {
+    "action": "conclude",
+    "title": "Change of Control Provisions in Employment Agreements and Credit Agreement",
+    "status": "confirmed_red_flag",
+    "category": "Corporate/Governance",
+    "severity": "High",
+    "summary": "The definition of 'Change of Control' in the employment agreements aligns with the credit agreement in that both define it as a transaction resulting in a change of more than 50% of the outstanding voting equity of the Company. However, the employment agreements specify that the applicable change-of-control severance payment is due within 30 days of the closing of the qualifying transaction, while the credit agreement requires prepayment of all obligations within five (5) business days following the Change of Control. This discrepancy in the timing of obligations could create operational and financial challenges for the buyer, particularly given the total change-of-control severance obligation of $3,775,000.",
+    "financial_exposure": "The total change-of-control severance obligation is $3,775,000. This amount must be considered in the context of the credit agreement's requirement for immediate prepayment of all obligations, which includes applicable prepayment premiums.",
+    "exposure_usd": 3775000,
+    "support_docs": [
+     "employment-agreements-summary.docx",
+     "credit-agreement-summary.docx",
+     "qoe-data-request-response.xlsx"
+    ],
+    "quotes": [
+     {
+      "doc_id": "employment-agreements-summary.docx",
+      "location": "Section 3: Detailed Narrative — Derek Calloway, Chief Executive Officer",
+      "quote": "Each agreement specifies that the applicable change-of-control severance payment is due within 30 days of the closing of the qualifying transaction."
+     },
+     {
+      "doc_id": "credit-agreement-summary.docx",
+      "location": "Mandatory Prepayment upon Change of Control",
+      "quote": "Section 2.11(c) of the Credit Agreement provides that upon the occurrence of a Change of Control, the Borrower shall immediately notify the Lender and shall, within five (5) business days following such Change of Control, prepay in full all outstanding Obligations under the Credit Agreement."
+     },
+     {
+      "doc_id": "qoe-data-request-response.xlsx",
+      "location": "Sheet: Executive Compensation | R12",
+      "quote": "Total Change-of-Control Severance Obligation: $3,775,000."
+     }
+    ],
+    "recommended_action": "The buyer should negotiate with the seller to clarify the classification of the change-of-control severance payments (as either a seller transaction expense or a buyer-borne cost) and ensure that the timing of these payments is aligned with the credit agreement's prepayment requirements. This may involve adjusting the transaction structure or securing additional financing to cover the immediate prepayment obligations under the credit agreement.",
+    "open_questions": "The classification of the change-of-control severance payments as either a seller transaction expense or a buyer-borne cost has not been addressed in the LOI or this data package. Further clarification is needed to determine the appropriate allocation of these costs."
+   },
+   "seconds": 52.8,
+   "result": null
+  }
+ ]
+}

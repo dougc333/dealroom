@@ -1,0 +1,21 @@
+{
+  "title": "Phase 3 · Facts to graph: the data between the steps",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is written on the arrow. Example: Vitamin Shoppe.",
+  "svg_title": "contract-graphrag phase 3: from one graph per contract to one global Neo4j graph",
+  "flow": [
+    {"kind": "start", "type": "file", "title": "one graph per contract, as extracted", "example": "data/interim/facts/<contract>.json · written by phase 2"},
+    {"kind": "step", "name": "clause_check.py · check_file() × 30", "what": "the LLM checks each clause: does it fit its category?",
+     "uses": ["llm.py", "prompt.py", "extract.py", "schema.py"], "api": "OpenAI, once per clause", "note": "verdicts cached in data/interim/clause_checks/"},
+    {"kind": "data", "type": "file", "title": "facts_checked/<contract>.json · 30 graphs", "example": "Vitamin Shoppe: 11 clauses → 7 kept · all 30: 250 → 175"},
+    {"kind": "step", "name": "load.py · prepare()", "what": "one spelling per party and law; the OpenArch id per contract",
+     "uses": ["normalize.py"], "side": [["py", "doc_ids · 30"]],
+     "note": "doc_ids: resolve_doc_ids() finds each PDF name in OpenArch"},
+    {"kind": "data", "type": "py", "title": "list[ContractGraph] · 30", "example": "\"Stremick's\" = \"Stremicks\" · \"PRC\" → \"People's Republic of China\""},
+    {"kind": "step", "name": "neo4j_load.py · load_contract() × 30", "what": "MERGE per contract; then load_amends()",
+     "uses": ["schema.py"], "api": "Neo4j (Bolt), one transaction per contract", "side": [["py", "AMENDS · 2"]],
+     "note": "AMENDS: load.py + amends.py read the file names, not the LLM"},
+    {"kind": "end", "type": "db", "title": "the global graph of the 30 contracts", "example": "Contract 30 · Party 31 · Clause 175 · Jurisdiction 8 · 727 relationships"}
+  ],
+  "footer": "load.py runs the last two steps, after resolve_doc_ids(); extraction_eval.py reads the same checked graphs (no LLM) and writes docs/evaluation/phase-3-extraction.md.",
+  "run": "Run: clause_check, then graph.load  ·  about 250 LLM calls for the check; the load makes none"
+}

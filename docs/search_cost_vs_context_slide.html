@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Multi-Hop Search Cost &amp; Context Window Trade-Offs</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: 1280px 720px; margin: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: #0b1120; color: #e2e8f0;
+  }
+  .slide {
+    width: 1280px; height: 720px; padding: 40px 56px 32px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(circle at 90% 10%, rgba(45, 212, 191, 0.12), transparent 40%), #0b1120;
+  }
+  .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #2dd4bf; margin-bottom: 6px;
+  }
+  h1 { font-size: 32px; font-weight: 800; color: #f8fafc; letter-spacing: -0.02em; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 18px 0 16px;
+    background: #11192c; border: 1px solid #243352; border-radius: 12px; overflow: hidden;
+  }
+  th {
+    text-align: left; font-size: 13px; font-weight: 700; color: #94a3b8;
+    padding: 13px 18px; background: #162138; border-bottom: 1px solid #263554;
+  }
+  td {
+    padding: 13px 18px; font-size: 14.5px; line-height: 1.4;
+    border-bottom: 1px solid rgba(38, 53, 84, 0.7); color: #e2e8f0; vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.win td { background: rgba(45, 212, 191, 0.11); color: #f8fafc; }
+  tr.win td:first-child { border-left: 4px solid #2dd4bf; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+    background: rgba(15, 23, 42, 0.9); color: #7dd3fc; padding: 2px 6px; border-radius: 5px;
+  }
+  b { color: #f8fafc; }
+
+  .takeaways {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 16px 22px; background: #11192c; border: 1px solid #22304c; border-radius: 12px;
+    font-size: 15px; line-height: 1.5; color: #cbd5e1;
+  }
+  .takeaways p strong { color: #f8fafc; }
+  .takeaways .hi { color: #5eead4; font-weight: 700; }
+  .takeaways .warn { color: #fca5a5; font-weight: 700; }
+
+  .foot {
+    display: flex; justify-content: space-between; font-size: 12px; color: #64748b;
+    padding-top: 10px; border-top: 1px solid #1e293b;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div>
+    <div class="eyebrow">Multi-Hop Retrieval · Cost &amp; Context Window</div>
+    <h1>Beam Search vs. ReAct: LLM Calls, Token Cost &amp; Context Limits</h1>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:38%">Approach</th>
+        <th style="width:27%">LLM calls per question</th>
+        <th style="width:35%">Token cost pattern</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>1-shot Hybrid</b> (<code>BM25 + Vector DB + local Reranker</code>) + 1 LLM answer</td>
+        <td><b>1</b> LLM call</td>
+        <td><b>Cheapest</b> — only pays for 1 final answer call; embedding &amp; <code>bge-reranker-v2-m3</code> are free/pennies</td>
+      </tr>
+      <tr>
+        <td><b>Short ReAct</b> (2–3 hops, e.g. <code>email_qa.py</code>)</td>
+        <td><b>2–3</b> LLM calls</td>
+        <td><b>Cheap</b> — ~10× fewer calls than LLM-guided Beam/MCTS</td>
+      </tr>
+      <tr>
+        <td><b>LLM-guided Beam / MCTS</b> (LLM rates every opened passage, e.g. <code>k=40</code> in <code>search_app</code>)</td>
+        <td><b>~41</b> LLM calls (<code>k × (700 in, 130 out)</code>)</td>
+        <td><b>Expensive</b> — ~10×–15× more calls than 3-hop ReAct</td>
+      </tr>
+      <tr>
+        <td><b>Long ReAct</b> (20–30 turns, e.g. <code>hapi</code> Opus or <code>tasks_ui</code>)</td>
+        <td><b>20–30</b> LLM calls, <b>growing context</b> each turn</td>
+        <td><b>Most expensive</b> — prompt tokens grow quadratically as conversation history piles up (until compaction!)</td>
+      </tr>
+      <tr class="win">
+        <td><b>Rule- or Reranker-guided Beam / MCTS</b> (no LLM in the loop, 1 LLM call at the end)</td>
+        <td><b>1</b> LLM call</td>
+        <td><b>Same as 1-shot</b> — extra cost is local CPU/GPU milliseconds, <b>$0</b> API cost</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="takeaways">
+    <p><strong>Why LLM-guided Beam Search costs more than short ReAct:</strong> Rating every opened passage (<code>k=40</code>) triggers ~41 separate LLM inferences per question (~10–15× more than a 2–3 hop ReAct loop). Replacing the in-loop LLM with deterministic rules + a local reranker drops search API cost to <span class="hi">$0</span> and leaves just <span class="hi">1 LLM call</span> at the end.</p>
+    <p><strong>Why long ReAct multi-hop degrades:</strong> Every ReAct turn appends prior tool outputs into one growing prompt, inflating token cost quadratically and filling the context window — causing <span class="warn">lost-in-the-middle</span> misses and triggering compaction that can evict exact filenames and cause hallucinations (e.g. <code>FileNotFoundError</code> on <code>2023 Audited Financials.xlsx</code>).</p>
+  </div>
+
+  <div class="foot">
+    <span>Dealroom · CS329Z · HAPI Multi-Hop Comparison</span>
+    <span>1 LLM Call Deterministic Beam vs. ReAct</span>
+  </div>
+</div>
+</body>
+</html>

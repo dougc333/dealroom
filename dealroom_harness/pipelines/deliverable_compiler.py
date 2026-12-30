@@ -14,6 +14,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from dealroom_harness.data import same_numbers
 from dealroom_harness.types import DealBaselineCard, DocRecord, FindingRecord
 
 CANONICAL_CATEGORIES: List[str] = [
@@ -178,7 +179,7 @@ def _quote_verified(quote: str, doc_norm: str, threshold: float = 0.88) -> bool:
         hi = min(len(doc_norm), pos + q_len + 16)
         window = doc_norm[lo:hi]
         ratio = difflib.SequenceMatcher(None, q_norm, window).ratio()
-        if ratio >= threshold:
+        if ratio >= threshold and same_numbers(q_norm, window):
             return True
 
     # Small document fallback scan
@@ -186,7 +187,7 @@ def _quote_verified(quote: str, doc_norm: str, threshold: float = 0.88) -> bool:
         stride = max(8, q_len // 5)
         for pos in range(0, max(1, len(doc_norm) - q_len + 1), stride):
             window = doc_norm[pos : pos + q_len]
-            if difflib.SequenceMatcher(None, q_norm, window).ratio() >= threshold:
+            if difflib.SequenceMatcher(None, q_norm, window).ratio() >= threshold and same_numbers(q_norm, window):
                 return True
     return False
 

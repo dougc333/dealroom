@@ -1,0 +1,43 @@
+# Data (downloaded CUAD, Neo4j/Postgres volumes, ingestion outputs)
+data/
+
+# Secrets: any .env variant, but keep the template versioned
+.env
+.env.*
+!.env.example
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Package build
+dist/
+build/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# draw.io automatic backups
+*.drawio.bkp
+.$*
+
+# Local Claude Code settings (may contain personal permissions)
+.claude/settings.local.json
+
+# Personal notes (not pushed to GitHub)
+notes/

@@ -26,6 +26,13 @@ class KG(unittest.TestCase):
         flagged = {g.nodes[e["t"]]["label"]: e["scheduled"] for e in g.edges if e["rel"] == "NEEDS_CONSENT"}
         self.assertEqual(flagged, {"Unlisted Vendor, LLC": False, "Listed Partner, LLC": True})
 
+    def test_a_name_that_is_said_to_be_missing_is_not_on_the_list(self):
+        paper = ("diligence/d/documents/1.0 Transaction/agreement-and-plan-of-merger-acme.docx", "Agreement and Plan of Merger of Acme Holdings, Inc. and Buyer Group, Inc.\n" + "General terms. " * 250
+                 + "\nSchedule 3.4 Consents\nThe schedule lists Listed Partner, LLC. Schedule 3.4 does not list Unlisted Vendor, LLC; or Omitted Vendor, LLC.\nConsents Not Listed\nThird Vendor, LLC\nSchedule 3.9 Taxes\n")
+        g = graph(paper, *[contract(w) for w in ("Unlisted Vendor", "Omitted Vendor", "Third Vendor", "Listed Partner")])
+        flagged = {g.nodes[e["t"]]["label"]: e["scheduled"] for e in g.edges if e["rel"] == "NEEDS_CONSENT"}
+        self.assertEqual(flagged, {"Unlisted Vendor, LLC": False, "Omitted Vendor, LLC": False, "Third Vendor, LLC": False, "Listed Partner, LLC": True})
+
     def test_deal_parties_never_need_consent(self):
         g = graph(contract("Unlisted Vendor"))
         for e in g.edges:

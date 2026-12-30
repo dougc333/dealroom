@@ -1,0 +1,97 @@
+.sd { max-width: 1120px; margin: 0 auto; font-size: 14px; line-height: 1.5; }
+.sd p { margin: 0; }
+.sd h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; }
+.sd-hero { padding: 4px 0 18px; font-size: 16px; }
+.sd-case { margin-top: 10px !important; color: var(--muted); }
+.sd-case strong { color: var(--text); }
+.sd code { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.sd button:focus-visible, .sd input:focus-visible, .sd summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sd .section-title { font-size: 15px; }
+.sd .btn { font-size: 13px; }
+
+/* Same rows as the MCP Trajectory tab, slightly larger for presenting. */
+.sd .badge { font-size: 11px; white-space: nowrap; }
+.sd .traj-step-head, .sd .btn { font-family: inherit; }
+.sd .traj-step-head { font-size: 14px; }
+.sd .traj-step-left { flex-wrap: wrap; }
+.sd .traj-sub-label { font-size: 12.5px; }
+.sd .manifest-pre { font-size: 12.5px; max-height: 340px; overflow-y: auto; margin-bottom: 10px; }
+.sd-dim { color: var(--muted); font-size: 12px; }
+.sd-arrow { color: var(--accent); font-size: 11px; }
+.sd-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+.sd-thinkbox { margin-bottom: 10px; background: #111022; border: 1px solid #4c1d95; border-radius: 6px; padding: 8px 10px; }
+.sd-thinkbox summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #c084fc; }
+.sd-thinkbox .manifest-pre { margin: 8px 0 0; color: #d8b4fe; border-color: #3b0764; }
+.sd .sd-differs { margin-top: 8px; color: var(--amber); font-size: 13px; }
+
+.sd-scroll { overflow-x: auto; }
+.sd .data-table { font-size: 13px; }
+.sd .data-table td { vertical-align: top; font-variant-numeric: tabular-nums; }
+.sd .data-table tr.best td { background: var(--accent-dim); }
+.sd-lanes { min-width: 720px; }
+
+.sd-counter { background: var(--bg); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.sd-counts { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 8px; color: var(--muted); }
+.sd-counts strong { font-size: 18px; color: var(--text); margin-right: 3px; font-variant-numeric: tabular-nums; }
+.sd-counts .run strong { color: var(--green); }
+.sd-pills { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.sd-pill { border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 13px; line-height: 1.3; }
+.sd-pill small { display: block; font-size: 12px; }
+.sd-pill.run { border-color: var(--green); background: rgba(52, 211, 153, 0.12); }
+.sd-pill.run small { color: var(--green); }
+.sd-pill.end, .sd-pill.none { border-style: dashed; color: var(--muted); }
+
+.sd-leads, .sd-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.sd-board { align-items: start; }
+.sd-lead, .sd-try { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.sd-lead-cat { display: block; color: var(--muted); font-size: 12px; }
+.sd-lead.on { border-color: var(--accent); background: var(--accent-dim); }
+.sd-lead.off { border-style: dashed; color: var(--muted); }
+.sd .star { outline: 2px solid var(--amber); outline-offset: 1px; }
+.sd-col { display: grid; gap: 6px; }
+.sd-col-head { background: var(--panel-alt); border-radius: 6px; padding: 7px 9px; min-height: 62px; font-size: 13px; line-height: 1.3; }
+.sd-col-head span { display: block; color: var(--muted); font-size: 12px; }
+.sd-try.good { border-color: rgba(52, 211, 153, 0.55); }
+.sd-try.repeat, .sd-try.lost { border-style: dashed; color: var(--muted); }
+
+.sd-more > summary { cursor: pointer; font-weight: 700; }
+.sd-more[open] > summary { margin-bottom: 14px; }
+.sd-more > p { margin-top: 12px; }
+.sd-controls { display: flex; flex-wrap: wrap; gap: 28px; align-items: end; margin-bottom: 12px; }
+.sd-controls label { display: grid; gap: 6px; }
+.sd-controls input[type='range'] { width: 280px; max-width: 100%; accent-color: var(--accent); }
+.sd-controls .sd-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.sd .sd-ok { color: var(--green); margin-bottom: 12px; }
+.sd .sd-bad { color: var(--red); margin-bottom: 12px; }
+
+@media (max-width: 1150px) {
+  .sd-leads, .sd-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sd-board { grid-template-columns: repeat(7, 130px); overflow-x: auto; padding: 3px; }
+}
+
+.sd-sent { margin-bottom: 12px; }
+.sd-part { border: 1px solid var(--border, #1e2a3f); border-radius: 6px; padding: 8px 12px; margin-top: 6px; }
+.sd-part > summary { cursor: pointer; }
+.sd-part > summary strong { margin-right: 10px; }
+.sd-part.none { opacity: 0.6; }
+.sd-part.none strong { margin-right: 10px; }
+.sd-part .manifest-pre { margin-top: 8px; }
+
+.sd-inputs-head { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; }
+.sd-shared { border: 1px solid var(--border, #1e2a3f); border-radius: 6px; padding: 0 12px 12px; }
+.sd-questions td { white-space: normal; vertical-align: top; }
+
+.sd-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.sd-stage { display: flex; gap: 10px; text-align: left; padding: 12px; border: 1px solid var(--border, #1e2a3f); border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.sd-stage:hover { border-color: #38bdf8; }
+.sd-stage.pending { border-style: dashed; }
+.sd-stage code { font-weight: 700; }
+.sd-stage small { display: block; margin: 4px 0; opacity: 0.75; }
+.sd-stage-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #0e3a52; font-size: 13px; font-weight: 700; }
+.sd-phase { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 8px; }
+.sd-phase:first-child { margin-top: 4px; }
+.sd-phase small { display: block; margin-top: 3px; opacity: 0.75; }
+@media (max-width: 800px) { .sd-stages { grid-template-columns: 1fr; } }
+
+.sd-mark { background: #0e3a52; color: #7dd3fc; padding: 1px 3px; border-radius: 3px; }
+.sd-cut { color: #f87171; font-weight: 700; }

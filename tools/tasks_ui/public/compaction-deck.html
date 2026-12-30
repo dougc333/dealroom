@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compaction Before &amp; After — Saving Exact VDR Filenames</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070b14;
+    color: #e5ecf4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    gap: 16px;
+  }
+  .slide {
+    display: none;
+    width: 1280px;
+    height: 720px;
+    background: linear-gradient(145deg, #0f172a 0%, #111827 55%, #0c1324 100%);
+    border: 1px solid #26324d;
+    border-radius: 16px;
+    padding: 36px 44px;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #24304a;
+    padding-bottom: 14px;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .kicker.before { color: #f87171; }
+  .kicker.after  { color: #4ade80; }
+  h1 {
+    font-size: 29px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.2;
+  }
+  .badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .badge.before {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fca5a5;
+  }
+  .badge.after {
+    background: rgba(74, 222, 128, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #86efac;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 22px;
+    flex: 1;
+    min-height: 0;
+  }
+  .card {
+    background: #0b1120;
+    border: 1px solid #1f2b44;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #93c5fd;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-title .tag-before { color: #fca5a5; font-weight: 500; font-size: 12px; }
+  .card-title .tag-after  { color: #86efac; font-weight: 500; font-size: 12px; }
+
+  pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.6px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    overflow: hidden;
+    white-space: pre;
+  }
+  .kw { color: #c084fc; }
+  .cm { color: #64748b; font-style: italic; }
+  .st { color: #86efac; }
+  .hl-red {
+    display: block;
+    background: rgba(248, 113, 113, 0.14);
+    border-left: 3px solid #f87171;
+    margin: 0 -18px;
+    padding: 1px 15px;
+    color: #fee2e2;
+  }
+  .hl-green {
+    display: block;
+    background: rgba(74, 222, 128, 0.13);
+    border-left: 3px solid #4ade80;
+    margin: 0 -18px;
+    padding: 1px 15px;
+    color: #ecfdf5;
+  }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+  .callout {
+    background: #111b33;
+    border: 1px solid #243456;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .callout.before { border-left: 4px solid #f87171; }
+  .callout.after  { border-left: 4px solid #4ade80; }
+  .callout strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .callout.before strong { color: #fca5a5; }
+  .callout.after  strong { color: #86efac; }
+  .callout p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #1e293b;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #f8fafc;
+    font-size: 12px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #94a3b8;
+    border-top: 1px solid #1f2b44;
+    padding-top: 10px;
+  }
+  .metric-before { color: #fbbf24; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .metric-after  { color: #4ade80; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .nav button {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav button:hover { background: #334155; }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    body { background: #0f172a; padding: 0; gap: 0; }
+    .nav { display: none; }
+    .slide {
+      display: flex !important;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- SLIDE 1: BEFORE -->
+  <section class="slide active" id="slide-1">
+    <div class="header">
+      <div>
+        <div class="kicker before">Slide 1 of 2 &middot; BEFORE (Without Filename Saving)</div>
+        <h1>Compaction Drops Exact VDR Filenames &rarr; Agent Hallucinates</h1>
+      </div>
+      <div class="badge before">traj-20261222-023358-122556</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">
+          dealroom_harness/agent/compaction.py
+          <span class="tag-before">before commit 5bdbd4c</span>
+        </div>
+        <pre><span class="cm"># Tier 2: MHM-LRU summarizes evicted older turns</span>
+system_msg = msgs[0]
+cur_idx = _find_current_user_idx(msgs, current_user_msg)
+older = [m <span class="kw">for</span> m <span class="kw">in</span> msgs[1:cur_idx] <span class="kw">if not</span> _is_memory_msg(m)]
+<span class="kw">if</span> older:
+    update_one_head(bank, older, aux_lm, max_tokens_per_head)
+
+tail = msgs[cur_idx:]
+<span class="hl-red">rendered_mem = bank.render()  <span class="cm"># No filenames saved or pinned!</span></span>
+rebuilt = [dict(system_msg)]
+<span class="kw">if</span> rendered_mem:
+    rebuilt.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: rendered_mem})
+rebuilt.extend(dict(m) <span class="kw">for</span> m <span class="kw">in</span> tail)
+
+<span class="kw">if</span> count_message_tokens(rebuilt) &lt;= context_budget:
+    <span class="kw">return</span> rebuilt
+
+<span class="cm"># Tier 3: Extreme budget fallback trims Turn-0 manifest</span>
+sys_copy = dict(system_msg)
+cur_copy = dict(cur_entry)
+<span class="hl-red"><span class="kw">if</span> cur_tokens &gt; room_for_cur:</span>
+<span class="hl-red">    cur_copy[<span class="st">"content"</span>] = _cap_to_tokens(cur_copy[<span class="st">"content"</span>], room_for_cur)</span>
+<span class="kw">return</span> [sys_copy, cur_copy]</pre>
+      </div>
+
+      <div class="right-col">
+        <div class="callout before">
+          <strong>1. Manifest Filenames Wiped Out</strong>
+          <p>Compaction shrank context from <code>15,999</code> tok (Step #8) down to <code>1,646</code> tok (Step #10), evicting <code>qoe-data-request-response.xlsx</code>.</p>
+        </div>
+        <div class="callout before">
+          <strong>2. Silent Compaction (No Event Logged)</strong>
+          <p><code>tools.py</code> called <code>compact_messages()</code> without recording a <code>compaction</code> event, so the drop was only visible in the token count.</p>
+        </div>
+        <div class="callout before">
+          <strong>3. Result: Hallucinated Filename</strong>
+          <p>On the next turn, the model invented <code>2023 Audited Financials.xlsx</code> and hit <code>FileNotFoundError</code> (Step #13), then insisted in <code>&lt;think&gt;</code> that the manifest listed it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Project Ridgeline (corporate-ma) &middot; 13 flat VDR files &middot; context_budget = 16,000 tok</span>
+      <span class="metric-before">Step #8: 15,999 tok &rarr; Step #10: 1,646 tok &rarr; Step #13: FileNotFoundError</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: AFTER -->
+  <section class="slide" id="slide-2">
+    <div class="header">
+      <div>
+        <div class="kicker after">Slide 2 of 2 &middot; AFTER (With Filename Saving)</div>
+        <h1>Deterministically Pin Exact VDR Filenames Across Compaction</h1>
+      </div>
+      <div class="badge after">traj-20261222-044440-cc63a4</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">
+          dealroom_harness/agent/compaction.py
+          <span class="tag-after">commit 5bdbd4c</span>
+        </div>
+        <pre><span class="hl-green">PINNED_FILES_HEADER = <span class="st">"[Pinned Exact VDR Filenames — use ONLY these exact names]: "</span></span>
+<span class="hl-green"><span class="kw">def</span> _extract_pinned_filenames(messages, limit=30):</span>
+<span class="hl-green">    <span class="cm"># Regex-harvest exact .xlsx (first) + .docx/.pdf names</span></span>
+<span class="hl-green">    <span class="kw">return</span> (xlsx_first + others)[:limit]</span>
+
+<span class="cm"># Inside compact_messages() — BEFORE any tier compacts or trims:</span>
+<span class="hl-green">pinned_files = _extract_pinned_filenames(msgs)</span>
+<span class="hl-green">pinned_line = (PINNED_FILES_HEADER + <span class="st">", "</span>.join(pinned_files)) <span class="kw">if</span> pinned_files <span class="kw">else</span> <span class="st">""</span></span>
+
+<span class="cm"># Tier 2: Pin exact VDR filenames into the MHM-LRU memory bank</span>
+rendered_mem = bank.render()
+<span class="hl-green"><span class="kw">if</span> pinned_line:</span>
+<span class="hl-green">    rendered_mem = <span class="st">f"{rendered_mem}\n\n{pinned_line}"</span> <span class="kw">if</span> rendered_mem <span class="kw">else</span> <span class="st">f"{MEMORY_HEADER}\n{pinned_line}"</span></span>
+
+<span class="cm"># Tier 3: Even under extreme budget trim, prepend pinned filenames</span>
+<span class="hl-green"><span class="kw">if</span> pinned_line <span class="kw">and</span> PINNED_FILES_HEADER <span class="kw">not in</span> cur_copy.get(<span class="st">"content"</span>, <span class="st">""</span>):</span>
+<span class="hl-green">    cur_copy[<span class="st">"content"</span>] = <span class="st">f"{pinned_line}\n\n{cur_copy.get('content', '')}"</span></span></pre>
+      </div>
+
+      <div class="right-col">
+        <div class="callout after">
+          <strong>1. Filenames Harvested Before Compaction</strong>
+          <p><code>_extract_pinned_filenames()</code> extracts exact VDR filenames (<code>.xlsx</code> prioritized) before Tier 2 or Tier 3 can evict them.</p>
+        </div>
+        <div class="callout after">
+          <strong>2. Survives Every Compaction Tier</strong>
+          <p>Appended to the MHM-LRU memory bank in Tier 2 and prepended to <code>cur_copy</code> in Tier 3, so exact filenames never disappear.</p>
+        </div>
+        <div class="callout after">
+          <strong>3. Logged + Actionable Fallback</strong>
+          <p><code>tools.py</code> logs visible <code>COMPACTION</code> events (Steps #12 &amp; #14) and <code>FileNotFoundError</code> lists <code>Available .xlsx workbooks in VDR</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Commits ebc2cf8 &amp; 5bdbd4c &middot; Zero hallucinated filenames after compaction</span>
+      <span class="metric-after">Step #12: 18,196 &rarr; 13,503 tok &middot; [Pinned Exact VDR Filenames] preserved</span>
+    </div>
+  </section>
+
+  <div class="nav">
+    <button onclick="show(0)">&larr; Slide 1: Before</button>
+    <span id="counter">1 / 2 (use &larr; / &rarr; keys, or Print &rarr; Save as PDF)</span>
+    <button onclick="show(1)">Slide 2: After &rarr;</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let cur = 0;
+    function show(i) {
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+      document.getElementById('counter').textContent = `${cur + 1} / ${slides.length} (use ← / → keys, or Print → Save as PDF)`;
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+  </script>
+</body>
+</html>

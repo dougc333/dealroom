@@ -1,0 +1,372 @@
+# The full question for each short title, and what a right answer must state. Written by Claude from the grading points, not by a lawyer.
+# id|question|must state (; between things that all have to be there, / between spellings that count as the same, - when no word or figure can be checked)
+198|Which landlord consent required for the London lease is missing from Schedule 4.4?|Great Portland
+269|Is there a signed consent or waiver from Cavalry Toys for the change of control under the master toy license?|-
+189|Are there signed retention agreements for the news leaders Vanessa Ortiz and Alan McPhee?|-
+081|By how many shares did the June 28, 2024 retention RSU grant exceed the shares left under the 2014 Equity Incentive Plan?|2.3 million
+429|How much cash did the plaintiffs demand to settle the local broadcast advertising antitrust MDL?|$260 million
+087|How many Class A shares are registered to Coastline Amusements Holdings, LLC?|40,750,000/40.75 million
+184|Were the 90-day New York WARN notices for the Project Horizon separations sent in time?|-
+176|How large is Miriam Chao's retention award?|$9.5 million
+131|Which distributor's exclusive clip rights does the free tier of StreamOne conflict with?|PrismStream
+416|Which tax issues are missing from Section 4.15 of the disclosure schedules?|-
+005|How much accrued success fee for Ironford did the June 30, 2024 trial balance record?|$0/0.0/zero/no accrued/none/nil
+013|How many accounts in StreamOne's paid-subscriber count were not actually paying?|4.3 million
+344|How does a customer have to cancel the StreamOne annual bundle?|call/calling/chat/phone
+219|How large is the Mumbai security deposit that Radius Developers may keep if the required NOC is not obtained?|21 crore/210,000,000/210 million/21,00,00,000
+224|How many dedicated seats does the Toronto WorkHaven license cover?|220
+104|Did the MCNG manager approve the April 6, 2021 Junior Jam acquisition in writing or in minutes?|-
+453|How much qualifying Cavalry marketing support had Meridian IP booked by August 15, 2024?|$6.1 million
+486|Which product types does Cavalry have exclusive worldwide rights to for Iron Vanguard and Kaiju Legion?|toys;games
+094|What amount of the Palisade earnout becomes due early if control of the Meridian parent changes before December 31, 2025?|$120 million
+045|How large is the settlement exposure in the broadcast advertising antitrust MDL for which an escrow or indemnity is needed?|$128 million
+074|How many Class B shares does the transfer agent report as issued and outstanding on July 8, 2024?|646,250,000/646.25 million
+021|Is there a signed PrismStream waiver of its MFN rights from the July 1, 2024 Cablecrest rate amendment?|-
+088|How many Class A shares are registered directly to Sarah Ellery-Whitmore?|250,000
+272|Which licensor must consent in writing under Section 15.7(a) before Meridian Pictures comes under the control of a major studio?|Vistari
+008|By how much did the July 1, 2023 change of StreamOne's amortization method reduce FY2023 amortization expense?|$312 million
+053|To what maximum leverage ratio does the CBT revolver covenant step down after a downgrade below investment grade?|3.0x/3.00x/3.0 to/3.00 to/3.0:1/3.00:1
+242|How deep may one dig at Culver City before prior agency approval is needed?|eight feet/8 feet/eight (8) feet/8 ft
+069|How much of the stated $1.5 billion primary equity injection has no signed commitment?|$500 million/$0.5 billion
+421|Within how many business days must material proceedings and written claims be notified under Merger Agreement Section 6.5(a)?|two/2 business/(2)
+266|How large is each monthly installment of the PrismStream minimum annual guarantee?|$18 million
+268|What was Cavalry's unrecouped guaranteed minimum royalty balance as of Q2 2024?|$140 million
+130|On what date does the PrismStream clip exclusivity period end?|December 31, 2027
+260|What was the last day to give Skyband the 180-day non-renewal notice?|July 4, 2024
+452|How much incremental marketing support must Meridian IP fund for Kaiju Legion and Iron Vanguard by the end of 2024?|$22 million
+158|How much cash was paid to the Los Angeles/Culver City contractor cohort in 2023 plus the first half of 2024?|$29.5 million
+102|Is the Junior Jam retained participation put listed in Schedule 4.10?|-
+112|Which theatre company and circuit does Coastline keep under Schedule 2.4?|Coastline Cinemas
+019|How much FY2023 revenue did Cablecrest, Skyband and PrismStream generate together?|$3.82 billion/$3,820 million
+038|How much underaccrued guild residuals should be treated as debt-like?|$146.8 million
+145|Who is the owner of record of the Kaiju Legion trademark at the USPTO?|Meridian Pictures
+354|How many employees work in Mumbai?|640
+271|What is the amount of the liability cap in the Cavalry license that does not apply to certain licensor breaches?|$25 million
+072|By how many shares is the Class B authorization too small?|38.1 million/38.10 million
+168|How many option shares should be treated as nonqualified stock options instead of ISOs?|2.9 million
+078|By how much is the disclosed equity overhang understated in dollars at the $15.00 deal price?|$42.75 million/42,750,000
+014|How much FY2023 breakage revenue did StreamOne recognize from prepaid and gift cards under its 180-day policy?|$86.4 million
+496|What were the total FY2023 gross receipts from Iran, Syria, Crimea/Sevastopol and Cuba?|$1,280,630/1.28 million
+156|Which IP ownership problems are missing from Schedule 3.15(a)?|-
+431|Does the primary D&O/E&O policy cover the broadcast advertising antitrust MDL?|-
+450|How much must Meridian pay the DGA under the settlement?|$14 million
+306|How many accounts in the United Kingdom were affected by the credential-stuffing incident S1-INC-2024-071?|38,214
+155|Which case is the only IP ownership exception listed in Schedule 3.15(a)?|Vistari
+221|How many rentable square feet does the Vancouver production lease cover?|90,000
+347|How much is the mandatory Broadcast Recovery Fee per month?|1.49
+383|By how much was Meridian IP's intercompany royalty under-accrued for 2021 to 2023?|$41.8 million
+093|Are the Trace profit units listed in Schedule 4.5(a)?|-
+253|Are there renewed 2024-2025 safety and environmental certificates for the Mumbai premises?|-
+254|What share of voting control must be transferred before Cablecrest's consent is required?|50%/fifty percent
+110|Above what shareholding does each Meridian AU shareholder have to consent to a parent change of control?|5%/five percent
+222|In what case may Vancouver Film Studios take back the premises when control changes?|Canadian
+230|Is there a current landlord estoppel certificate for 1290 Sixth Avenue, dated after July 8, 2024?|-
+015|For how many months after activation can StreamOne prepaid and gift cards be redeemed?|36/thirty-six
+274|Is there a signed Vistari consent or waiver under Section 15.7?|-
+026|What was the actual adjusted OIBDA in Q2 2024?|$498 million
+207|How large a letter of credit does Douglas Emmett require before it consents?|$9 million
+323|What foreign ownership share does the FCC petition's table give for the public rollover holders?|21.4%/0.214
+101|How large is the Junior Jam put liability under the 1.25x net revenue formula?|$458.75 million/458,750,000/458.8 million
+153|To which countries is the intercompany trademark and technology license to StreamOne limited?|United States/U.S.;Canada
+308|Was a GDPR notification sent to a supervisory authority, or a memo written on why not, for incident S1-INC-2024-071?|-
+064|Are there signed Special Committee minutes for the June 7, 2024 meeting?|-
+350|Which basic controls does the Kaiju Legion Toy Drop promotion lack?|-
+177|How large is Aisha Beaumont's retention award?|$9.5 million
+070|How many Class B shares does the form post-merger charter authorize?|950 million
+032|How much in accrued distributor rebates, service credits and carriage-fee true-ups is left out of the NWC and indebtedness definitions?|$132 million
+099|How much corporate overhead did Meridian charge Trace in the FY2023 earnout statement?|$26.8 million
+204|What is the annual fixed rent of the New York headquarters lease?|$58.4 million
+436|What legal risk do the stockholder demand letters create for the deal?|-
+244|How much does the Stage 27/28 Expansion plan budget for environmental permitting?|$0/zero/0.0
+122|Does the 2016 Vistari agreement include subscription video-on-demand in the licensed media?|-
+320|Which data field about the video does S1 Playback Measurement Pixel v3 send for logged-in users in the video_start payload?|content_title/content title
+325|Above what annual broadcast capital spending does the budget need Al-Ruwad's consent?|$500 million
+443|How large is the additional regulatory tail fee if FCC approval is the only approval still missing?|$150 million
+217|Is there a signed consent or waiver from the landlord Fibra Uno?|-
+476|What is the value of the accelerated RSUs at the $15.00 deal price?|$330 million
+077|How many unvested or deferred equity awards do Meridian's equity ledgers show, before PSU maximum vesting?|24.85 million/24,850,000
+339|Is Al-Ruwad listed in the ACMA ownership schedule?|-
+057|How many Class B shares voted for the merger?|287.4 million
+340|What stake held by Al-Ruwad is left out of the ACMA notification?|6.8%
+456|By what date does the SEC want the documents in its August 16, 2024 request?|September 3, 2024
+240|What is the total estimated cost of the Culver City remediation and vapor mitigation?|$18.6 million
+352|Are there filed Tennessee franchise/excise tax returns for Meridian Broadcast Network for 2021 to 2023?|-
+167|How many shares per grantee can qualify as ISOs in the April 1, 2024 StreamOne batch?|40,000
+016|What annual service credit does Cablecrest get once MBN is no longer among the top four networks?|4.0%/4%
+278|How much does Vistari seek in damages at minimum?|$200 million
+503|Was any correction, retraction, settlement or response issued to Whitfield Barrow by August 22, 2024?|-
+366|How many remote-only StreamOne employees live in Colorado?|47
+170|How many California employees are covered by the 2020 U.S. Employee Covenants Agreement?|6,850
+485|On what date does the Cavalry Toys master license end?|December 31, 2032
+500|How much does Whitfield Barrow threaten to claim in his August 15, 2024 demand?|$10 billion
+434|How much cash does Coastline receive per Class A share?|58.54
+236|What is the date of the only New York headquarters estoppel in the data room?|May 14, 2021
+363|To which states were the Cablecrest, Skyband and PrismStream receipts assigned?|Pennsylvania;Colorado;Delaware
+395|What were StreamOne's subscription receipts in Pennsylvania from 2021 through June 30, 2024?|$503.7 million
+312|On what date did StartNext launch?|June 17, 2024
+251|When did the last fire/life-safety certificate for the Mumbai premises expire?|March 31, 2024
+449|How much must Meridian pay SAG-AFTRA under the settlement?|$18.7 million
+282|How many percentage points does Adrienne Fothergill's backend participation go up because of the Sundaram-Bell amendment?|1.5/one and one-half
+459|What does the CFIUS notice say about Al-Ruwad's board, observer and veto rights?|-
+288|Does the liability cap of the PrismStream data-sharing addendum apply to unauthorized use of subscriber data?|-
+462|Which kinds of messages must Meridian preserve under the CMA notice of August 13, 2024?|ephemeral
+199|Which landlord consent required for the Mexico City lease is missing from Schedule 4.4?|Fibra Uno
+229|Does the buyer take over the unreleased Coastline guarantees of the retained theatre leases at closing?|-
+213|What share of the combined company is Al-Ruwad expected to own after closing, fully diluted?|6.8%
+491|How much guaranteed compensation is still due to Priya Sundaram-Bell?|$130 million
+310|Which cookies did the July 18, 2024 Meridian UK scan find before consent was given?|_adbid;mxuid;s1_viewid;s1_retarget
+066|How did the directors vote according to the July 8, 2024 Meridian board minutes?|all/unanimous/unanimously/in favor
+136|Does the StreamOne Player v7.4.2 notice bundle include an offer of the complete source code?|-
+341|Which names were screened in Meridian's July 3, 2024 sanctions/KYC memorandum?|Al-Ruwad;Al-Farsi
+209|In what kind of business must the new controlling affiliate be for Trilith Realty to refuse consent at its sole discretion?|production/studio
+498|Are there OFAC licenses or legal approvals for StreamOne service to Iran, Syria, Crimea or Cuba in FY2023?|-
+487|Which kind of sales does the Cavalry license forbid the licensor and its affiliates?|direct-to-consumer/direct to consumer/DTC
+401|What were StreamOne's subscription receipts in Washington from 2021 through June 30, 2024?|$397.6 million
+249|How many litres of fog fluid and washwater entered the Stage 3 floor drain in Vancouver?|280
+135|Which build flags show that StreamOne Player v7.4.2 contains GPL components?|enable-gpl;enable-libx264
+097|How many wholesale paid bundle accounts did Meridian exclude in its July 15, 2024 earnout statement?|6.8 million
+386|What median markup does Meridian's benchmarking file support?|11.2%/0.112
+267|How much forecast PrismStream minimum guarantee is exposed to a 30-day termination?|$270 million
+389|Which fiscal year does the only listed transfer-pricing report cover?|FY2020/2020
+073|How many Class B shares does Schedule 4.5(a) of the Merger Agreement show as outstanding?|645 million
+418|How large is the indemnity claim in Halcyon's June 21, 2024 demand letter?|$34.7 million
+322|What maximum foreign ownership did the FCC petition claim?|24.9%/0.249
+501|How many pages long is the MBN sequence-of-events memo of August 8, 2024?|41/forty-one
+338|What does the ACMA notification say about foreign government investors in Meridian AU?|-
+455|How large is the shortfall in Cavalry marketing support?|$15.9 million
+095|Is the Palisade earnout listed in Schedule 4.10?|-
+196|Which Toronto premises are missing from Schedule 4.17(a)?|250 Front
+484|What ownership percentage does Meridian IP's schedule show for Iron Vanguard and Skyreach?|100%
+424|What range of trial damages did HRV estimate in the Vistari case?|$180 million;$235 million
+413|By how much does Meridian overstate its California qualified research expenses for 2021 to 2023?|$102.7 million
+190|Which cut in Alan McPhee's role counts as Good Reason to leave?|editorial
+466|Was a written notice of the Barrow claim sent to the media-liability insurer by August 22, 2024?|-
+010|How much StreamOne-dedicated engineering, cloud and trust-and-safety cost was booked in Corporate?|$611 million
+183|How many New York headquarters terminations does Project Horizon schedule for November 15, 2024?|312
+472|How many Summit affiliate markets are at risk from a change of control?|28/twenty-eight
+210|Is there a signed consent or waiver from the landlord Trilith Realty for the transaction?|-
+385|What cost-plus markup does the cross-border services agreement pay?|5.0%/5%/five percent
+376|Can the Palisade losses from before the closing be used freely against the income of StreamOne, MBN or Meridian Pictures?|-
+263|Above what foreign-government ownership may Skyband terminate?|5%/five percent
+049|At what yearly rate does the preferred return on Halcyon's unrecouped advances accrue?|8.0%/8%/eight percent
+297|On what date was CPRA request CCPA-CA-240503-011 closed?|July 24, 2024
+098|How large an earnout payment did the former StreamOne seller representative demand?|$175 million
+258|What does PrismStream pay per subscriber per month for the base package?|1.75
+162|On what date did the WGA write to Meridian Pictures and StreamOne?|June 20, 2024
+157|How many Los Angeles/Culver City workers were treated as independent contractors?|147
+281|How large is Adrienne Fothergill's annual overhead step-up from the Sundaram-Bell amendment?|$4.0 million
+489|How much guaranteed compensation is still due to Adrienne Fothergill?|$220 million
+361|How much in FY2023 platform-billed and gift-card receipts was wrongly put in an unknown bucket?|$442.7 million
+161|How many short-form writer-producers were treated as independent contractors?|36/thirty-six
+228|How much annual holdover rent do the theatre holdover leases generate?|$13.2 million
+212|Is there a signed consent or waiver from the London landlord Great Portland Estates?|-
+109|How many ordinary shares of Meridian AU does the local nominee hold?|100/one hundred
+080|How many retention RSUs did the compensation committee approve on June 28, 2024?|4.8 million
+246|How much does the WMDN-TV 2024 capital budget include for environmental abatement?|$350,000
+259|How large is Cablecrest's yearly fee step-down exposure?|$113.7 million
+438|What is the aggregate limit in the D&O tail term sheet?|$150 million
+227|How many theatre leases are already in holdover?|10/ten
+241|How much did Meridian's Q2 2024 Form 10-Q accrue for environmental remediation?|not recorded a material/no material/not material/no accrual/did not/zero/immaterial
+028|How large is the immediate uncovered shortfall against budget?|$234 million
+012|How many active billed StreamOne subscribers were there on August 22, 2024?|67.7 million
+444|Which FCC inquiry, separate from the license transfer application, is a risk for closing?|Letter of Inquiry/LOI
+120|How large was Adrienne Fothergill's unpaid installment due June 30, 2024?|$11.2 million
+457|Is the SEC's August 16, 2024 request letter listed in Schedule 4.16?|-
+192|How much of the retention pool vests and is paid on the closing date?|$42.5 million
+287|Is there written PrismStream consent to use its subscriber data for advertising?|-
+355|Are there Indian tax returns or registration filings for StreamOne Media Services for 2021 to 2023?|-
+003|By how much do the Blackthorne and Ironford success fees overstate the adjusted OIBDA?|$27.5 million
+437|Do the representations and warranties survive the Effective Time?|-
+256|How many days' notice does Cablecrest need to terminate after an unauthorized transfer?|30/thirty
+465|What is the limit of Meridian's media-liability policy?|$75 million
+107|What corporate overhead percentage does Meridian's acquired-brand policy require in earnout reports?|10%/ten percent
+039|What was the balance of the CBT accelerated-payment program at June 30, 2024?|$410 million
+419|Is Halcyon's June 21, 2024 indemnity demand mentioned in Schedules 4.15 and 4.22?|-
+149|Who is still the owner of record of the legacy titles CL-014 to CL-084?|Coastline
+068|How large is the gap in the sponsors' primary equity commitments at signing?|$500 million/$0.5 billion
+027|What was the actual adjusted OIBDA in the July 2024 flash report?|$132 million
+492|Are there signed change-of-control consents from Fothergill, Ordway and Sundaram-Bell?|-
+022|How much sublicensing revenue did Meridian Pictures recognize on titles disputed by Vistari?|$126 million/126.0 USD millions
+250|How large a remediation reserve did Vancouver Film Studios demand?|750,000
+220|Is there a no-objection certificate from Radius Developers dated by May 9, 2024, or a later waiver?|-
+480|How many extra Class B-equivalent shares does the PSU population add under the change-of-control formula?|5.7 million
+037|How large is the residual underpayment claimed by the DGA?|$12.6 million
+252|When did the last environmental occupancy certificate for the Mumbai premises expire?|March 31, 2024
+318|How can a child get past the parental gate of the Junior Jam Kids Hub?|grown-up/grown up
+488|What happens to Cavalry's terms if an affiliate gives another toy maker better terms?|MFN/conform/most favored/most-favored/automatically
+329|Had KMDN-TV uploaded its Q2 2024 Issues/Programs List by August 20, 2024?|-
+200|Which landlord consent required for the Sydney lease is missing from Schedule 4.4?|Winten
+298|What was the status of CPRA request CCPA-CA-240511-004 on August 21, 2024?|open
+154|Is there an amendment that extends the StreamOne intercompany license beyond the United States and Canada?|-
+020|By how much does the Cablecrest rate amendment reduce PrismStream's 2025 forecast revenue through the MFN?|$42.8 million
+375|How large were Palisade's federal NOLs at the acquisition closing?|$386.7 million
+231|Is there a current landlord estoppel certificate for Torre Reforma Latino, dated after July 8, 2024?|-
+225|What is the amount of the August 2024 WorkHaven holdover invoice?|323,400
+360|How much in FY2023 receipts from California customers was assigned to the unknown bucket?|$214.7 million
+179|How many Los Angeles/Culver City terminations does Project Horizon schedule for September 30, 2024?|248
+234|Is there a current landlord estoppel certificate for 555 Brooksbank Avenue, dated after July 8, 2024?|-
+433|Is Civil Investigative Demand No. 3024-ATL-117 listed in Schedule 4.15?|-
+100|How large an earnout payment did the former Trace seller representative demand?|$38 million
+201|Whose pre-signing no-objection certificate for the Mumbai lease is missing from Schedule 4.4?|Radius
+214|Is there a signed consent or waiver from the landlord Winten Property Group for the transaction?|-
+121|Does Meridian own all exploitation rights under the Fothergill, Ordway and Sundaram-Bell deals?|-
+191|What should be done about the retention of Vanessa Ortiz and Alan McPhee?|-
+144|In which countries does Palisade+ have no local trademark applications or registrations?|United Kingdom/UK/U.K.;Mexico;Australia
+396|How large is the principal Pennsylvania sales-tax exposure on streaming?|$30.2 million/30,222,000
+004|How much accrued success fee for Blackthorne did the June 30, 2024 trial balance record?|$0/0.0/zero/no accrued/none/nil
+091|Are the Palisade phantom appreciation units listed in Schedule 4.5(a)?|-
+084|What is the stated value of the separate management equity reserve at $15.00 per share?|$876 million
+478|What amount do the debt-like items show for employer payroll taxes on accelerated equity awards?|$0/0.0/zero/nil/none
+208|Whose unconditional guaranty does Douglas Emmett require before it consents?|Halcyon Pictures Holdings/Halcyon
+273|What was Vistari's unrecouped minimum guarantee shortfall as of Q2 2024?|$62.5 million
+411|By how much do the R&D credit studies overstate qualified expenses by counting all contract research?|$30.1 million
+007|How much is the part of the retention pool that vests at closing?|$42.5 million
+326|Whose consent is needed to sell or change an FCC broadcast license?|Al-Ruwad
+226|Is there a signed renewal or replacement agreement for the Toronto workspace?|-
+404|How large was the FY2023 booked reserve for indirect tax on streaming subscriptions?|$8 million
+290|Which parties' consent or termination rights are missing from Schedule 4.04(b)?|Northgate;Summit;Cavalry;Vistari
+059|What share of the non-managing units must approve large dispositions under the Coastline LLC Agreement?|66 2/3/66⅔/two-thirds/66.67/66 ⅔
+031|How much current deferred subscriber revenue is left out of the NWC and indebtedness definitions?|$487 million
+051|How much FY2023 advertising revenue did MBN recognize for makegoods that had not aired?|$74.3 million
+343|What is missing from Meridian's sanctions/KYC file on Al-Ruwad?|beneficial/UBO/controlling
+126|To which two countries are Meridian UK's exclusive rights under the content-JV documents limited?|Ireland
+314|Was the required DPIA done before StartNext was launched for UK/EU users?|-
+377|How large were Meridian's federal general business and foreign tax credit carryforwards?|$148.6 million
+114|Whose approval does the MBN LLC Agreement require for an indirect change in control of an FCC license?|Manager
+140|Which open-source license causes a problem in StreamOne's production recommendation service?|AGPL
+238|What annual rent was proposed in the March 29, 2024 London rent review notice?|£21 million
+427|By what date must Meridian Pictures produce the complete RightsLink export under the court order?|August 23, 2024
+317|What voice data of children does the Junior Jam Kids Hub specification collect?|transcript/voice-search/voice search
+284|By what date must Cablecrest non-renewal be delivered to stop the automatic renewal?|September 1, 2024
+147|Is there a signed trademark assignment to Meridian IP Holdings for Kaiju Legion and Emberfall?|-
+270|What is the general liability cap in the Cavalry Toys master license?|$25 million
+373|Does the Section 382 analysis have to account for a net unrealized built-in loss?|-
+289|Which two companies does Schedule 4.04(b) list as the only commercial contract consents?|Cablecrest;Skyband
+089|Is there a stock power or sale agreement for the Class A shares held by Sarah Ellery-Whitmore herself?|-
+197|Which Mumbai premises are missing from Schedule 4.17(a)?|BKC/Bandra
+134|Does MBN's streaming and clip use of the Whitfield Barrow interview stay within the interview release?|-
+469|Is there an updated legal reserve schedule dated after August 20, 2024?|-
+056|Did Meridian obtain the separate Class B vote required by the charter for the merger?|-
+477|What is the employer payroll-tax cost of the accelerated equity awards?|$25.2 million/25,245,000
+414|What is wrong with the wages in Meridian's California R&D credit computation?|non-California/outside California/New York/Toronto/Mumbai
+286|How many PrismStream hashed household IDs were loaded for Project Compass?|18.4 million
+304|Is there a signed UK data transfer agreement or addendum for transfers from Meridian UK to StreamOne?|-
+132|What does the Barrow release require before the interview may be streamed?|separate written/written approval/written consent
+133|Is there separate written approval from Whitfield Barrow for streaming the June 30, 2024 interview?|-
+471|How many Northgate affiliate markets are at risk from a change of control?|40/forty
+247|What cure deadline did Trilith Realty's July 26, 2024 hazardous-materials notice set?|August 25, 2024
+083|How many Class B shares are reserved for the 2024 Management Incentive Plan?|58.4 million
+439|Is there a seller indemnity or escrow for stockholder fiduciary-duty claims?|-
+148|How much FY2023 library revenue did the eight high-revenue legacy titles generate?|$42.6 million
+430|How much did the plaintiffs request for class counsel fees and expenses in the antitrust MDL?|$31 million
+334|Do the EAS records of WMDN-TV and WMND-TV support the compliance certifications to the FCC?|-
+075|By how much is the dilution model short of Class B consideration in dollars?|$18.75 million/18,750,000
+106|Which subscribers does Section 3.2 of the acquired-brand earnout policy exclude?|wholesale
+239|How much is due from Meridian UK in the London service-charge reconciliation?|£1.1 million
+307|How many EU/EEA accounts were affected by incident S1-INC-2024-071?|46,002
+018|How much FY2023 revenue did Cablecrest generate?|$1.61 billion/$1,610 million/1.610 billion
+235|For which properties should signed estoppels be required before closing?|New York;Mexico City;Sydney;Mumbai;Vancouver
+255|Is there a written Cablecrest consent or waiver under Section 14.2 dated by August 22, 2024?|-
+203|Whose consent under the Toronto workspace license is missing from Schedule 4.4?|WorkHaven
+292|What does the June 1, 2024 StreamOne Privacy Notice say about selling and sharing personal information?|not sell/doesn't sell/does not sell
+216|How large is the penalty in the Mexico City lease for breaking the change-of-control consent clause?|MXN 22 million/MXN 22.0 million
+463|What must the parties suspend under the EC request of August 17, 2024?|deletion/delete
+044|What cash settlement did the mediator propose for MDL No. 3081?|$128 million
+315|On what date was the job that deletes closed accounts paused?|January 14, 2022
+195|Which Vancouver premises are missing from Schedule 4.17(a)?|555 Brooksbank/Brooksbank
+061|Is there written approval of the Leg A sale by the holders of 66 2/3% of Coastline's non-managing units?|-
+481|How large is the additional PSU settlement exposure at the $15.00 deal value?|$85.5 million
+303|Which standard contractual clauses does Meridian's intra-group data transfer agreement rely on?|2004/915
+428|Which sanctions did the court warn of in the Vistari case under Rule 37?|preclusion;adverse
+237|How much did RXR/Vornado demand for the 2019-2023 real estate tax reconciliation?|$21.6 million
+232|Is there a current landlord estoppel certificate for 1 Denison Street, dated after July 8, 2024?|-
+423|What settlement range does HRV call reasonable in the Vistari case?|$125 million;$155 million
+052|How much deferred revenue liability was recorded for unaired makegoods at December 31, 2023?|$0/0.0/zero/nil/none
+030|What was Meridian's 12-month average monthly net working capital?|$784 million
+277|How large is the general liability cap that does not apply to unauthorized Vistari sublicensing?|$25 million
+328|On what date was WMND-TV's Q1 2024 Issues/Programs List uploaded?|May 21, 2024
+502|From which two takes did the aired answers to the same Barrow question come?|take 2;take 4
+464|Is there a written legal hold for the CMA and EC competition review after August 13, 2024?|-
+103|Above what price does an MCNG acquisition need the manager's approval?|$50 million
+451|How large is the part of the guild settlements that is not covered by the Q2 legal accrual?|$42.2 million
+346|What monthly price did StreamOne advertise in July 2024?|6.99
+448|How much must Meridian pay into the WGA residuals escrow account?|$31.5 million
+497|What gross receipts did Meridian estimate in its May 31, 2024 OFAC self-disclosure?|873,420
+205|Is there a signed consent or waiver from RXR/Vornado for the transaction?|-
+293|On what date was the Do Not Sell or Share link added for California visitors?|July 25, 2024
+233|Is there a current landlord estoppel certificate for One BKC, dated after July 8, 2024?|-
+335|What is the caption of the IFT filing?|Aviso de cambio
+357|Was Meridian IP Holdings included in the California combined group in 2021 to 2023?|-
+415|Which tax matters does Section 4.15 of the disclosure schedule list?|commercial rent;payroll;VAT
+402|How large is the state-level Washington sales-tax exposure on streaming at least?|$25.8 million
+054|What consolidated net leverage ratio did Meridian report at June 30, 2024?|3.31/3.31x
+166|How many of the April 1, 2024 StreamOne grants were labeled entirely as ISOs?|58
+442|By what date must the FCC Letter of Inquiry be answered?|September 19, 2024
+169|On how large an option spread does the StreamOne ISO problem trigger withholding?|$36.25 million/36,250,000
+211|What is the annual rent of the London headquarters lease?|£14.8 million
+243|To what depth does the Stage 27/28 Expansion plan call for digging?|18 feet/18 ft/eighteen/18-foot
+301|Does the MBN News app privacy notice have a link to limit the use of sensitive personal information?|-
+460|What board right does the Al-Ruwad side letter grant?|observer
+309|Did incident S1-INC-2024-071 have to be reported to a GDPR supervisory authority?|-
+218|By what date did the Mumbai lease require the no-objection certificate from Radius Developers?|May 9, 2024
+280|Is there Vistari consent to stream the overlapping FY2025 titles direct to consumers abroad?|-
+364|How much in distributor receipts was assigned to the states of the distributors' headquarters in FY2023?|$1.06 billion/1.060 billion/$1,060 million
+336|Is Al-Ruwad listed in the IFT ownership chart?|-
+139|Is there a commercial license or AGPL compliance approval for graphdb-core?|-
+475|How many unvested RSUs accelerate at closing?|22 million
+390|Is there transfer-pricing documentation for tax years 2021 to 2023?|-
+043|How large is Meridian's total debt-like exposure from production incentives?|$269 million
+378|Does the post-closing tax model include the Section 383 limits on tax credits?|-
+063|Are there signed Special Committee minutes for the May 31, 2024 meeting?|-
+248|What does Meridian Pictures' August 19, 2024 email say about the hazardous materials management plan for Trilith?|not been filed/not filed/not yet been filed/not yet filed/not been submitted/not submitted/unfiled
+124|How is the ownership of the localization materials split under the 2016 Vistari agreement?|50%/equally/50/50/fifty percent/jointly
+447|How many affiliate markets does the Barrow exposure extend to through Northgate and Summit?|68/sixty-eight
+405|How large is the total streaming-tax exposure in Pennsylvania, Chicago and Washington?|$66.1 million
+067|How much of the $1.5 billion Leg C equity is covered by signed sponsor commitments?|$1.0 billion/$1 billion/$1,000 million
+119|On what condition does Adrienne Fothergill's assignment of rights depend?|payment/paid
+388|Which Meridian companies are paid too little for cross-border services?|UK/U.K.;LatAm/Latin America;AU/Australia
+215|What is the annual rent of the Mexico City lease?|MXN 44 million
+398|What were StreamOne's subscription receipts in Chicago from 2021 through June 30, 2024?|$112.4 million
+076|What equity overhang did Schedule 4.5(a) disclose, in shares?|22 million
+374|How much in library amortization and impairment deductions does the tax model treat as unrestricted?|$612 million
+092|Are the StreamOne creator units listed in Schedule 4.5(a)?|-
+482|Which shares of the copyright in the co-financed pictures do Halcyon and Meridian own?|45%/forty-five;55%/fifty-five
+206|How large is the 2023 expense reconciliation reserved in Douglas Emmett's August 7, 2024 estoppel?|3,402,118
+086|How much additional side economics do the Class B holdings give Coastline and Ellery-Whitmore?|$48 million
+387|How large is the transfer-pricing adjustment exposure for 2021 to 2023 from the markup difference?|$29.5 million
+033|How large was the recorded allowance for doubtful distributor accounts at June 30, 2024?|$31 million
+150|Are there signed copyright assignments to Meridian IP Holdings for the legacy titles CL-014 to CL-084?|-
+036|How large is the residual underpayment claimed by SAG-AFTRA?|$71.8 million
+262|Is there a written non-renewal notice to Skyband delivered by July 4, 2024?|-
+410|At what percentage did the R&D credit studies count contract-research costs?|100%
+403|Did StreamOne collect Washington sales tax on streaming subscriptions?|-
+042|How much do the disputed or disallowed production incentive claims total?|$47 million
+490|How much guaranteed compensation is still due to Marcus Ordway?|$145 million
+440|Within how many business days must a legal hold be issued under Meridian's policy?|three/3 business/(3)
+441|Was a written legal hold for the Barrow demand sent to MBN News custodians by August 20, 2024?|-
+151|What is needed to confirm exclusivity for the pre-1964 legacy titles?|renewal
+079|How many shares were left under the 2014 Equity Incentive Plan before the June 28, 2024 grant?|2.5 million
+392|How large is the withholding-tax exposure on the LatAm and AU royalty payments?|$16.5 million
+041|How large were the monetized production-incentive receivables with recourse at June 30, 2024?|$222 million
+279|How many Vistari-exclusive library titles are in StreamOne's FY2025 content slate?|12/twelve
+384|Does the royalty under-accrual at Meridian IP have tax consequences?|-
+060|Who signed the July 8, 2024 Coastline written consent?|Ellery-Whitmore
+165|Which UK employment risk does the Meridian UK freelancer cohort create?|off-payroll/IR35/PAYE/employment status/employment-status
+048|What was the outstanding balance of the Halcyon advances at June 30, 2024?|$187 million
+276|What is the general liability cap in the Vistari agreement?|$25 million
+285|Is there a Cablecrest non-renewal notice dated by August 22, 2024?|-
+058|How many Class B shares were outstanding and entitled to vote?|646.25 million/646,250,000
+029|What is the target net working capital peg in the Merger Agreement?|$1.205 billion/$1,205 million
+146|Who is the owner of record of the Emberfall trademark at the USPTO?|Meridian Pictures
+342|Was the chain of beneficial owners of Al-Ruwad screened by July 3, 2024?|-
+040|How large are the CBT-funded vendor payment obligations that should be added to net debt?|$410 million
+408|How large is the FIN 48 reserve for R&D credits?|$4.5 million
+245|How much asbestos and PCB abatement cost did the 2024 survey estimate for 501 North State Street?|$6.8 million
+062|On what date did the Special Committee first get sole and exclusive negotiating authority?|June 24, 2024
+371|How much federal NOL does management's model use without limits by FY2029?|$1.487 billion/$1,487 million/1,487.0
+050|How large is the Halcyon co-financing advance that should be treated as debt-like?|$187 million
+035|How large is the residual underpayment claimed by the WGA?|$62.4 million
+454|What cure deadline does Cavalry's August 19, 2024 notice set?|September 3, 2024
+261|Until what date does the Skyband auto-renewal extend the agreement?|December 31, 2029
+096|How large is the StreamOne earnout payment if the subscriber target is met?|$175 million
+223|Is there a signed consent or non-recapture agreement from Vancouver Film Studios?|-

@@ -12,25 +12,24 @@ PYTHONPATH=/Users/dc/dealroom python3 -m dealroom_harness.pipelines.strategy_rou
 | Task | Docs | Folders | Gini | `.xlsx` | `.eml` | Recommended Strategy | Confidence |
 |---|---:|---:|---:|---:|---:|---|---:|
 | `corporate-ma/review-data-room-red-flag-review` | 13 | 1 | 0.00 | 15.4% | 0.0% | `flat_exhaustive` | 0.98 |
-| `diligence/aerospace-vertical-integration` | 2,863 | 12 | 0.30 | 23.1% | 12.9% | `beam_search` | 0.77 |
-| `diligence/cybersecurity-tuck-in` | 3,513 | 11 | 0.24 | 21.0% | 7.8% | `beam_search` | 0.89 |
-| `diligence/enterprise-software-diversification` | 3,633 | 13 | 0.31 | 22.7% | 4.0% | `beam_search` | 0.89 |
-| `diligence/gaming-strategic-acquisition` | 3,391 | 14 | 0.27 | 28.2% | 4.5% | `beam_search` | 0.89 |
-| `diligence/grocery-horizontal-merger` | 3,190 | 12 | 0.17 | 32.0% | 7.1% | `beam_search` | 0.89 |
-| `diligence/media-recap` | 2,600 | 14 | 0.28 | 34.3% | 10.8% | `beam_search` | 0.89 |
-| `diligence/oil-gas-horizontal-merger` | 3,781 | 15 | 0.24 | 31.4% | 16.3% | `hybrid_beam_mcts` | 0.82 |
-| `diligence/pharma-pipeline-acquisition` | 3,858 | 15 | 0.32 | 19.3% | 8.7% | `beam_search` | 0.89 |
-| `diligence/rail-horizontal-merger` | 4,061 | 21 | 0.36 | 4.6% | 2.5% | `hybrid_beam_mcts` | 0.82 |
-| `diligence/restaurant-pe-buyout` | 3,378 | 13 | 0.20 | 25.0% | 10.2% | `beam_search` | 0.89 |
-| `diligence/sports-media-consolidation` | 3,355 | 12 | 0.24 | 22.0% | 6.3% | `beam_search` | 0.89 |
+| `diligence/aerospace-vertical-integration` | 2,863 | 12 | 0.30 | 23.1% | 12.9% | `matter_dossier_audit` | 0.95 |
+| `diligence/cybersecurity-tuck-in` | 3,513 | 11 | 0.24 | 21.0% | 7.8% | `matter_dossier_audit` | 0.95 |
+| `diligence/enterprise-software-diversification` | 3,633 | 13 | 0.31 | 22.7% | 4.0% | `matter_dossier_audit` | 0.95 |
+| `diligence/gaming-strategic-acquisition` | 3,391 | 14 | 0.27 | 28.2% | 4.5% | `matter_dossier_audit` | 0.95 |
+| `diligence/grocery-horizontal-merger` | 3,190 | 12 | 0.17 | 32.0% | 7.1% | `matter_dossier_audit` | 0.95 |
+| `diligence/media-recap` | 2,600 | 14 | 0.28 | 34.3% | 10.8% | `matter_dossier_audit` | 0.95 |
+| `diligence/oil-gas-horizontal-merger` | 3,781 | 15 | 0.24 | 31.4% | 16.3% | `matter_dossier_audit` | 0.95 |
+| `diligence/pharma-pipeline-acquisition` | 3,858 | 15 | 0.32 | 19.3% | 8.7% | `matter_dossier_audit` | 0.95 |
+| `diligence/rail-horizontal-merger` | 4,061 | 21 | 0.36 | 4.6% | 2.5% | `matter_dossier_audit` | 0.95 |
+| `diligence/restaurant-pe-buyout` | 3,378 | 13 | 0.20 | 25.0% | 10.2% | `matter_dossier_audit` | 0.95 |
+| `diligence/sports-media-consolidation` | 3,355 | 12 | 0.24 | 22.0% | 6.3% | `matter_dossier_audit` | 0.95 |
 
-*(Under a tight dollar cap such as `--budget-usd 2.0`, large VDRs automatically switch to `mcts` so UCB1 focuses rollouts on the highest-materiality folders.)*
+*(Under a tight dollar cap such as `--budget-usd 2.0`, `matter_dossier_audit` caps Phase-3 canonical matters to the top 28 while preserving per-domain minimum representation.)*
 
 ## Routing Modes & Pipeline Modules
 
 | Mode | Pipeline Module | When Selected |
 |---|---|---|
 | `flat_exhaustive` | `doc_triage.py` + `cross_doc_qa.py` | Small rooms (`<= 50` docs) where 100% exhaustive scanning is cheap |
-| `beam_search` | `beam_explorer.py` | Large VDRs with balanced folder spread, strong `.xlsx` schedule share (`>= 15%`), and parallel concurrency |
-| `mcts` | `mcts_explorer.py` | Large VDRs with skewed folder distribution (`Gini >= 0.38`), heavy `.eml` correspondence chains (`>= 12%`), or tight budget caps |
-| `hybrid_beam_mcts` | `beam_explorer.py` (Depth-0) → `mcts_explorer.py` | Very large VDRs (`>= 3,300` docs, `>= 10` folders) combining wide folder breadth with deep cross-document chains |
+| `matter_dossier_audit` | `matter_dossier_audit.py` | Large VDRs (`> 50` docs): Phase 1 Deal Spine + Disclosure Schedule index + 100% `.eml`/`.pptx`/Minutes breadcrumb exhaustion -> Phase 2 `$0` 2-level subfolder structural diff & `.xlsx` profiling + quota-protected per-subfolder audit + cross-folder canonicalization -> Phase 3 deep 6-point multi-doc & Python-math dossiers |
+| `mcts` | `mcts_explorer.py` | Optional UCB1 tree exploration via explicit `DEALROOM_STRATEGY=mcts` override |

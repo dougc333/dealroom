@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>contract-graphrag logo: a contract page whose lines connect to graph nodes</title>
+  <!-- A dark rounded square, so one file reads on light and dark pages. -->
+  <rect width="128" height="128" rx="26" fill="#0D1117"/>
+  <rect x="1" y="1" width="126" height="126" rx="25" fill="none" stroke="#30363D" stroke-width="2"/>
+  <!-- The contract: a page with a folded corner and three lines of text. -->
+  <path d="M22 26 h34 l12 12 v56 a4 4 0 0 1 -4 4 h-42 a4 4 0 0 1 -4 -4 v-64 a4 4 0 0 1 4 -4 z" fill="#E6EDF3"/>
+  <path d="M56 26 v8 a4 4 0 0 0 4 4 h8" fill="#8B949E"/>
+  <rect x="28" y="48" width="30" height="5" rx="2.5" fill="#3FB68B"/>
+  <rect x="28" y="64" width="34" height="5" rx="2.5" fill="#9D95F0"/>
+  <rect x="28" y="80" width="26" height="5" rx="2.5" fill="#E3A04A"/>
+  <!-- The graph: each line of text becomes a node, and the nodes connect. -->
+  <g stroke="#8B949E" stroke-width="3" stroke-linecap="round">
+    <line x1="62" y1="50.5" x2="94" y2="38"/>
+    <line x1="66" y1="66.5" x2="104" y2="66"/>
+    <line x1="58" y1="82.5" x2="92" y2="96"/>
+    <line x1="94" y1="38" x2="104" y2="66"/>
+    <line x1="104" y1="66" x2="92" y2="96"/>
+  </g>
+  <circle cx="94" cy="38" r="9" fill="#3FB68B"/>
+  <circle cx="104" cy="66" r="9" fill="#9D95F0"/>
+  <circle cx="92" cy="96" r="9" fill="#E3A04A"/>
+</svg>

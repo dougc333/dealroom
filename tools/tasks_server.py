@@ -117,11 +117,24 @@ def _list_eval_runs(slug: Optional[str] = None) -> List[Dict[str, Any]]:
     return sorted(out.values(), key=lambda r: str(r.get("run_id") or ""), reverse=True)
 
 
+def _diagnose_run(folder: Path) -> Dict[str, Any]:
+    """Where a Beam Search run lost each fact. Read from saved files after grading; the solver never sees it."""
+    try:
+        from tools.beamsearch_check import diagnose
+
+        return diagnose(folder)
+    except Exception as exc:
+        print(f"[tasks_server] could not diagnose {folder}: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return {}
+
+
 def _get_eval_run(run_id: str) -> Optional[Dict[str, Any]]:
     with _EVAL_LOCK:
         if run_id in _ACTIVE_EVALS:
             st = dict(_ACTIVE_EVALS[run_id])
             st["recent_ledger"] = _read_recent_ledger(12)
+            if st.get("status") == "completed":
+                st["diagnosis"] = _diagnose_run(DEFAULT_RUNS_DIR / Path(run_id).name / str(st.get("task_slug") or ""))
             return st
     if DEFAULT_RUNS_DIR.is_dir():
         for rec_path in DEFAULT_RUNS_DIR.glob(f"{Path(run_id).name}/*/record.json"):
@@ -129,6 +142,7 @@ def _get_eval_run(run_id: str) -> Optional[Dict[str, Any]]:
                 rec = json.loads(rec_path.read_text(encoding="utf-8"))
                 rec["status"] = "completed"
                 rec["recent_ledger"] = _read_recent_ledger(12)
+                rec["diagnosis"] = _diagnose_run(rec_path.parent)
                 return rec
             except Exception:
                 return None
@@ -554,6 +568,10 @@ def _run_reasoning_plus_mcp_demo(
                         "exposure_usd": 8500000,
                         "support_docs": ["confidential-information-memorandum.docx", "qoe-data-request-response.xlsx"],
                         "recommended_action": "Require line-by-line QoE reconciliation before finalizing valuation multiple.",
+                        "quotes": [
+                            {"file": "qoe-data-request-response.xlsx", "quote": "The bridge adds $5,400 ($000s) in adjustments to arrive at Management Adjusted EBITDA of $23,800 ($000s). The CIM references adjusted EBITDA of $22,800 ($000s)."},
+                            {"file": "confidential-information-memorandum.docx", "quote": "the Company reported EBITDA of $18.4 million and Adjusted EBITDA of $22.8 million"},
+                        ],
                     },
                 ),
             ),

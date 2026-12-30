@@ -22,7 +22,7 @@ import json
 import math
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
@@ -36,6 +36,7 @@ from dealroom_harness.types import (
     LMCallable,
     Message,
     SearchResult,
+    ToolSpec,
     TriageCard,
 )
 
@@ -110,6 +111,7 @@ class MCTSNode:
     status: str = ""
     finding_title: str = ""
     exposure_usd: Optional[float] = None
+    error: str = ""
 
     @property
     def mean_reward(self) -> float:
@@ -141,6 +143,7 @@ class MCTSNode:
             "status": self.status,
             "finding_title": self.finding_title,
             "exposure_usd": self.exposure_usd,
+            "error": self.error,
         }
 
 
@@ -154,6 +157,10 @@ class MCTSResult:
     rollouts_completed: int
     budget_stopped: bool = False
 
+    @property
+    def lost_to_errors(self) -> int:
+        return sum(1 for n in self.nodes.values() if n.error)
+
     def to_dict(self) -> Dict[str, Any]:
         confirmed = sum(1 for f in self.findings if f.status == "confirmed_red_flag")
         cleared = sum(1 for f in self.findings if f.status == "cleared_non_issue")
@@ -161,11 +168,13 @@ class MCTSResult:
             "root_id": self.root_id,
             "rollouts_completed": self.rollouts_completed,
             "budget_stopped": self.budget_stopped,
+            "lost_to_errors": self.lost_to_errors,
             "total_nodes": len(self.nodes),
             "findings_count": len(self.findings),
             "confirmed_red_flags": confirmed,
             "cleared_non_issues": cleared,
             "nodes": {nid: n.to_dict() for nid, n in self.nodes.items()},
+            "findings": [asdict(f) for f in self.findings],
         }
 
 
@@ -206,21 +215,45 @@ def _top_folder(doc_id: str) -> str:
     return doc_id.split("/", 1)[0].strip() or "root"
 
 
+_FLAT_DOMAIN_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
+    ("domain:Financial/QoE", re.compile(r"qoe|financ|ebitda|oibda|credit|debt|account", re.IGNORECASE)),
+    ("domain:Environmental/Permits", re.compile(r"environ|permit|esa|phase-ii|remediat", re.IGNORECASE)),
+    ("domain:Commercial/Contracts", re.compile(r"customer|contract|vendor|supplier|commerc", re.IGNORECASE)),
+    ("domain:Litigation/Regulatory", re.compile(r"litig|regulat|dispute|violation|claim", re.IGNORECASE)),
+    ("domain:Insurance", re.compile(r"insur|pll|policy|coverage", re.IGNORECASE)),
+    ("domain:Employment/Benefits", re.compile(r"employ|benefit|labor|sever|union", re.IGNORECASE)),
+    ("domain:Corporate/Structure", re.compile(r"org-chart|equity|lease|loi|cim|memorandum|corp", re.IGNORECASE)),
+]
+
+
+def _infer_flat_domain(doc_id: str) -> str:
+    for domain_key, pat in _FLAT_DOMAIN_PATTERNS:
+        if pat.search(doc_id or ""):
+            return domain_key
+    return "domain:General"
+
+
 def extract_folder_buckets(
     docs_by_id: Dict[str, DocRecord],
     triage_cards: Sequence[TriageCard],
 ) -> List[Tuple[str, float, List[TriageCard]]]:
-    """Partition VDR documents and triage cards into top-level folder buckets with priors."""
+    """Partition VDR documents and triage cards into folder (or flat-room domain) buckets with priors."""
+    raw_folders = {_top_folder(doc_id) for doc_id in docs_by_id}
+    use_virtual_domains = raw_folders == {"root"} and len(docs_by_id) > 1
+
+    def _bucket_of(doc_id: str) -> str:
+        return _infer_flat_domain(doc_id) if use_virtual_domains else _top_folder(doc_id)
+
     folder_doc_counts: Dict[str, int] = {}
     for doc_id in docs_by_id:
-        fld = _top_folder(doc_id)
+        fld = _bucket_of(doc_id)
         folder_doc_counts[fld] = folder_doc_counts.get(fld, 0) + 1
 
     cards_by_folder: Dict[str, List[TriageCard]] = {}
     for card in triage_cards:
         if card.classification not in ("candidate_red_flag", "cross_check_needed"):
             continue
-        fld = _top_folder(card.doc_id)
+        fld = _bucket_of(card.doc_id)
         cards_by_folder.setdefault(fld, []).append(card)
         folder_doc_counts.setdefault(fld, 1)
 
@@ -288,6 +321,7 @@ class MCTSExplorer:
         triage_cards: Sequence[TriageCard] = (),
         config: Optional[MCTSConfig] = None,
         baseline_context: str = "",
+        focus_query: Optional[str] = None,
     ) -> None:
         self.baseline = baseline
         self.docs_by_id = docs_by_id
@@ -297,6 +331,7 @@ class MCTSExplorer:
         self.triage_cards = list(triage_cards)
         self.config = config or MCTSConfig.from_env()
         self.baseline_context = baseline_context
+        self.focus_query = (focus_query or "").strip() or None
 
         self._next_id = 0
         self.nodes: Dict[str, MCTSNode] = {}
@@ -397,15 +432,30 @@ class MCTSExplorer:
         created: List[str] = []
 
         if node.kind == "root":
+            if self.focus_query and self.focus_query.lower() not in self._seen_questions:
+                self._seen_questions.add(self.focus_query.lower())
+                created.append(
+                    self._create_node(
+                        parent_id=node_id,
+                        depth=1,
+                        kind="hypothesis",
+                        label=self.focus_query[:80],
+                        folder=None,
+                        question=self.focus_query,
+                        prior=1.0,
+                    )
+                )
             buckets = extract_folder_buckets(self.docs_by_id, self.triage_cards)
             for fld, prior, fcards in buckets:
-                self._folder_cards[fld] = list(fcards)
+                is_virtual = fld.startswith("domain:")
+                clean_label = fld[len("domain:") :] if is_virtual else fld
+                self._folder_cards[clean_label] = list(fcards)
                 cid = self._create_node(
                     parent_id=node_id,
                     depth=1,
                     kind="folder",
-                    label=fld,
-                    folder=None if fld == "root" else fld,
+                    label=clean_label,
+                    folder=None if (fld == "root" or is_virtual) else fld,
                     prior=prior,
                 )
                 created.append(cid)
@@ -581,7 +631,8 @@ class MCTSExplorer:
         is_dup = bool(finding.title) and self._is_duplicate_title(finding.title)
         reward = score_finding_reward(finding, is_duplicate=is_dup)
 
-        node.status = "duplicate" if is_dup else finding.status
+        node.error = finding.error
+        node.status = "error" if finding.error else ("duplicate" if is_dup else finding.status)
         node.finding_title = finding.title
         node.exposure_usd = finding.exposure_usd
 
@@ -660,6 +711,7 @@ def run_mcts_exploration(
     triage_cards: Sequence[TriageCard] = (),
     config: Optional[MCTSConfig] = None,
     baseline_context: str = "",
+    focus_query: Optional[str] = None,
 ) -> MCTSResult:
     """Convenience entry point to run MCTS exploration over a VDR."""
     explorer = MCTSExplorer(
@@ -671,6 +723,7 @@ def run_mcts_exploration(
         triage_cards=triage_cards,
         config=config,
         baseline_context=baseline_context,
+        focus_query=focus_query,
     )
     return explorer.run()
 
@@ -680,3 +733,88 @@ def export_mcts_tree(result: MCTSResult, output_path: Path) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result.to_dict(), indent=2), encoding="utf-8")
     return output_path
+
+
+def make_mcts_tool(
+    baseline: DealBaselineCard,
+    docs_by_id: Dict[str, DocRecord],
+    search_fn: SearchFn,
+    read_fn: ReadFn,
+    lm: LMCallable,
+    *,
+    triage_cards: Sequence[TriageCard] = (),
+    config: Optional[MCTSConfig] = None,
+    baseline_context: str = "",
+) -> ToolSpec:
+    """Wrap MCTS UCB1 exploration as a standalone read-only `ToolSpec` (`mcts_search`)."""
+    base_cfg = config or MCTSConfig.from_env()
+
+    def _fn(
+        focus_query: Optional[str] = None,
+        rollouts: Optional[int] = None,
+        max_depth: Optional[int] = None,
+        branch_factor: Optional[int] = None,
+        exploration_c: Optional[float] = None,
+        hop_budget: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        run_cfg = MCTSConfig(
+            rollouts=rollouts if rollouts is not None else base_cfg.rollouts,
+            exploration_c=exploration_c if exploration_c is not None else base_cfg.exploration_c,
+            max_depth=max_depth if max_depth is not None else base_cfg.max_depth,
+            branch_factor=branch_factor if branch_factor is not None else base_cfg.branch_factor,
+            hop_budget=hop_budget if hop_budget is not None else base_cfg.hop_budget,
+            max_findings=base_cfg.max_findings,
+            dedup_jaccard=base_cfg.dedup_jaccard,
+            use_lm_expansion=base_cfg.use_lm_expansion,
+        )
+        res = run_mcts_exploration(
+            baseline,
+            docs_by_id,
+            search_fn,
+            read_fn,
+            lm,
+            triage_cards=triage_cards,
+            config=run_cfg,
+            baseline_context=baseline_context,
+            focus_query=focus_query,
+        )
+        return res.to_dict()
+
+    return ToolSpec(
+        name="mcts_search",
+        description=(
+            "Run Monte Carlo Tree Search (UCB1) exploration across VDR folders/domains, "
+            "adaptively allocating rollouts to high-reward branches and multi-hop follow-up hypotheses."
+        ),
+        parameters={
+            "type": "object",
+            "properties": {
+                "focus_query": {
+                    "type": "string",
+                    "description": "Optional priority cross-document hypothesis to evaluate at Depth 1.",
+                },
+                "rollouts": {
+                    "type": "integer",
+                    "description": "Total MCTS rollouts to execute (default 24).",
+                },
+                "max_depth": {
+                    "type": "integer",
+                    "description": "Maximum tree depth (default 3).",
+                },
+                "branch_factor": {
+                    "type": "integer",
+                    "description": "Maximum child hypotheses expanded per node (default 3).",
+                },
+                "exploration_c": {
+                    "type": "number",
+                    "description": "UCB1 exploration constant c (default 1.414).",
+                },
+                "hop_budget": {
+                    "type": "integer",
+                    "description": "Maximum search/read hops per rollout verification (default 2).",
+                },
+            },
+        },
+        fn=_fn,
+        read_only=True,
+    )

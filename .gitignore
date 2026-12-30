@@ -11,6 +11,7 @@ manifests/diligence__*
 indexes/
 .lm_cache/
 runs/
+!search_app/ui/public/static/runs/
 
 # Dependencies and build output
 node_modules/
@@ -27,3 +28,10 @@ __pycache__/
 # Session transcripts contain live API keys (OpenRouter, Nous)
 transcripts/
 node_modules
+
+# Local worktrees, scratch backups, and large Colab upload archives
+.worktrees/
+_to_delete/
+search_app/colab/*.json.gz
+search_app/colab/*.zip
+

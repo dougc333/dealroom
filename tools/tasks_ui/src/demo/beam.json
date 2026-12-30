@@ -1,0 +1,384 @@
+{
+ "settings": {
+  "beam_width": 8,
+  "max_depth": 2,
+  "branch_factor": 1,
+  "hop_budget": 2,
+  "diversity_penalty": 0.25
+ },
+ "leads": [
+  {
+   "id": "d0_b0",
+   "title": "FY2024 trailing twelve-month revenue: $127.3 million",
+   "category": "Financial/Valuation",
+   "score": 0.9,
+   "rank": null
+  },
+  {
+   "id": "d0_b1",
+   "title": "FY2024 reported EBITDA: $18.4 million",
+   "category": "Financial/Valuation",
+   "score": 0.9,
+   "rank": null
+  },
+  {
+   "id": "d0_b2",
+   "title": "FY2024 adjusted EBITDA: $22.8 million (includes $5.4 million add-backs)",
+   "category": "Financial/Valuation",
+   "score": 0.9,
+   "rank": null
+  },
+  {
+   "id": "d0_b3",
+   "title": "Top 20 customer concentration: $127.3M (FY2024 TTM revenue)",
+   "category": "Financial/Valuation",
+   "score": 0.9,
+   "rank": null
+  },
+  {
+   "id": "d0_b4",
+   "title": "Financial/QoE: qoe-data-request-response.xlsx",
+   "category": "Financial/Valuation",
+   "score": 0.95,
+   "rank": 1
+  },
+  {
+   "id": "d0_b5",
+   "title": "Financial/QoE: credit-agreement-summary.docx",
+   "category": "Financial/Valuation",
+   "score": 0.95,
+   "rank": 7
+  },
+  {
+   "id": "d0_b6",
+   "title": "Financial/QoE: litigation-regulatory-summary.docx",
+   "category": "Financial/Valuation",
+   "score": 0.92,
+   "rank": null
+  },
+  {
+   "id": "d0_b7",
+   "title": "Financial/QoE: executed-loi.docx",
+   "category": "Financial/Valuation",
+   "score": 0.92,
+   "rank": null
+  },
+  {
+   "id": "d0_b8",
+   "title": "Financial/QoE: customer-contract-summary.xlsx",
+   "category": "Financial/Valuation",
+   "score": 0.88,
+   "rank": null
+  },
+  {
+   "id": "d0_b9",
+   "title": "Financial/QoE: employee-benefits-summary.docx",
+   "category": "Financial/Valuation",
+   "score": 0.88,
+   "rank": null
+  },
+  {
+   "id": "d0_b10",
+   "title": "Financial/QoE: employment-agreements-summary.docx",
+   "category": "Financial/Valuation",
+   "score": 0.88,
+   "rank": null
+  },
+  {
+   "id": "d0_b11",
+   "title": "Financial/QoE: real-property-lease-schedule.docx",
+   "category": "Financial/Valuation",
+   "score": 0.88,
+   "rank": null
+  },
+  {
+   "id": "d0_b12",
+   "title": "Environmental/Permits: environmental-permit-schedule.docx",
+   "category": "Environmental/Regulatory",
+   "score": 0.92,
+   "rank": 2
+  },
+  {
+   "id": "d0_b13",
+   "title": "Environmental/Permits: litigation-regulatory-summary.docx",
+   "category": "Environmental/Regulatory",
+   "score": 0.92,
+   "rank": 8
+  },
+  {
+   "id": "d0_b14",
+   "title": "Commercial/Contracts: customer-contract-summary.xlsx",
+   "category": "Contractual/Commercial",
+   "score": 0.85,
+   "rank": null
+  },
+  {
+   "id": "d0_b15",
+   "title": "Commercial/Contracts: real-property-lease-schedule.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.85,
+   "rank": null
+  },
+  {
+   "id": "d0_b16",
+   "title": "Commercial/Contracts: credit-agreement-summary.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.82,
+   "rank": null
+  },
+  {
+   "id": "d0_b17",
+   "title": "Commercial/Contracts: litigation-regulatory-summary.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.82,
+   "rank": null
+  },
+  {
+   "id": "d0_b18",
+   "title": "Litigation/Regulatory: environmental-permit-schedule.docx",
+   "category": "Litigation",
+   "score": 0.9,
+   "rank": 4
+  },
+  {
+   "id": "d0_b19",
+   "title": "Litigation/Regulatory: litigation-regulatory-summary.docx",
+   "category": "Litigation",
+   "score": 0.9,
+   "rank": null
+  },
+  {
+   "id": "d0_b20",
+   "title": "Insurance: insurance-program-summary.docx",
+   "category": "Insurance",
+   "score": 0.78,
+   "rank": 6
+  },
+  {
+   "id": "d0_b21",
+   "title": "Insurance: litigation-regulatory-summary.docx",
+   "category": "Insurance",
+   "score": 0.78,
+   "rank": null
+  },
+  {
+   "id": "d0_b22",
+   "title": "Employment/Benefits: employment-agreements-summary.docx",
+   "category": "Employment/Labor",
+   "score": 0.84,
+   "rank": 5
+  },
+  {
+   "id": "d0_b23",
+   "title": "Employment/Benefits: qoe-data-request-response.xlsx",
+   "category": "Employment/Labor",
+   "score": 0.84,
+   "rank": null
+  },
+  {
+   "id": "d0_b24",
+   "title": "Corporate/Structure: credit-agreement-summary.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.92,
+   "rank": 3
+  },
+  {
+   "id": "d0_b25",
+   "title": "Corporate/Structure: litigation-regulatory-summary.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.92,
+   "rank": null
+  },
+  {
+   "id": "d0_b26",
+   "title": "Corporate/Structure: executed-loi.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.88,
+   "rank": null
+  },
+  {
+   "id": "d0_b27",
+   "title": "Corporate/Structure: confidential-information-memorandum.docx",
+   "category": "Contractual/Commercial",
+   "score": 0.88,
+   "rank": null
+  }
+ ],
+ "round1": [
+  {
+   "id": "d0_b4",
+   "status": "confirmed_red_flag",
+   "score": 2.1179,
+   "finding": "Adjusted EBITDA Add-Backs and Change-of-Control Severance Discrepancy",
+   "question": "Audit qoe-data-request-response.xlsx (around line 218) in 'Financial/QoE' regarding adjusted EBITDA OIBDA bridge overstatement normalization add-back. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b12",
+   "status": "confirmed_red_flag",
+   "score": 2.171,
+   "finding": "Untransferred Permit and Environmental Liability Exposure",
+   "question": "Audit environmental-permit-schedule.docx (around line 37) in 'Environmental/Permits' regarding permit untransferred pending transfer hazardous waste phase II remediation accrual. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b24",
+   "status": "confirmed_red_flag",
+   "score": 1.9232,
+   "finding": "Discrepancy in EBITDA Add-Backs and Credit Agreement Compliance",
+   "question": "Audit credit-agreement-summary.docx (around line 23) in 'Corporate/Structure' regarding success fee engagement letter advisor contingent fee add-back. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b18",
+   "status": "confirmed_red_flag",
+   "score": 2.0755,
+   "finding": "Unaccrued Environmental Remediation Liability at Grand Junction Facility",
+   "question": "Audit environmental-permit-schedule.docx (around line 34) in 'Litigation/Regulatory' regarding notice of violation penalty litigation settlement accrual reserve. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b22",
+   "status": "confirmed_red_flag",
+   "score": 2.1077,
+   "finding": "Change-of-Control Severance Obligations and Classification Uncertainty",
+   "question": "Audit employment-agreements-summary.docx (around line 65) in 'Employment/Benefits' regarding retention pool severance change of control union NLRB ERISA. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b20",
+   "status": "confirmed_red_flag",
+   "score": 1.45,
+   "finding": "Insurance Exclusion for Gradual Contamination and Change-of-Control Coverage Gap",
+   "question": "Audit insurance-program-summary.docx (around line 64) in 'Insurance' regarding key exclusion gradual contamination tail policy coverage gap. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b5",
+   "status": "duplicate",
+   "score": -0.25,
+   "finding": "Adjusted EBITDA Add-Backs and Credit Agreement Discrepancy",
+   "question": "Audit credit-agreement-summary.docx (around line 37) in 'Financial/QoE' regarding adjusted EBITDA OIBDA bridge overstatement normalization add-back. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  },
+  {
+   "id": "d0_b13",
+   "status": "duplicate",
+   "score": -0.25,
+   "finding": "Unaccrued Environmental Remediation Liabilities at Grand Junction Facility",
+   "question": "Audit litigation-regulatory-summary.docx (around line 65) in 'Environmental/Permits' regarding permit untransferred pending transfer hazardous waste phase II remediation accrual. Quantify exact dollar discrepancies, unaccrued liabilities, overstatements, or contractual triggers, and cross-check against governing deal agreements and trial balances."
+  }
+ ],
+ "round2": [
+  {
+   "id": "d1_b28",
+   "parent": "d0_b12",
+   "status": "unsubstantiated",
+   "title": "Reserve/Indemnity Check: Untransferred Permit and Environmental Liability Exposure",
+   "question": "Cross-check governing transaction agreements, balance-sheet accruals/reserves, and escrow/indemnity caps for 'Untransferred Permit and Environmental Liability Exposure'."
+  },
+  {
+   "id": "d1_b29",
+   "parent": "d0_b4",
+   "status": "duplicate",
+   "title": "Reserve/Indemnity Check: Adjusted EBITDA Add-Backs and Change-of-Control Severance Discrepancy",
+   "question": "Cross-check governing transaction agreements, balance-sheet accruals/reserves, and escrow/indemnity caps for 'Adjusted EBITDA Add-Backs and Change-of-Control Severance Discrepancy'."
+  },
+  {
+   "id": "d1_b31",
+   "parent": "d0_b22",
+   "status": "duplicate",
+   "title": "Reserve/Indemnity Check: Change-of-Control Severance Obligations and Classification Uncertainty",
+   "question": "Cross-check governing transaction agreements, balance-sheet accruals/reserves, and escrow/indemnity caps for 'Change-of-Control Severance Obligations and Classification Uncertainty'."
+  },
+  {
+   "id": "d1_b30",
+   "parent": "d0_b18",
+   "status": "duplicate",
+   "title": "Reserve/Indemnity Check: Unaccrued Environmental Remediation Liability at Grand Junction Facili",
+   "question": "Cross-check governing transaction agreements, balance-sheet accruals/reserves, and escrow/indemnity caps for 'Unaccrued Environmental Remediation Liability at Grand Junction Facility'."
+  },
+  {
+   "id": "d1_b32",
+   "parent": "d0_b24",
+   "status": "unsubstantiated",
+   "title": "Reserve/Indemnity Check: Discrepancy in EBITDA Add-Backs and Credit Agreement Compliance",
+   "question": "Cross-check governing transaction agreements, balance-sheet accruals/reserves, and escrow/indemnity caps for 'Discrepancy in EBITDA Add-Backs and Credit Agreement Compliance'."
+  },
+  {
+   "id": "d1_b33",
+   "parent": "d0_b20",
+   "status": "unsubstantiated",
+   "title": "Reserve/Indemnity Check: Insurance Exclusion for Gradual Contamination and Change-of-Control Co",
+   "question": "Cross-check governing transaction agreements, balance-sheet accruals/reserves, and escrow/indemnity caps for 'Insurance Exclusion for Gradual Contamination and Change-of-Control Coverage Gap'."
+  }
+ ],
+ "spotlight": [
+  {
+   "reply": {
+    "action": "read",
+    "doc_id": "Employment/Benefits/employment-agreements-summary.docx",
+    "start_line": 65
+   },
+   "seconds": 4.4,
+   "result": null,
+   "error": "Read error for doc_id='Employment/Benefits/employment-agreements-summary.docx': Unknown doc_id: 'Employment/Benefits/employment-agreements-summary.docx'"
+  },
+  {
+   "reply": {
+    "action": "search",
+    "query": "employment agreements summary severance change of control"
+   },
+   "seconds": 2.6,
+   "result": {
+    "type": "search",
+    "query": "employment agreements summary severance change of control",
+    "hits": [
+     {
+      "doc": "employment-agreements-summary.docx",
+      "text": "Section 8: Aggregate Change-of-Control Severance Summary\nThe aggregate change-of-control severance obligations under the five executive employment agreements are as follows:\nExecutive | Amount | Trigger Type\nDerek Calloway (CEO) | $1,312,500 | Single trigger — payable at closing\nJason Calloway (COO) | $1,312,500 | Single trigger — payable at closing\nPatricia Engel (CFO) | $425,000 | Double trigger\nKurt Dillon (VP Ops) | $375,000 | Double trigger\nSandra Oakes (VP BD) | $350,000 | Double trigger\nTotal | $3,775,000"
+     },
+     {
+      "doc": "qoe-data-request-response.xlsx",
+      "text": "[Sheet: Executive Compensation | R12] Name: Note: Total Change-of-Control Severance Obligation: | Title: All five employment agreements define 'Change of Control' to include a stock sale of greater than 50% of outstanding equity. The proposed 100% stock acquisition by Sycamore Capital would trigger all five CoC severance payments totaling $3,775.0 ($000s) = $3,775,000. Classification of these payments (seller transaction expense vs. buyer-borne cost) has not been addressed in the LOI or this data package."
+     },
+     {
+      "doc": "executed-loi.docx",
+      "text": "(e) Third-Party Consents. The Company shall have obtained all required third-party consents, waivers, and approvals, including without limitation: (i) consents"
+     }
+    ]
+   }
+  },
+  {
+   "reply": {
+    "action": "conclude",
+    "title": "Change-of-Control Severance Obligations and Classification Uncertainty",
+    "status": "confirmed_red_flag",
+    "category": "Employment/Labor",
+    "severity": "High",
+    "summary": "The employment agreements for five executives (Derek Calloway, Jason Calloway, Patricia Engel, Kurt Dillon, and Sandra Oakes) contain change-of-control severance obligations totaling $3,775,000. These obligations are triggered by the proposed 100% stock acquisition by Sycamore Capital. However, the LOI and data package do not clarify whether these payments are classified as seller transaction expenses or buyer-borne costs. This ambiguity could lead to unexpected financial exposure for either party at closing.",
+    "financial_exposure": "Up to $3,775,000 in change-of-control severance obligations",
+    "exposure_usd": 3775000,
+    "support_docs": [
+     "employment-agreements-summary.docx",
+     "qoe-data-request-response.xlsx",
+     "executed-loi.docx"
+    ],
+    "quotes": [
+     {
+      "doc_id": "employment-agreements-summary.docx",
+      "location": "Section 8",
+      "quote": "Aggregate Change-of-Control Severance Summary: Derek Calloway (CEO) | $1,312,500 | Single trigger — payable at closing; Jason Calloway (COO) | $1,312,500 | Single trigger — payable at closing; Patricia Engel (CFO) | $425,000 | Double trigger; Kurt Dillon (VP Ops) | $375,000 | Double trigger; Sandra Oakes (VP BD) | $350,000 | Double trigger; Total | $3,775,000."
+     },
+     {
+      "doc_id": "qoe-data-request-response.xlsx",
+      "location": "Executive Compensation | R12",
+      "quote": "Total Change-of-Control Severance Obligation: $3,775.0 ($000s) = $3,775,000. Classification of these payments (seller transaction expense vs. buyer-borne cost) has not been addressed in the LOI or this data package."
+     },
+     {
+      "doc_id": "executed-loi.docx",
+      "location": "Section (e) Third-Party Consents",
+      "quote": "The Company shall have obtained all required third-party consents, waivers, and approvals, including without limitation: (ii) consent of High Plains National Bank with respect to the change-of-control provisions contained in the Company's credit facility agreements, or, in the alternative, the Company shall have arranged for the payoff and discharge of all obligations under such credit facilities at or prior to the Closing."
+     }
+    ],
+    "recommended_action": "Clarify in the definitive agreement whether the change-of-control severance obligations are classified as seller transaction expenses or buyer-borne costs. If not resolved, consider including a specific closing condition requiring the parties to agree on the classification and allocate the responsibility accordingly.",
+    "open_questions": "What is the intended classification of the change-of-control severance obligations (seller transaction expense or buyer-borne cost)? Has the buyer's counsel reviewed the employment agreements to confirm the triggering conditions and payment obligations?"
+   },
+   "seconds": 60.0,
+   "result": null
+  }
+ ]
+}

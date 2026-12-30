@@ -162,6 +162,12 @@ class TestBM25AndRoomIndex(unittest.TestCase):
         expected_idf = math.log(1.0 + (4 - 1 + 0.5) / (1 + 0.5))
         self.assertAlmostEqual(idx.idf["gamma"], expected_idf)
 
+    def test_long_paragraph_is_not_cut(self) -> None:
+        hits = search_room(self.index, "employment agreements summary severance change of control", k=8)
+        para = next(h for h in hits if h["doc_id"] == "credit-agreement-summary.docx" and h["start_line"] == 78)
+        self.assertIn("five (5) business days", para["snippet"])
+        self.assertIn("$38,700,000", para["snippet"])
+
     def test_search_room_key_ridgeline_identifiers(self) -> None:
         probes = [
             ("UTH-0441", "environmental-permit-schedule.docx"),
@@ -178,7 +184,7 @@ class TestBM25AndRoomIndex(unittest.TestCase):
             top_ids = [h["doc_id"] for h in hits]
             self.assertIn(expected_doc, top_ids, f"{query!r} missed {expected_doc}; got {top_ids}")
             for h in hits:
-                self.assertLessEqual(count_tokens(h["snippet"]), 150)
+                self.assertLessEqual(count_tokens(h["snippet"]), 400)
                 self.assertGreaterEqual(h["start_line"], 1)
 
     def test_search_room_folder_filter(self) -> None:

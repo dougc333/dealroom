@@ -59,6 +59,7 @@ _MODEL_PRICING_PER_1M: List[Tuple[str, Tuple[float, float]]] = [
     ("qwen/qwen3-32b-awq", (0.0, 0.0)),
     ("qwen/qwen3-14b-awq", (0.0, 0.0)),
     ("qwen/qwen3-30b-a3b", (0.0, 0.0)),
+    ("deepseek-v4-flash-0731", (0.06, 0.18)),  # Hyperbolic, October 21, 2026
     ("accounts/fireworks/models/deepseek-v4p1-flash", (0.15, 0.60)),
     ("accounts/fireworks/models/glm-5p3-flash", (0.15, 0.60)),
     ("accounts/fireworks/models/qwen4-max", (0.50, 1.50)),
@@ -188,6 +189,8 @@ def _resolve_model(role_or_model: Optional[str]) -> str:
 
 def _resolve_api_key() -> str:
     _load_dotenv()
+    if "hyperbolic" in _resolve_base_url():  # its own key only: never send another provider's key there
+        return os.environ.get("HYPERBOLIC_API_KEY", "").strip()
     provider = _resolve_provider()
     preferred = PROVIDER_PRESETS[provider]["api_key_env"]
     for var in (
@@ -375,7 +378,8 @@ class LM:
         max_tokens: int = 4096,
         cache_dir: Optional[Path] = None,
         tag: str = "",
-        timeout: float = 120.0,
+        run_id: str = "",
+        timeout: float = 300.0,
         reasoning_effort: Optional[str] = None,
     ) -> None:
         self.role_or_model = role_or_model
@@ -384,9 +388,11 @@ class LM:
         self.max_tokens = int(max_tokens)
         self.cache_dir = Path(cache_dir) if cache_dir is not None else DEFAULT_CACHE_DIR
         self.tag = tag
+        self.run_id = run_id
         self.timeout = float(timeout)
         self.reasoning_effort = (reasoning_effort or "").strip() or None
         self.last_cached: bool = False
+        self.last_cost_usd: float = 0.0  # of the last call; 0 when the reply came from the cache
 
     def with_reasoning_effort(self, reasoning_effort: Optional[str]) -> "LM":
         """Return a shallow clone of this LM with an overridden reasoning_effort."""
@@ -396,6 +402,7 @@ class LM:
             max_tokens=self.max_tokens,
             cache_dir=self.cache_dir,
             tag=self.tag,
+            run_id=self.run_id,
             timeout=self.timeout,
             reasoning_effort=reasoning_effort,
         )
@@ -412,7 +419,13 @@ class LM:
         except (OSError, ValueError):
             return None
         text = data.get("text")
-        return text if isinstance(text, str) else None
+        if not isinstance(text, str):
+            return None
+        # Ignore stale cache entries where <think> consumed 100% of output with zero visible reply
+        _th, vis = split_thinking(text)
+        if _th and not vis.strip():
+            return None
+        return text
 
     def _write_cache(
         self,
@@ -448,7 +461,7 @@ class LM:
         api_key = _resolve_api_key()
         if not api_key:
             raise RuntimeError(
-                "No LLM API key found. Set DEALROOM_API_KEY, OPENROUTER_API_KEY, "
+                "No LLM API key found. Set HYPERBOLIC_API_KEY (for Hyperbolic), DEALROOM_API_KEY, OPENROUTER_API_KEY, "
                 "OPEN_ROUTER_KEY, or OPENAI_API_KEY (or add it to a .env file in the repository root)."
             )
         base_url = _resolve_base_url()
@@ -461,26 +474,48 @@ class LM:
         }
         if self.reasoning_effort:
             body["reasoning_effort"] = self.reasoning_effort
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(body).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "User-Agent": "dealroom-harness/1.0",
-            },
-            method="POST",
-        )
-        try:
+
+        # vLLM serving Qwen3 enables <think> by default (burning 40-110s & max_tokens on JSON extraction/judging)
+        # unless chat_template_kwargs.enable_thinking is explicitly disabled.
+        enable_thinking_env = os.environ.get("DEALROOM_ENABLE_THINKING", "").strip().lower()
+        is_vllm_custom = not any(h in base_url.lower() for h in ("fireworks.ai", "deepseek.com", "openrouter.ai", "openai.com"))
+        if (
+            "qwen3" in self.model.lower()
+            and is_vllm_custom
+            and enable_thinking_env not in ("1", "true", "yes", "on")
+        ):
+            body["chat_template_kwargs"] = {"enable_thinking": False}
+
+        def _send(payload: Dict[str, Any]) -> str:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "dealroom-harness/1.0",
+                },
+                method="POST",
+            )
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                raw = resp.read().decode("utf-8", errors="replace")
+                return resp.read().decode("utf-8", errors="replace")
+
+        try:
+            raw = _send(body)
         except urllib.error.HTTPError as exc:
             err_body = ""
             try:
                 err_body = exc.read().decode("utf-8", errors="replace")[:500]
             except OSError:
                 pass
-            raise RuntimeError(f"LLM HTTP {exc.code} from {url}: {err_body}") from exc
+            if exc.code == 400 and ("chat_template_kwargs" in body or "reasoning_effort" in body):
+                fallback_body = {k: v for k, v in body.items() if k not in ("chat_template_kwargs", "reasoning_effort")}
+                try:
+                    raw = _send(fallback_body)
+                except Exception:
+                    raise RuntimeError(f"LLM HTTP {exc.code} from {url}: {err_body}") from exc
+            else:
+                raise RuntimeError(f"LLM HTTP {exc.code} from {url}: {err_body}") from exc
         except urllib.error.URLError as exc:
             raise RuntimeError(f"LLM network error calling {url}: {exc.reason}") from exc
         try:
@@ -498,7 +533,7 @@ class LM:
         )
         cached = self._read_cache(key)
         if cached is not None:
-            self.last_cached = True
+            self.last_cached, self.last_cost_usd = True, 0.0
             return cached
 
         self.last_cached = False
@@ -540,12 +575,14 @@ class LM:
                 reasoning_tokens = min(reasoning_tokens, completion_tokens)
 
         cost_usd = _estimate_cost_usd(self.model, prompt_tokens, completion_tokens, usage)
+        self.last_cost_usd = cost_usd
 
         entry = {
             "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
             "cache_key": key,
             "model": self.model,
             "tag": self.tag,
+            "run_id": self.run_id,
             "prompt_tokens": prompt_tokens,
             "completion_tokens": completion_tokens,
             "reasoning_tokens": reasoning_tokens,

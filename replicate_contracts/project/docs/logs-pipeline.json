@@ -1,0 +1,16 @@
+{
+  "title": "Phase 12 · Logs: one request, followed through its lines",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is written on the arrow. Example: the API image on Docker Compose, and the done-when test.",
+  "svg_title": "contract-graphrag phase 12: a request id and a thread id bound to every JSON log line of one request",
+  "flow": [
+    {"kind": "start", "type": "api", "title": "POST /ask · header X-Request-ID (optional)", "example": "X-Request-ID: docker-check-1 · or none: a new UUID"},
+    {"kind": "step", "name": "logs.py · log_requests()", "what": "middleware: bind request_id, time the request",
+     "uses": ["structlog.contextvars"], "note": "the id goes back as a response header"},
+    {"kind": "data", "type": "py", "title": "contextvars · request_id", "example": "copied into the worker thread of the sync route"},
+    {"kind": "step", "name": "chat/service.py · answer_question()", "what": "bind thread_id; log ask_received ... ask_answered",
+     "uses": ["logs.py · configure_logging()"], "note": "the question's length is logged, never its text"},
+    {"kind": "end", "type": "str", "title": "stderr · one JSON line per event", "example": "{\"event\": \"request\", \"request_id\": \"docker-check-1\", \"status\": 200, \"duration_ms\": 113, ...}"}
+  ],
+  "footer": "configure_logging() (called by create_app) renders structlog and the standard library's logging (uvicorn, libraries) the same way.",
+  "run": "Run: docker logs <container> | grep '\"request_id\": \"<id>\"'  ·  any log service searches the same fields"
+}

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="882" viewBox="0 0 1000 882" font-family="Helvetica, Arial, sans-serif"><rect width="1000" height="882" fill="#0D1117"/><text x="20" y="26" font-size="18" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">One conversation, step by step: what runs and what is saved</text>
+<text x="20" y="50" font-size="12" fill="#8B949E" text-anchor="start" dominant-baseline="central">A real run with a scripted fake LLM (no cost): 2 questions in thread "abc", in-memory checkpointer. Every row is one checkpoint.</text>
+<text x="30" y="78" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">STEP</text>
+<text x="84" y="78" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">NODE THAT RAN</text>
+<text x="250" y="78" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">WHAT HAPPENED</text>
+<text x="690" y="78" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">STATE SAVED AFTER THE STEP (messages)</text>
+<rect x="14" y="94" width="972" height="28" rx="6" fill="#0F1B2B" stroke="#58A6FF" stroke-width="1.2"/>
+<text x="28" y="108" font-size="12.5" fill="#58A6FF" text-anchor="start" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">invoke #1   "How many contracts bind Excite?"</text>
+<rect x="14" y="130" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="150" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">-1</text>
+<rect x="70" y="139" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="150" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold">input</text>
+<text x="250" y="144" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">The question arrives; nothing was saved for "abc" yet</text>
+<text x="250" y="161" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">LangGraph looks up the thread in the checkpointer</text>
+<text x="696" y="150" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="14" y="176" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="196" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="70" y="185" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="196" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">__start__</text>
+<text x="250" y="190" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">The question joins the state</text>
+<text x="250" y="207" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">only the new message: the input of invoke()</text>
+<rect x="690" y="187" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="196" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<text x="745" y="196" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="14" y="222" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="242" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="70" y="231" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="242" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">PatchToolCalls</text>
+<text x="250" y="236" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">Nothing to fix</text>
+<text x="250" y="253" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">no tool call is left without an answer</text>
+<rect x="690" y="233" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="242" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<text x="745" y="242" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="14" y="268" width="972" height="58" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="288" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="70" y="277" width="160" height="22" rx="11" fill="none" stroke="#9D95F0" stroke-width="1.2"/>
+<text x="150" y="288" font-size="11.5" fill="#9D95F0" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">model</text>
+<text x="250" y="282" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">LLM call 1 → asks for filter_contracts(party="Excite")</text>
+<text x="250" y="299" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">the system prompt is put in front, then the state</text>
+<text x="250" y="316" font-size="10.5" fill="#E3A04A" text-anchor="start" dominant-baseline="central">sent to the LLM:</text>
+<rect x="352" y="307" width="52" height="18" rx="9" fill="#E3A04A"/>
+<text x="378.0" y="316" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">System</text>
+<rect x="408" y="307" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="430.5" y="316" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="690" y="279" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="288" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="279" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="288" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<text x="773" y="288" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="14" y="332" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="352" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="70" y="341" width="160" height="22" rx="11" fill="none" stroke="#3FB68B" stroke-width="1.2"/>
+<text x="150" y="352" font-size="11.5" fill="#3FB68B" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">tools</text>
+<text x="250" y="346" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">Our code runs: filter_contracts → {"count": 3}</text>
+<text x="250" y="363" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">chat/agent/tools.py → the phase 4 function</text>
+<rect x="690" y="343" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="352" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="343" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="352" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="343" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="352" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<text x="815" y="352" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="14" y="378" width="972" height="58" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="398" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="70" y="387" width="160" height="22" rx="11" fill="none" stroke="#9D95F0" stroke-width="1.2"/>
+<text x="150" y="398" font-size="11.5" fill="#9D95F0" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">model</text>
+<text x="250" y="392" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">LLM call 2 → "Three contracts." (no tool call)</text>
+<text x="250" y="409" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">the router sees no tool_calls: go to the end</text>
+<text x="250" y="426" font-size="10.5" fill="#E3A04A" text-anchor="start" dominant-baseline="central">sent to the LLM:</text>
+<rect x="352" y="417" width="52" height="18" rx="9" fill="#E3A04A"/>
+<text x="378.0" y="426" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">System</text>
+<rect x="408" y="417" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="430.5" y="426" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="457" y="417" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="469.0" y="426" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="485" y="417" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="504.0" y="426" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="690" y="389" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="398" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="389" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="398" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="389" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="398" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="389" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="398" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<text x="843" y="398" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="14" y="442" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="462" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="70" y="451" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="462" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">ParentNotifier</text>
+<text x="250" y="456" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">END: invoke() returns; the answer is the last message</text>
+<text x="250" y="473" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">nothing runs until the next question</text>
+<rect x="690" y="453" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="462" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="453" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="462" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="453" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="462" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="453" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="462" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<text x="843" y="462" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="14" y="498" width="972" height="28" rx="6" fill="#0F1B2B" stroke="#58A6FF" stroke-width="1.2"/>
+<text x="28" y="512" font-size="12.5" fill="#58A6FF" text-anchor="start" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">invoke #2   "And which are under New York law?"   (same thread "abc")</text>
+<rect x="14" y="534" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="554" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="70" y="543" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="554" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold">input</text>
+<text x="250" y="548" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">The question arrives; the 4 saved messages are loaded</text>
+<text x="250" y="565" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">this is the memory: nothing was sent by the client but the new question</text>
+<rect x="690" y="545" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="554" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="545" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="554" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="545" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="554" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="545" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="554" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<text x="843" y="554" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="14" y="580" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="600" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">7</text>
+<rect x="70" y="589" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="600" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">__start__</text>
+<text x="250" y="594" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">The new question joins the saved conversation</text>
+<text x="250" y="611" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic"></text>
+<rect x="690" y="591" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="600" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="591" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="600" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="591" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="600" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="591" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="600" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="837" y="591" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="859.5" y="600" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<text x="892" y="600" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="14" y="626" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="646" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">8</text>
+<rect x="70" y="635" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="646" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">PatchToolCalls</text>
+<text x="250" y="640" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">Nothing to fix</text>
+<text x="250" y="657" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic"></text>
+<rect x="690" y="637" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="646" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="637" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="646" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="637" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="646" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="637" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="646" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="837" y="637" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="859.5" y="646" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<text x="892" y="646" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="14" y="672" width="972" height="58" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="692" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">9</text>
+<rect x="70" y="681" width="160" height="22" rx="11" fill="none" stroke="#9D95F0" stroke-width="1.2"/>
+<text x="150" y="692" font-size="11.5" fill="#9D95F0" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">model</text>
+<text x="250" y="686" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">LLM call 3 → gets the whole conversation</text>
+<text x="250" y="703" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic">this is how a real LLM knows what "which" refers to</text>
+<text x="250" y="720" font-size="10.5" fill="#E3A04A" text-anchor="start" dominant-baseline="central">sent to the LLM:</text>
+<rect x="352" y="711" width="52" height="18" rx="9" fill="#E3A04A"/>
+<text x="378.0" y="720" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">System</text>
+<rect x="408" y="711" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="430.5" y="720" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="457" y="711" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="469.0" y="720" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="485" y="711" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="504.0" y="720" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="527" y="711" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="539.0" y="720" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="555" y="711" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="577.5" y="720" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="690" y="683" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="692" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="683" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="692" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="683" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="692" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="683" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="692" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="837" y="683" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="859.5" y="692" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="886" y="683" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="898.0" y="692" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<text x="920" y="692" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="14" y="736" width="972" height="40" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="40" y="756" font-size="12" fill="#8B949E" text-anchor="middle" dominant-baseline="central" font-family="Menlo, Consolas, monospace">10</text>
+<rect x="70" y="745" width="160" height="22" rx="11" fill="none" stroke="#6E7681" stroke-width="1.2"/>
+<text x="150" y="756" font-size="11.5" fill="#C9D1D9" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Menlo, Consolas, monospace">ParentNotifier</text>
+<text x="250" y="750" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central">END</text>
+<text x="250" y="767" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-style="italic"></text>
+<rect x="690" y="747" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="712.5" y="756" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="739" y="747" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="751.0" y="756" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="767" y="747" width="38" height="18" rx="9" fill="#3FB68B"/>
+<text x="786.0" y="756" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool</text>
+<rect x="809" y="747" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="821.0" y="756" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<rect x="837" y="747" width="45" height="18" rx="9" fill="#58A6FF"/>
+<text x="859.5" y="756" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">Human</text>
+<rect x="886" y="747" width="24" height="18" rx="9" fill="#9D95F0"/>
+<text x="898.0" y="756" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">AI</text>
+<text x="920" y="756" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="14" y="790" width="972" height="74" rx="8" fill="#2A2010" stroke="#E3A04A" stroke-width="1.2"/>
+<rect x="28" y="799" width="52" height="18" rx="9" fill="#E3A04A"/>
+<text x="54.0" y="808" font-size="10" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">System</text>
+<text x="92" y="808" font-size="12" fill="#C9D1D9" text-anchor="start" dominant-baseline="central">is sent in every LLM call (orange, first) but is never in the saved state: it lives in the code (chat/agent/prompt.py).</text>
+<text x="28" y="830" font-size="12" fill="#C9D1D9" text-anchor="start" dominant-baseline="central">12 checkpoints for 2 questions: one after every node. The step count is what recursion_limit=12 caps, per invoke:</text>
+<text x="28" y="848" font-size="12" fill="#C9D1D9" text-anchor="start" dominant-baseline="central">question 1 used steps 0-5 (6 steps, one tool round); every extra tool round adds 2 (model + tools).</text>
+<text x="20" y="874" font-size="10.5" fill="#8B949E" text-anchor="start" dominant-baseline="central">Source: agent.stream(..., stream_mode="updates") and agent.get_state_history(config) on the run above.</text></svg>

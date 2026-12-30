@@ -1,0 +1,12 @@
+# The local Kubernetes cluster (phase 7): one kind node.
+#   kind create cluster --name contract-graphrag --config infra/kind-config.yaml
+# Run it from the repository root: the local data/ folder (CUAD PDFs, saved
+# graphs, embedding cache) is mounted into the node at /data, where the
+# ingestion Job reads it. The data never goes into an image.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: ./data
+        containerPath: /data

@@ -1,0 +1,77 @@
+# id|hops|rewrite.   Written once by Claude on December 27, 2026, before any of them was run. Seven were corrected afterwards, because they held words of the answer. Claude had seen the answers earlier, so the result is a best case.
+# hops: 1 one passage can answer it   2 needs at least two passages, from different places   0 asks about something that isn't there: check a list
+383|2|intercompany royalty underpayment accrual shortfall licensed intellectual property net exploitation revenues 2021 2022 2023 Meridian IP Holdings
+440|1|legal hold preservation policy hold notice must be issued within business days after triggering event
+081|1|2014 Equity Incentive Plan shares remaining available for grant June 28 2024 retention RSU grant total units granted
+168|2|StreamOne option grants April 1 2024 ISO $100,000 limit excess treated as nonqualified stock options NQSO shares
+350|2|Kaiju Legion Toy Drop sweepstakes official rules eligibility odds prize no purchase necessary entry
+436|2|stockholder demand letter controlling stockholder breach of fiduciary duty entire fairness injunction Coastline
+340|2|ACMA foreign ownership notification ownership schedule Al-Ruwad Strategic Holdings stake percentage
+282|2|Fothergill contingent compensation backend participation percentage most favored nations Sundaram-Bell amendment
+229|2|Coastline guaranty theatre lease guarantor release assumption by buyer after closing
+281|2|Fothergill annual overhead guarantee most favored nations Sundaram-Bell overhead increase amendment
+121|2|overall deal reserved rights retained by artist derivative sequel stage publishing rights Fothergill Ordway Sundaram-Bell
+373|1|Section 382(h) net unrealized built-in loss NUBIL fair market value tax basis ownership change recognized built-in loss
+388|1|intercompany services cost plus markup arm's length benchmark interquartile range median UK Latin America Australia
+086|2|Coastline Ellery-Whitmore Class B shares held consideration per share total value
+403|2|Washington retail sales tax digital automated services streaming subscriptions StreamOne not collected
+384|2|intercompany royalty rate benchmark arm's length underpayment transfer pricing adjustment section 482 penalty Meridian IP Holdings
+165|2|freelancers UK contractors employment status determination worker misclassification HMRC tax
+184|0|WARN notice 90 days New York Department of Labor Project Horizon plant closing mass layoff notice date
+156|0|Schedule 3.15(a) registered intellectual property owner exceptions title chain of title
+498|0|OFAC license general license authorization restricted territories Iran Syria Crimea Cuba StreamOne subscribers
+196|0|Toronto workspace licence engineering office Schedule 4.17(a) material leased real property
+492|0|key talent change of control consent waiver overall agreement Fothergill Ordway Sundaram-Bell
+144|0|Palisade+ trademark docket jurisdictions application registration none filed local country
+147|0|trademark assignment recordation USPTO assignor Meridian Pictures assignee Meridian IP Holdings Kaiju Legion Emberfall
+469|0|litigation reserve accrual schedule legal contingencies updated August 2024
+304|0|International Data Transfer Agreement UK Addendum UK GDPR transfer StreamOne Meridian UK restricted transfer
+255|0|Cablecrest Communications prior written consent transfer Section 14.2 Halcyon merger consent request
+301|0|MBN News app privacy notice Limit the Use of My Sensitive Personal Information link
+280|0|Vistari prior written approval direct-to-consumer Section 4.3 Included Picture StreamOne 2025 availability
+390|0|transfer pricing report master file local file documentation 2021 2022 2023 not listed
+150|0|copyright assignment Coastline Cinemas to Meridian IP Holdings legacy films recorded Copyright Office
+285|0|notice of non-renewal Cablecrest retransmission consent September 1 2024 deadline
+347|1|Broadcast Recovery Fee per month amount added to bill at checkout StreamOne
+103|1|MCNG LLC agreement manager approval required acquisition purchase price in excess of reserved matters
+038|1|SAG-AFTRA WGA DGA residuals underpayment audit claims total net debt debt-like item
+271|1|Cavalry Toys master toy license limitation of liability aggregate cap exceptions shall not exceed
+496|1|gross receipts restricted territories FY2023 Iran Syria Crimea Sevastopol Cuba subscriber payments total
+101|1|Junior Jam put right minority interest purchase price 1.25 times net revenue
+267|2|PrismStream minimum annual guarantee monthly installment forecast termination for convenience 30 days notice
+361|1|unknown state bucket subscription receipts app store platform billed gift card sales apportionment FY2023 total
+149|1|legacy film titles copyright claimant of record chain of title CL series registration
+488|1|most favored licensee terms Cavalry Toys more favorable terms another toy licensee automatically
+360|1|California subscribers receipts unknown state sourcing billing address apportionment FY2023
+114|1|MBN limited liability company agreement transfer of control FCC license prior written consent required approval
+075|2|Class B shares outstanding used in dilution model difference shares multiplied by $15.00 per share consideration
+292|1|StreamOne Privacy Notice June 1 2024 we do not sell or share personal information California CCPA
+254|1|Cablecrest retransmission agreement assignment transfer change of control percentage of voting securities prior written consent
+066|1|Meridian board of directors minutes July 8 2024 merger agreement approval resolution directors voted in favor abstained
+068|2|sponsor equity commitment letters total signed commitments required primary investment remaining no commitment
+402|1|Washington sales tax streaming subscription uncollected tax exposure estimate state rate
+405|2|Pennsylvania sales tax Chicago amusement tax Washington sales tax streaming exposure total principal
+279|2|Vistari Schedule A titles StreamOne FY2025 content slate library titles planned availability
+371|1|federal net operating loss utilization forecast FY2025 through FY2029 no Section 382 limitation management model
+395|2|StreamOne subscription receipts Pennsylvania customers 2021 2022 2023 first half 2024 by state
+235|2|landlord estoppel certificate Schedule 6.15(a) properties outstanding exceptions default closing condition
+151|2|pre-1964 copyright renewal registration 28th year renewal certificate legacy film titles public domain
+416|0|Schedule 4.15 taxes disclosure exceptions audits none pending
+104|0|written consent of the manager MCNG acquisition Junior Jam April 2021 approval resolution
+021|0|PrismStream rate parity most favored nations waiver Cablecrest amendment July 1 2024
+093|0|Schedule 4.5(a) capitalization equity awards outstanding Trace profit units phantom
+274|0|Vistari Studios change of control assignment consent Section 15.7 Halcyon merger
+352|0|Tennessee franchise and excise tax return FAE 170 Meridian Broadcast Network
+503|0|On Point Sunday Whitfield Barrow interview correction retraction response letter
+355|0|India income tax return permanent establishment Mumbai StreamOne Media Services branch
+195|0|Vancouver production lease premises Schedule 4.17(a) material leased real property
+092|0|Schedule 4.5(a) capitalization equity awards outstanding StreamOne creator units phantom
+441|0|legal hold notice Barrow On Point Sunday custodians MBN News preservation
+303|1|intra-group data transfer agreement standard contractual clauses decision controller to processor version
+364|1|distributor carriage retransmission receipts sourced to headquarters state market-based sourcing FY2023
+013|2|StreamOne paid subscribers KPI includes free trial past due suspended wholesale bundle accounts not billed
+325|1|Al-Ruwad side letter reserved matters consent annual budget broadcast capital expenditures exceeding
+183|1|Project Horizon reduction in force New York headquarters employees separation date November 15 2024 affected
+297|1|consumer request log CCPA-CA-240503-011 access request received date closed date
+298|1|consumer request log CCPA-CA-240511-004 status received date open past 45 days
+084|2|2024 Management Incentive Plan reserve Class B shares value at $15.00 per share

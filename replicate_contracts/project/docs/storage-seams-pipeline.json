@@ -1,0 +1,16 @@
+{
+  "title": "Phase 11 · Storage seams: the search behind an interface",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is written on the arrow. Example: a phase 4 run on the 30 contracts.",
+  "svg_title": "contract-graphrag phase 11: search_chunks embeds the question and asks a VectorStore, OpenArch in the API and a fake in the unit tests",
+  "flow": [
+    {"kind": "start", "type": "str", "title": "the agent's question", "example": "Who owns the user data in the Vitamin Shoppe agreement?"},
+    {"kind": "step", "name": "search.py · search_chunks()", "what": "embed it; ask the store for 20 hits, keep k",
+     "uses": ["embeddings.py", "vector_store.py"], "api": "OpenAI embeddings, on the shared HTTP client", "note": "knows VectorStore only, not OpenArch"},
+    {"kind": "data", "type": "py", "title": "list[float] · 1,024 numbers", "example": "the question as a vector (text-embedding-3-small)"},
+    {"kind": "step", "name": "openarch/vector_store.py · search()", "what": "OpenArchVectorStore: hybrid search, hits → ChunkHit",
+     "uses": ["openarch/client.py"], "api": "OpenArch, on the shared HTTP client", "note": "unit tests: FakeVectorStore, no HTTP"},
+    {"kind": "end", "type": "py", "title": "list[ChunkHit] · k = 5", "example": "chunk a4d5c206… · Vitamin Shoppe sponsorship agreement · score 0.0328"}
+  ],
+  "footer": "http_client.py · open_http_client() is opened by the lifespan (clients.py) and closed at shutdown; OpenArch, the embeddings and the chat model share it.",
+  "run": "Run: part of every POST /ask; the unit tests run it on a fake store (uv run pytest tests/unit/chat/tools)"
+}

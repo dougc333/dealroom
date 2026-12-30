@@ -1,0 +1,135 @@
+# Why each question failed with BM25 + embedding + reranker, media-recap, December 27, 2026. Read one by one by Claude, not by a lawyer.
+# id|cause|note.   key: the answer was in another passage of the first 10   missing: asks about something that isn't there   conclude: needs several facts or a judgment
+# vague: the short title leaves out what is asked   words: the files say it with other words   alike: a similar file, row or year came first
+081|conclude|Needs two numbers: 4.8 million granted, 2.5 million left.
+184|missing|No passage says that the notices were never sent.
+131|title|It gave the launch date. The question was whose exclusive rights are in the way.
+416|missing|A list of what a schedule leaves out.
+013|words|The file says “active paid billed accounts” and shows a difference of -4,300,000.
+104|missing|No passage says that an approval doesn’t exist.
+074|key|The first passage says 646,250,000 Class B shares.
+021|missing|Asks for a waiver that doesn’t exist.
+158|number|It took the 2024 half only, $10.9 million. The total of both periods is $29.5 million.
+038|words|The file calls it “Claimed Residual Underpayment Total”, not a debt-like total.
+271|words|The contract says “exceptions”, the title says “carve-outs”.
+168|conclude|Has to be worked out from the option ledger.
+496|words|The file lists country codes. It never says “sanctioned jurisdiction”.
+156|missing|A list of what a schedule leaves out.
+347|vague|Two words. It could be any fee in 2,600 files.
+383|alike|A ledger for one year came first. The question means the three-year total.
+093|missing|Asks what a schedule doesn’t list.
+254|alike|The Cablecrest contract came first, but not the part of Section 14.2 with the 50%.
+274|missing|Asks for a consent that doesn’t exist.
+101|words|The certificate calls it “Retained Participation”, not “put liability”.
+350|conclude|A judgment about which rules a promotion breaks.
+436|conclude|A legal judgment. No file states it.
+122|key|The first passage says that SVOD is excluded.
+325|words|The letter says “capital expenditures” and “consent”, the title “capex veto”.
+340|conclude|Needs a comparison of three documents.
+352|missing|Returns that were never filed.
+503|missing|A response that was never sent.
+395|conclude|Four yearly amounts have to be added up.
+312|key|The first passage gives the launch date.
+282|conclude|Needs two contracts: one person’s clause is triggered by the other’s amendment.
+229|conclude|Follows from two documents together.
+066|alike|Minutes of the special committee came first. The question means the full board.
+498|missing|Approvals that don’t exist.
+487|key|The first passages state the restriction.
+267|words|The file says “subject to 30-day termination”, the title “exposed”.
+196|missing|Asks what a schedule leaves out. The address itself was found.
+183|words|The files say “workforce appendix” and “terminations”, not “RIF”.
+297|words|The request log never uses the word “CPRA”.
+281|conclude|Needs two contracts: one person’s clause is triggered by the other’s amendment.
+361|words|The file calls it “Code 99”, not “misallocated”.
+192|key|Four of the first ten passages have the $42.5 million.
+355|missing|Tax returns that were never filed.
+003|key|The second passage has the $27.5 million.
+419|missing|Asks what two schedules don’t mention.
+149|words|The files say “claimant of record”, not “ownership gap”.
+068|alike|A line about the unfunded commitment came first, without the $500 million.
+492|missing|Consents that don’t exist.
+488|words|The contract says “Most-Favored Terms”, the title “MFN”.
+329|key|A passage in the first ten says that the list wasn’t uploaded.
+298|words|The request log never uses the word “CPRA”.
+360|words|The file calls it “Code 99”, not “misallocated”.
+100|key|The first passage has the $38,000,000 claim.
+121|conclude|A legal judgment over three contracts.
+144|missing|Trademarks that were never registered.
+084|words|The file says “Management Incentive Plan Reserve”, not “unpriced equity pool”.
+226|key|A passage in the first ten says that no renewal exists.
+031|key|The third passage has the $487 million.
+114|words|The agreement says “Manager approval”, the title “FCC authorization”.
+427|key|The first passage has the August 23 deadline.
+147|missing|An assignment that doesn’t exist.
+373|conclude|A tax judgment.
+469|missing|A schedule that was never updated.
+304|missing|An agreement that doesn’t exist.
+439|key|The first passage states the conclusion.
+148|key|A passage in the first ten has the $42.6 million.
+075|words|The file has the amount as “consideration value”. It never calls it a shortfall.
+235|conclude|A recommendation, not a fact in a file.
+255|missing|A consent that doesn’t exist.
+292|words|The notice says “California Privacy Rights”, not “CPRA”.
+195|missing|Asks what a schedule leaves out. The address itself was found.
+303|vague|“Legacy SCCs” doesn’t say whose or in which agreement.
+277|key|Passages in the first ten have the cap and its exceptions.
+328|key|The first passage gives the upload date.
+103|vague|The title doesn’t say that it is about acquisitions.
+402|alike|The right file came first, but the wrong table in it.
+301|missing|A link that isn’t there.
+280|missing|A consent that doesn’t exist.
+364|vague|Doesn’t name the distributors, so New York headquarters taxes came first.
+390|missing|Reports that were never made.
+063|key|The first passage says that no minutes exist.
+405|alike|One state came first. The question means the total of three.
+388|conclude|A tax judgment.
+092|missing|Asks what a schedule doesn’t list.
+086|conclude|Has to be worked out from two holdings.
+150|missing|Assignments that don’t exist.
+403|conclude|A judgment that follows from the tax settings.
+440|alike|The deadline of one legal hold came first. The question means the general policy.
+441|missing|A notice that was never sent.
+151|conclude|A judgment about missing proof.
+279|alike|Other lists of titles in the same workbook came first.
+384|conclude|A tax judgment.
+165|conclude|A legal judgment about a group of workers.
+285|missing|A notice that doesn’t exist.
+058|key|Four of the first ten passages have the number.
+146|number|It named the owner from another record. The American record says Meridian Pictures, Inc.
+040|key|The second passage has the $410 million.
+371|alike|One year came first. The question means the total to 2029.
+# Wrong answers although the right passage was in the first 10.   title: answered another part of the vague title   number: took a wrong figure   blind: said it isn't there
+045|title|It described the escrow, not the amount.
+019|title|It gave the share, 12.7%, not the revenue.
+078|number|It gave a number of shares, not dollars.
+110|blind|The passage has the 5% limit.
+363|title|It explained the method, not the three states.
+135|title|It named the parts, not the build settings.
+073|number|It took another line of the ledger.
+161|title|It gave the ID numbers 001 to 036, not the count.
+109|title|It gave the percentage, not the number of shares.
+259|number|It took a half-year amount.
+012|number|It took the reported number, not the corrected one.
+256|title|It picked another meaning of “remedy”.
+020|number|It took a zero from a neighboring line.
+179|number|It took all employees, not the terminations.
+478|blind|The passage shows $0.0 million.
+411|number|It took the whole cost, not the part that is too much.
+007|title|It described the type, not the amount.
+343|title|It gave the result of the check, not what is missing.
+238|title|It gave the increase, not the new rent.
+284|title|It gave the end of the contract, not the last day to cancel.
+197|title|It argued with the title.
+414|blind|The passage lists the locations outside California.
+018|title|It gave the share, 5.3%, not the revenue.
+203|blind|The passage names WorkHaven.
+428|title|It gave the date, not the sanctions.
+502|title|It described the complaint, not the two takes.
+451|number|It took the part already set aside.
+169|title|It gave the type, not the amount.
+243|title|It gave the schedule, not the depth.
+043|number|It took a zero from a neighboring line.
+447|title|It gave the damages, not the number of markets.
+482|title|It named only one of the two shares.
+145|number|It named the owner from other records. The American record says Meridian Pictures, Inc.
+344|title|It described the disabled button. The question was how to cancel: by phone or chat.

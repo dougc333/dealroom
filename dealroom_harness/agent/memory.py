@@ -214,8 +214,39 @@ class FindingsStore:
         return "\n".join(lines)
 
 
-def make_memory_tools(store: FindingsStore) -> List[ToolSpec]:
-    """Return ToolSpecs for reading/writing the FindingsStore (read_only=True so never blocked)."""
+def make_memory_tools(store: FindingsStore, documents_dir: Optional[Path] = None, files_dir: Optional[Path] = None) -> List[ToolSpec]:
+    """Return ToolSpecs for reading/writing the FindingsStore (read_only=True so never blocked).
+
+    With `documents_dir`, a red flag is only saved when its quotes are word for word in the files (see proof.py).
+    With `files_dir` (or `documents_dir`), files can be given by number.
+    """
+    room = files_dir or documents_dir
+
+    def _names(docs: Any) -> List[str]:
+        if room is None:
+            return [str(d) for d in docs or []]
+        from tools.file_numbers import of_folder
+
+        numbers = of_folder(room)
+        return [numbers.name(d) for d in docs or []]
+
+    file_ref = {"type": ["integer", "string"], "description": "File number, for example 177"}
+    quotes_schema = {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {"file": file_ref, "quote": {"type": "string"}},
+            "required": ["file", "quote"],
+        },
+    }
+
+    def _proven(quotes: Any, support_docs: Optional[List[str]]) -> tuple[List[Dict[str, str]], List[str]]:
+        from dealroom_harness.agent.proof import check_quotes
+
+        assert documents_dir is not None
+        found = check_quotes(quotes, documents_dir)
+        named = {Path(str(d)).name.lower() for d in support_docs or []}
+        return found, list(support_docs or []) + [q["doc_id"] for q in found if Path(q["doc_id"]).name.lower() not in named]
 
     def _upsert(
         title: str,
@@ -229,7 +260,11 @@ def make_memory_tools(store: FindingsStore) -> List[ToolSpec]:
         recommended_action: str = "",
         open_questions: str = "",
         issue_id: str = "",
+        quotes: Optional[List[Dict[str, str]]] = None,
     ) -> str:
+        support_docs = _names(support_docs)
+        if documents_dir is not None:
+            verified_quotes, support_docs = _proven(quotes, support_docs)
         return store.upsert_finding(
             title=title,
             category=category,
@@ -252,12 +287,18 @@ def make_memory_tools(store: FindingsStore) -> List[ToolSpec]:
         support_docs: Optional[List[str]] = None,
         open_questions: str = "",
         issue_id: str = "",
+        quotes: Optional[List[Dict[str, str]]] = None,
     ) -> str:
+        support_docs = _names(support_docs)
+        verified_quotes: Optional[List[Dict[str, str]]] = None
+        if documents_dir is not None and quotes:  # optional here, but a wrong quote is refused all the same
+            verified_quotes, support_docs = _proven(quotes, support_docs)
         return store.record_cleared_item(
             title=title,
             category=category,
             summary=summary,
             support_docs=support_docs,
+            verified_quotes=verified_quotes,
             open_questions=open_questions,
             issue_id=issue_id,
         )
@@ -268,7 +309,8 @@ def make_memory_tools(store: FindingsStore) -> List[ToolSpec]:
     return [
         ToolSpec(
             name="upsert_finding",
-            description="Save or update a confirmed M&A due-diligence red flag in the persistent Findings Register.",
+            description="Save or update a confirmed M&A due-diligence red flag in the persistent Findings Register."
+            + (" Needs quotes copied word for word from the files; the code checks them and refuses the finding if one is not there." if documents_dir is not None else ""),
             parameters={
                 "type": "object",
                 "properties": {
@@ -278,12 +320,13 @@ def make_memory_tools(store: FindingsStore) -> List[ToolSpec]:
                     "summary": {"type": "string"},
                     "financial_exposure": {"type": "string"},
                     "exposure_usd": {"type": "number"},
-                    "support_docs": {"type": "array", "items": {"type": "string"}},
+                    "support_docs": {"type": "array", "items": file_ref},
                     "recommended_action": {"type": "string"},
                     "open_questions": {"type": "string"},
                     "issue_id": {"type": "string"},
+                    **({"quotes": quotes_schema} if documents_dir is not None else {}),
                 },
-                "required": ["title", "category", "severity", "summary"],
+                "required": ["title", "category", "severity", "summary", *(["quotes"] if documents_dir is not None else [])],
             },
             fn=_upsert,
             read_only=True,
@@ -297,9 +340,10 @@ def make_memory_tools(store: FindingsStore) -> List[ToolSpec]:
                     "title": {"type": "string"},
                     "category": {"type": "string"},
                     "summary": {"type": "string"},
-                    "support_docs": {"type": "array", "items": {"type": "string"}},
+                    "support_docs": {"type": "array", "items": file_ref},
                     "open_questions": {"type": "string"},
                     "issue_id": {"type": "string"},
+                    **({"quotes": quotes_schema} if documents_dir is not None else {}),
                 },
                 "required": ["title", "category", "summary"],
             },

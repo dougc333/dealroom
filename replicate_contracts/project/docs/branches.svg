@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="Helvetica, Arial, sans-serif">
+<title>contract-graphrag branching</title>
+<rect width="960" height="300" fill="#0D1117"/>
+<line x1="70" y1="140" x2="890" y2="140" stroke="#C9D1D9" stroke-width="3"/>
+<text x="60" y="140" font-size="13" font-weight="bold" fill="#C9D1D9" text-anchor="end" dominant-baseline="central">main</text>
+<path d="M90 140 C108 140, 102 95, 118 95 L142 95 C158 95, 152 140, 170 140" fill="none" stroke="#3FB68B" stroke-width="2"/>
+<circle cx="123" cy="95" r="3.5" fill="#3FB68B"/>
+<circle cx="137" cy="95" r="3.5" fill="#3FB68B"/>
+<circle cx="170" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="110" y="79" font-size="12" fill="#3FB68B" dominant-baseline="central">phase/1-documents-to-chunks</text>
+<path d="M190 140 C208 140, 202 185, 218 185 L242 185 C258 185, 252 140, 270 140" fill="none" stroke="#3FB68B" stroke-width="2"/>
+<circle cx="223" cy="185" r="3.5" fill="#3FB68B"/>
+<circle cx="237" cy="185" r="3.5" fill="#3FB68B"/>
+<circle cx="270" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="210" y="203" font-size="12" fill="#3FB68B" dominant-baseline="central">phase/2-chunks-to-facts</text>
+<path d="M290 140 C308 140, 302 95, 318 95 L342 95 C358 95, 352 140, 370 140" fill="none" stroke="#3FB68B" stroke-width="2"/>
+<circle cx="323" cy="95" r="3.5" fill="#3FB68B"/>
+<circle cx="337" cy="95" r="3.5" fill="#3FB68B"/>
+<circle cx="370" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="310" y="79" font-size="12" fill="#3FB68B" dominant-baseline="central">phase/3-facts-to-graph</text>
+<path d="M390 140 C408 140, 402 185, 418 185 L442 185 C458 185, 452 140, 470 140" fill="none" stroke="#9D95F0" stroke-width="2"/>
+<circle cx="423" cy="185" r="3.5" fill="#9D95F0"/>
+<circle cx="437" cy="185" r="3.5" fill="#9D95F0"/>
+<circle cx="470" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="410" y="203" font-size="12" fill="#9D95F0" dominant-baseline="central">phase/4-graph-to-tools</text>
+<path d="M490 140 C508 140, 502 95, 518 95 L542 95 C558 95, 552 140, 570 140" fill="none" stroke="#9D95F0" stroke-width="2"/>
+<circle cx="523" cy="95" r="3.5" fill="#9D95F0"/>
+<circle cx="537" cy="95" r="3.5" fill="#9D95F0"/>
+<circle cx="570" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="510" y="79" font-size="12" fill="#9D95F0" dominant-baseline="central">phase/5-tools-to-answers</text>
+<path d="M590 140 C608 140, 602 185, 618 185 L642 185 C658 185, 652 140, 670 140" fill="none" stroke="#E3A04A" stroke-width="2"/>
+<circle cx="623" cy="185" r="3.5" fill="#E3A04A"/>
+<circle cx="637" cy="185" r="3.5" fill="#E3A04A"/>
+<circle cx="670" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="610" y="203" font-size="12" fill="#E3A04A" dominant-baseline="central">phase/6-answers-to-evidence</text>
+<path d="M690 140 C708 140, 702 95, 718 95 L742 95 C758 95, 752 140, 770 140" fill="none" stroke="#E3A04A" stroke-width="2"/>
+<circle cx="723" cy="95" r="3.5" fill="#E3A04A"/>
+<circle cx="737" cy="95" r="3.5" fill="#E3A04A"/>
+<circle cx="770" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="710" y="79" font-size="12" fill="#E3A04A" dominant-baseline="central">phase/7-delivery</text>
+<path d="M790 140 C808 140, 802 185, 818 185 L842 185 C858 185, 852 140, 870 140" fill="none" stroke="#E3A04A" stroke-width="2"/>
+<circle cx="823" cy="185" r="3.5" fill="#E3A04A"/>
+<circle cx="837" cy="185" r="3.5" fill="#E3A04A"/>
+<circle cx="870" cy="140" r="5" fill="#0D1117" stroke="#C9D1D9" stroke-width="2"/>
+<text x="810" y="203" font-size="12" fill="#E3A04A" dominant-baseline="central">phase/8-presentation</text>
+<circle cx="890" cy="140" r="6" fill="#C9D1D9"/>
+<text x="902" y="140" font-size="12" font-weight="bold" fill="#C9D1D9" dominant-baseline="central">tag v1.0</text>
+<text x="40" y="262" font-size="12" fill="#C9D1D9">GitHub Flow: main always works; each phase is a short-lived branch merged by pull request</text>
+<text x="40" y="280" font-size="12" fill="#C9D1D9">once its "done when" passes and CI is green.</text>
+</svg>

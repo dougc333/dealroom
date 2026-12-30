@@ -13,17 +13,20 @@ CLI usage:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
 import re
 import sqlite3
 import sys
+import threading
+import time
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 RNS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
@@ -259,6 +262,23 @@ def read_range(
 
 # ---------- Tool 3: query_sql ----------
 
+_TEXT_AMOUNT_RE = re.compile(r"^(\()?\s*(-)?\s*(\$)?\s*(-)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(\))?$")
+
+
+def _sql_value(v: Any) -> Any:
+    """Amounts that were typed as text, "23,800" or "($1,234.50)", become numbers. SQL would read "23,800" as 23, without an error."""
+    if isinstance(v, bool):
+        return int(v)
+    if not isinstance(v, str):
+        return v
+    m = _TEXT_AMOUNT_RE.match(v.strip())
+    if not m or not (m[3] or "," in m[5]) or bool(m[1]) != bool(m[6]):
+        return v  # plain digits stay as they are: they can be an ID, such as 00123
+    n = float(m[5].replace(",", ""))
+    n = -n if m[1] or m[2] or m[4] else n
+    return int(n) if n.is_integer() else n
+
+
 def query_sql(workbook: str, sql: str, max_rows: int = 200) -> Dict[str, Any]:
     """Load workbook sheets into an in-memory read-only SQLite DB and run a SELECT/WITH query."""
     cleaned_sql = sql.strip().lstrip(";")
@@ -306,7 +326,7 @@ def query_sql(workbook: str, sql: str, max_rows: int = 200) -> Dict[str, Any]:
             vals = [s.get(r, c) for c, _ in cols]
             if not any(v is not None and v != "" for v in vals):
                 continue
-            norm = [int(v) if isinstance(v, bool) else v for v in vals]
+            norm = [_sql_value(v) for v in vals]
             batch.append([r] + norm)
         if batch:
             conn.executemany(insert_sql, batch)
@@ -322,6 +342,8 @@ def query_sql(workbook: str, sql: str, max_rows: int = 200) -> Dict[str, Any]:
                 pass
 
     conn.execute("PRAGMA query_only = ON")
+    stop_at = time.monotonic() + 20  # a model can write a query that never ends
+    conn.set_progress_handler(lambda: time.monotonic() > stop_at, 100_000)
     try:
         cur = conn.execute(cleaned_sql)
         col_names = [d[0] for d in (cur.description or [])]
@@ -344,31 +366,87 @@ def query_sql(workbook: str, sql: str, max_rows: int = 200) -> Dict[str, Any]:
 
 # ---------- Tool 4: search_sheets ----------
 
-def search_sheets(
-    query: str,
-    k: int = 8,
-    root: Optional[str] = None,
-) -> Dict[str, Any]:
-    """BM25 search across all .xlsx files under `root`, weighted by sheet name (x10), headers (x5), and rows (x1)."""
-    q_terms = list(dict.fromkeys(_tokenize(query)))
-    if not q_terms:
-        return {"query": query, "terms": [], "hits": []}
+INDEXES_DIR = DEFAULT_ROOT.parents[2] / "indexes"  # sheets.sqlite is kept next to the bm25.sqlite of the same room
+_INDEX_VERSION = "1"
+_INDEXES: Dict[str, sqlite3.Connection] = {}  # open indexes, by folder
+_INDEX_LOCK = threading.Lock()
+_MAX_INDEXES = 4
 
-    search_root = Path(root).expanduser().resolve() if root else DEFAULT_ROOT
-    if search_root.is_file() and search_root.suffix.lower() == ".xlsx":
-        xlsx_files = [search_root]
-    elif search_root.is_dir():
-        xlsx_files = sorted(
-            p for p in search_root.rglob("*.xlsx") if not p.name.startswith(("~$", "."))
-        )
-    else:
-        raise FileNotFoundError(f"Search root not found: {search_root}")
 
-    # Build per-sheet weighted token counts
-    docs: List[Dict[str, Any]] = []
-    postings: Dict[str, List[Tuple[int, float]]] = defaultdict(list)
-    doc_lens: List[float] = []
+def _index_path(root: Path) -> Optional[Path]:
+    """Where the index of a data room is stored. None for any other folder: that index stays in memory."""
+    if root.name != "documents" or DEFAULT_ROOT not in root.parents:
+        return None
+    return INDEXES_DIR / "__".join(root.parent.relative_to(DEFAULT_ROOT).parts) / "sheets.sqlite"
 
+
+def _files_key(root: Path, xlsx_files: List[Path]) -> str:
+    """Changes when a workbook was added, removed or changed. After a change to the indexing itself, raise _INDEX_VERSION."""
+    h = hashlib.sha256(_INDEX_VERSION.encode())
+    for p in xlsx_files:
+        st = p.stat()
+        h.update(f"{p.relative_to(root).as_posix() if p != root else p.name}|{st.st_size}|{int(st.st_mtime)}\n".encode())
+    return h.hexdigest()
+
+
+def _open_index(path: Path, key: str) -> Optional[sqlite3.Connection]:
+    if not path.is_file():
+        return None
+    con = None
+    try:
+        con = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True, check_same_thread=False)
+        if con.execute("select value from meta where name='key'").fetchone() == (key,):
+            return con
+    except sqlite3.Error:
+        pass  # half written or damaged: it is built again
+    if con is not None:
+        con.close()
+    return None
+
+
+def _sheet_index(root: Path, xlsx_files: List[Path]) -> sqlite3.Connection:
+    """The word index over all sheets: from memory, else from disk, else built (once) and stored. Call with _INDEX_LOCK."""
+    key, name = _files_key(root, xlsx_files), str(root)
+    con = _INDEXES.pop(name, None)
+    if con is not None and con.execute("select value from meta where name='key'").fetchone() != (key,):
+        con.close()
+        con = None
+    path = _index_path(root)
+    if con is None and path is not None:
+        con = _open_index(path, key)
+    if con is None:
+        con = sqlite3.connect(":memory:", check_same_thread=False)
+        _build_sheet_index(con, root, xlsx_files, key)
+        if path is not None:
+            try:  # written beside it and then swapped in, so nobody ever reads half an index
+                path.parent.mkdir(parents=True, exist_ok=True)
+                new = path.with_name(f"{path.name}.{os.getpid()}.new")
+                disk = sqlite3.connect(new)
+                try:
+                    disk.execute("pragma journal_mode=off")  # a new file needs no helper file next to it
+                    con.backup(disk)
+                finally:
+                    disk.close()
+                os.replace(new, path)
+                stored = _open_index(path, key)
+                if stored is not None:
+                    con.close()
+                    con = stored
+            except (OSError, sqlite3.Error):
+                pass  # no room or no permission: the one in memory works as well
+    _INDEXES[name] = con
+    while len(_INDEXES) > _MAX_INDEXES:
+        _INDEXES.pop(next(iter(_INDEXES))).close()
+    return con
+
+
+def _build_sheet_index(con: sqlite3.Connection, root: Path, xlsx_files: List[Path], key: str) -> None:
+    con.executescript("""
+        create table meta(name text primary key, value text);
+        create table sheets(id integer primary key, workbook text, name text, rows int, cols int, headers text, length real);
+        create table words(word text, sheet int, weight real, primary key(word, sheet)) without rowid;
+        create table rows(sheet int, row int, text text, primary key(sheet, row)) without rowid;""")
+    n = 0
     for wf in xlsx_files:
         try:
             sheets = parse_workbook(wf)
@@ -385,7 +463,7 @@ def search_sheets(
                 for tok in _tokenize(h):
                     tf[tok] += 5.0
 
-            row_texts: List[Tuple[int, str]] = []
+            row_texts: List[Tuple[int, int, str]] = []
             for r in range(1, s.maxr + 1):
                 parts = []
                 for c in range(1, s.maxc + 1):
@@ -396,66 +474,90 @@ def search_sheets(
                     parts.append(f"{h}: {v}" if h and r != hr else str(v))
                 if parts:
                     line = " | ".join(parts)
-                    row_texts.append((r, line))
+                    row_texts.append((n, r, line))
                     for tok in _tokenize(line):
                         tf[tok] += 1.0
 
-            doc_id = len(docs)
-            dl = sum(tf.values())
-            doc_lens.append(dl)
-            for term, weight in tf.items():
-                postings[term].append((doc_id, weight))
-            docs.append(
-                {
-                    "workbook": str(wf),
-                    "workbook_name": wf.name,
-                    "sheet": s.name,
-                    "rows": s.maxr,
-                    "cols": s.maxc,
-                    "headers": [hdrs[c] for c in sorted(hdrs)],
-                    "row_texts": row_texts,
-                }
-            )
+            where = wf.relative_to(root).as_posix() if wf != root else ""
+            con.execute("insert into sheets values(?,?,?,?,?,?,?)", (n, where, s.name, s.maxr, s.maxc, json.dumps([hdrs[c] for c in sorted(hdrs)], ensure_ascii=False), sum(tf.values())))
+            con.executemany("insert into words values(?,?,?)", ((w, n, x) for w, x in tf.items()))
+            con.executemany("insert into rows values(?,?,?)", row_texts)
+            n += 1
+    con.execute("insert into meta values('key', ?)", (key,))
+    con.commit()
 
-    n_docs = len(docs)
+
+def search_sheets(
+    query: str,
+    k: int = 8,
+    root: Optional[str] = None,
+    keep: Optional[Callable[[str], bool]] = None,
+) -> Dict[str, Any]:
+    """BM25 search across all .xlsx files under `root`, weighted by sheet name (x10), headers (x5), and rows (x1).
+
+    `keep` can leave out workbooks by their path inside `root`, for example to search one folder."""
+    q_terms = list(dict.fromkeys(_tokenize(query)))
+    if not q_terms:
+        return {"query": query, "terms": [], "hits": []}
+
+    search_root = Path(root).expanduser().resolve() if root else DEFAULT_ROOT
+    if search_root.is_file() and search_root.suffix.lower() == ".xlsx":
+        xlsx_files = [search_root]
+    elif search_root.is_dir():
+        xlsx_files = sorted(
+            p for p in search_root.rglob("*.xlsx") if not p.name.startswith(("~$", "."))
+        )
+    else:
+        raise FileNotFoundError(f"Search root not found: {search_root}")
+
+    with _INDEX_LOCK:  # several agents may ask at the same moment: one builds, the others wait
+        return _search_index(_sheet_index(search_root, xlsx_files), search_root, query, q_terms, k, keep)
+
+
+def _search_index(con: sqlite3.Connection, root: Path, query: str, q_terms: List[str], k: int, keep: Optional[Callable[[str], bool]] = None) -> Dict[str, Any]:
+    n_docs, total = con.execute("select count(*), sum(length) from sheets").fetchone()
     if n_docs == 0:
         return {"query": query, "terms": q_terms, "hits": []}
 
-    avgdl = sum(doc_lens) / n_docs if n_docs else 1.0
+    avgdl = total / n_docs
     k1, b = 1.5, 0.75
     scores: Dict[int, float] = defaultdict(float)
     q_set = set(q_terms)
 
     for term in q_terms:
-        plist = postings.get(term)
+        plist = con.execute("select w.sheet, w.weight, s.length from words w join sheets s on s.id = w.sheet where w.word = ? order by w.sheet", (term,)).fetchall()
         if not plist:
             continue
         df = len(plist)
         idf = math.log((n_docs - df + 0.5) / (df + 0.5) + 1.0)
-        for doc_id, w_tf in plist:
-            denom = w_tf + k1 * (1.0 - b + b * (doc_lens[doc_id] / avgdl))
+        for doc_id, w_tf, length in plist:
+            denom = w_tf + k1 * (1.0 - b + b * (length / avgdl))
             scores[doc_id] += idf * (w_tf * (k1 + 1.0)) / denom
 
+    if keep is not None:
+        inside = {i for i, where in con.execute("select id, workbook from sheets") if keep(where)}
+        scores = {i: x for i, x in scores.items() if i in inside}  # type: ignore[assignment]
     ranked = sorted(scores.items(), key=lambda x: (-x[1], x[0]))[: max(1, int(k))]
     hits = []
     for doc_id, score in ranked:
-        d = docs[doc_id]
+        where, sheet, rows, cols, headers = con.execute("select workbook, name, rows, cols, headers from sheets where id = ?", (doc_id,)).fetchone()
+        workbook = root / where if where else root
         # Pick top 5 matching rows inside this sheet
         scored_rows = []
-        for r_num, line in d["row_texts"]:
+        for r_num, line in con.execute("select row, text from rows where sheet = ? order by row", (doc_id,)):
             overlap = len(q_set & set(_tokenize(line)))
             if overlap > 0:
                 scored_rows.append((overlap, r_num, line))
         scored_rows.sort(key=lambda x: (-x[0], x[1]))
         hits.append(
             {
-                "workbook": d["workbook"],
-                "workbook_name": d["workbook_name"],
-                "sheet": d["sheet"],
+                "workbook": str(workbook),
+                "workbook_name": workbook.name,
+                "sheet": sheet,
                 "score": round(score, 4),
-                "rows": d["rows"],
-                "cols": d["cols"],
-                "headers": d["headers"],
+                "rows": rows,
+                "cols": cols,
+                "headers": json.loads(headers),
                 "matching_rows": [
                     {"row": r_num, "text": line[:300]} for _, r_num, line in scored_rows[:5]
                 ],

@@ -1,0 +1,48 @@
+# Continuous integration: on every push and pull request, run `make check`
+# (Ruff, ty and the offline tests) and build the two Docker images. No secret is
+# needed: the default pytest run skips the integration tests (OpenAI, Docker
+# Compose).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The same uv version as the Dockerfile; Python comes from .python-version.
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.24"
+      # --frozen: install exactly what uv.lock says, or fail.
+      - run: uv sync --frozen
+      # The same checks as on a laptop: lint, format check, types, tests.
+      - run: make check
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Build only: the images are not pushed to any registry (decision D3).
+      - run: docker build -t contract-graphrag:ci .
+      - run: docker build --target ingestion -t contract-graphrag-ingestion:ci .
+      # The API image must hold none of the "ingestion" group (pyproject.toml).
+      - name: The API image has no ingestion packages
+        run: |
+          packages=$(python3 -c "import re, tomllib; g = tomllib.load(open('pyproject.toml', 'rb'))['dependency-groups']['ingestion']; print(*(re.split('[<>=!~; []', r)[0] for r in g))")
+          # By distribution name, as written in pyproject.toml: an import name
+          # can differ (a dash becomes "_", pymupdf is imported as fitz).
+          docker run --rm contract-graphrag:ci python -c '
+          import sys
+          from importlib.metadata import PackageNotFoundError, distribution
+          def installed(name):
+              try:
+                  return bool(distribution(name))
+              except PackageNotFoundError:
+                  return False
+          found = [p for p in sys.argv[1:] if installed(p)]
+          sys.exit(f"in the API image: {found}") if found else print("not in the API image:", *sys.argv[1:])
+          ' $packages

@@ -1,0 +1,76 @@
+{
+  "title": "Phase 6 · From CUAD's annotations to a score for each system",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is on the arrow. A real run: one question of run 2, answered by GraphRAG.",
+  "svg_title": "contract-graphrag phase 6: the steps from the CUAD annotations to a score for plain RAG and GraphRAG",
+  "flow": [
+    {
+      "kind": "start",
+      "type": "file",
+      "title": "master_clauses.csv",
+      "example": "CUAD's human annotations: parties, dates, law and 41 clause categories, one row per contract"
+    },
+    {
+      "kind": "step",
+      "name": "evaluation/golden.py · select()",
+      "what": "20 single-passage + 20 cross-document, fixed seed",
+      "uses": ["evaluation/cuad_truth.py", "graph_model/schema.py"]
+    },
+    {
+      "kind": "data",
+      "type": "file",
+      "title": "golden-set.jsonl · 40 questions",
+      "example": "\"How many of Cardlytics' contracts have an Affiliate…\" → 1"
+    },
+    {
+      "kind": "step",
+      "name": "scripts/evaluate.py · client.evaluate()",
+      "what": "each question through one agent, a new thread each time",
+      "uses": ["chat/agent/agent.py", "evaluation/experiment.py"],
+      "api": "OpenAI · LangSmith",
+      "side": [["db", "the graph"]]
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "answer + checked sources",
+      "example": "\"Cardlytics has 1 contract with an Affiliate License-Licensee…\""
+    },
+    {
+      "kind": "step",
+      "name": "evaluation/scoring.py · score_answer()",
+      "what": "law, date, yes/no, count, companies: read with rules",
+      "uses": ["evaluation/golden.py", "graph_model/normalize.py"]
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "correct · wrong · None (the judges decide)",
+      "example": "{\"score\": 1, \"comment\": \"counts 1\"}  ·  run 2: 69 items for the judges"
+    },
+    {
+      "kind": "step",
+      "name": "4 Claude subagents · judge-instructions.md",
+      "what": "answers the rules cannot read, and every source"
+    },
+    {
+      "kind": "data",
+      "type": "file",
+      "title": "run2-verdicts.json · 69 verdicts",
+      "example": "source 0c3ef847: supported, \"Grants … its Affiliates rights…\""
+    },
+    {
+      "kind": "step",
+      "name": "scripts/evaluate.py · --feedback, --report",
+      "what": "verdicts on each run in LangSmith; the results table",
+      "api": "LangSmith"
+    },
+    {
+      "kind": "end",
+      "type": "file",
+      "title": "docs/evaluation/phase-6-results.md",
+      "example": "run 2: plain RAG 23 of 40 · GraphRAG 31 of 40, 84% of its sources supported, US$ 0.09"
+    }
+  ],
+  "footer": "Plain RAG is the same agent with search_chunks only. The judges see both systems shuffled together and never know which one answered.",
+  "run": "Run: uv run --env-file .env python scripts/evaluate.py --system graphrag  ·  run 2: 40 questions, 209k tokens, US$ 0.09"
+}

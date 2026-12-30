@@ -1,0 +1,16 @@
+{
+  "title": "Phase 13 · Lean image: the API built without the ingestion packages",
+  "subtitle": "Boxes are steps (Dockerfile stage · command); the data each step hands to the next is written on the arrow. Sizes measured with docker images and du.",
+  "svg_title": "contract-graphrag phase 13: the Dockerfile builds the API image without the ingestion dependency group, 760 MB down to 495 MB",
+  "flow": [
+    {"kind": "start", "type": "file", "title": "pyproject.toml · uv.lock", "example": "[dependency-groups] ingestion = [\"liteparse\", \"pyarrow\"] · default-groups keeps it on a laptop"},
+    {"kind": "step", "name": "Dockerfile · stage build", "what": "uv sync --frozen --no-default-groups --no-editable",
+     "uses": ["uv 0.12.24", "python:3.12-slim"], "note": "neither the dev tools nor the ingestion group"},
+    {"kind": "data", "type": "file", "title": ".venv · the API's packages", "example": "231 MB (418 MB with the ingestion group: pyarrow alone is 155 MB)"},
+    {"kind": "step", "name": "Dockerfile · stage api (the last one)", "what": "copy the .venv into a slim image; non-root; uvicorn",
+     "note": "--target ingestion adds the group: the Job's image"},
+    {"kind": "end", "type": "file", "title": "image contract-graphrag · 495 MB (760 MB in phase 12)", "example": "no pyarrow, no liteparse: CI checks it · GET /health 200 on Docker Compose"}
+  ],
+  "footer": "The ingestion Job (k8s/ingest-job.yaml) runs contract-graphrag-ingestion, built from the same file; scripts/kind-up.sh builds and loads both.",
+  "run": "Run: docker build -t contract-graphrag .  ·  docker build --target ingestion -t contract-graphrag-ingestion ."
+}

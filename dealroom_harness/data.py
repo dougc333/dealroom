@@ -117,6 +117,12 @@ def _norm_text(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def same_numbers(quote: str, passage: str) -> bool:
+    """Every number of the quote is in the passage. A loose match may forgive a typo, but never another amount or date."""
+    numbers = lambda t: {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", t)}
+    return numbers(quote) <= numbers(passage)
+
+
 def verify_quote_in_text(quote: str, source_text: str, threshold: float = 0.88) -> bool:
     """$0 deterministic quote verifier using normalization + word-window SequenceMatcher."""
     nq = _norm_text(quote).strip('"\' ')
@@ -170,7 +176,6 @@ def verify_quote_in_text(quote: str, source_text: str, threshold: float = 0.88) 
         if not candidate_starts:
             return False
 
-    best = 0.0
     sm = difflib.SequenceMatcher(None, nq, "")
     for st in candidate_starts:
         for wlen in win_sizes:
@@ -187,11 +192,9 @@ def verify_quote_in_text(quote: str, source_text: str, threshold: float = 0.88) 
             if sm.quick_ratio() < threshold:
                 continue
             ratio = sm.ratio()
-            if ratio >= threshold:
+            if ratio >= threshold and same_numbers(nq, cand):
                 return True
-            if ratio > best:
-                best = ratio
-    return best >= threshold
+    return False
 
 
 def _fast_sheet_names(path: Path) -> List[str]:

@@ -1,0 +1,87 @@
+[project]
+name = "contract-graphrag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Matuck" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents>=0.7.46",
+    "fastapi>=0.165.2",
+    "httpx2>=2.17.0",
+    "langchain-openai>=1.8.8",
+    "langgraph-checkpoint-postgres>=3.2.1",
+    "langsmith>=0.16.10",
+    "neo4j>=6.4.1",
+    "openai>=3.62.2",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "structlog>=26.1.0",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+contract-graphrag = "contract_graphrag:main"
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
+# Only the ingestion side uses these (PDF parsing, Parquet files); the API
+# image is built without them (Dockerfile, target "api").
+ingestion = [
+    "liteparse>=2.21.5",
+    "pyarrow>=26.0.1",
+]
+
+[tool.uv]
+# A plain `uv sync` or `uv run` still installs every group on a laptop.
+default-groups = ["dev", "ingestion"]
+
+[tool.ruff]
+# The code is already written to about this width; 88 would rewrap far more.
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: errors, I: import order, B: likely bugs, UP: modern syntax,
+# SIM: simpler forms, S: security (bandit), RUF: Ruff's own checks.
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF"]
+# SIM905 would turn a "one two three".split() word list into a 21-line list.
+ignore = ["SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use assert on purpose (S101) and fake passwords for fake services (S106).
+# They also use random for fake vectors (S311) and build test-only OpenArch queries (S608).
+"tests/**" = ["S101", "S106", "S311", "S608"]
+# The evaluation only samples and shuffles questions with a fixed seed, never for security.
+"src/contract_graphrag/evaluation/**" = ["S311"]
+# An LLM prompt and the golden data: long lines are text, and wrapping the prompt
+# would change what the model is sent.
+"src/contract_graphrag/ingestion/extraction/prompt.py" = ["E501"]
+"src/contract_graphrag/evaluation/golden.py" = ["E501"]
+
+[tool.ty.src]
+# tests/ too: a fake stands in for a real type through a cast (tests/fake_clients.py).
+include = ["src", "scripts", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# tests/ holds helpers shared by unit and integration tests (fake_llm.py).
+pythonpath = ["tests"]
+# Plain `pytest` runs only the fast offline tests; run the others with
+# `pytest -m integration` (the -m given on the command line takes over).
+addopts = "-m 'not integration'"
+markers = [
+    "integration: needs external services (OpenAI API, Docker Compose)",
+]

@@ -1,0 +1,16 @@
+{
+  "title": "Phase 10 · Conversations: reading a thread back",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is written on the arrow. Example: the done-when test (two POST /ask, scripted LLM).",
+  "svg_title": "contract-graphrag phase 10: GET /conversations/{thread_id} from the saved messages to the turns the client was given",
+  "flow": [
+    {"kind": "start", "type": "api", "title": "GET /conversations/{thread_id}", "example": "a thread written by two POST /ask"},
+    {"kind": "step", "name": "dependencies.py · valid_conversation()", "what": "read the thread: 404 if none, 503 if Postgres is down",
+     "uses": ["repository.py", "exceptions.py"], "api": "Postgres, through agent.get_state", "note": "no LLM or tool call"},
+    {"kind": "data", "type": "py", "title": "list[AnyMessage] · 6 messages", "example": "Human · AI (filter_contracts) · Tool · AI · Human · AI"},
+    {"kind": "step", "name": "service.py · turns()", "what": "one turn per question; sources checked again",
+     "uses": ["sources.py", "schemas.py"], "note": "check_sources + shown_answer, shared with /ask"},
+    {"kind": "end", "type": "str", "title": "Conversation (JSON) · 2 turns", "example": "turn 2: \"It needs consent. (The sources ... could not be verified ...)\" · sources []"}
+  ],
+  "footer": "router.py · get_conversation() hands the messages to the service; main.py mounts the router.",
+  "run": "Run: uv run uvicorn contract_graphrag.main:app, then curl localhost:8000/conversations/<thread_id>"
+}

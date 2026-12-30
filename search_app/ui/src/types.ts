@@ -1,0 +1,13 @@
+export type Method = 'greedy' | 'beam' | 'mcts'
+export type Round = { level: number; tried: [number, number[]][]; kept: number[][] | null }
+export type Walk = { path: number[]; played: number[]; value?: number; look?: number[]; result: number }
+export type Parts = { match: number; new?: number; links?: number; copy?: number; rating?: number; rule?: number }
+export type Read = { relevance: number | null; finding: string; look_up: string[] }
+export type Trip = { state: string; opened: number[]; log: (Round | Walk)[]; why: Record<string, string>; parts?: Record<string, Parts>; reads: Record<string, Read>; answer: { text: string; sources: number[] } | null; error: string; unread: number; seconds: number }
+export type Page = { file: string; folder: string; path: string; text: string; facts: string[] }
+export type Run = { id: string; question: string; mode: 'rules' | 'fireworks'; model: string; budget: number; cap: number; status: string; error: string; spent: number; calls: number; cached: number; seconds: number; facts: string[]; methods: Record<string, Trip>; pages: Record<string, Page>; seeds?: Trip[] }
+export type State = { ready: boolean; key: boolean; model: string; models: Record<string, { in: number; out: number; each: number }>; folder: string; questions: { question: string; facts: number }[]; current: string | null; runs: { id: string; question: string; mode: string; budget: number; spent: number; status: string; model: string; facts: number; calls: number; found: Record<string, number> }[]; results: Record<string, any> | null }
+export const METHODS: Method[] = ['greedy', 'beam', 'mcts']
+export const NAME: Record<string, string> = { bm25: 'Plain search', greedy: 'Greedy', beam: 'Beam search', mcts: 'MCTS' }
+export type Bench = { budgets: number[]; seeds: number; facts: number; rows: { id: string; question: string; facts: number; files: number; found: Record<string, number[]> }[] }
+export type Call = { at: string; model: string; method?: string; question?: string; step: string; passage?: number; file?: string; system: string; prompt: string; reply?: string; thinking?: string; finish?: string; tokens_in?: number; tokens_out?: number; usd?: number; cached?: boolean; seconds: number; error?: string }

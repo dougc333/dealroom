@@ -94,6 +94,8 @@ def export_unified_trajectory(
                 "result_bytes": len(txt.encode("utf-8")),
                 "content": _clip(txt),
                 "preview": txt[:300],
+                "at": st.get("at"),
+                "cost_usd": st.get("cost_usd"),
             }
         )
 
@@ -140,7 +142,9 @@ def export_unified_trajectory(
                     "args": {},
                     "status": "error" if is_err else "ok",
                     "is_error": is_err,
-                    "duration_ms": 0.0,
+                    "duration_ms": round(float(item.get("duration_ms") or 0.0), 2),
+                    "at": item.get("at"),
+                    "cost_usd": item.get("cost_usd"),
                     "result_bytes": len(display_txt.encode("utf-8")),
                     "content": _clip(display_txt),
                     "preview": display_txt[:300],
@@ -158,6 +162,7 @@ def export_unified_trajectory(
                 {
                     "kind": "compaction",
                     "source": "agent",
+                    "at": item.get("at"),
                     "turn": item.get("turn"),
                     "prompt_tokens": at,
                     "completion_tokens": 0,
@@ -200,6 +205,7 @@ def export_unified_trajectory(
                 {
                     "kind": "tool_result",
                     "source": src,
+                    "at": item.get("at"),
                     "turn": item.get("turn"),
                     "req_id": req_id,
                     "tool": tname,
@@ -233,6 +239,16 @@ def export_unified_trajectory(
                 }
             )
 
+    # When each event began, in seconds from the start of the run. "at" is when it ended.
+    ended = [(ev, float(ev["at"]) - float(ev["duration_ms"]) / 1000.0) for ev in unified if ev.get("at")]
+    zero = min((t for _, t in ended), default=0.0)
+    for ev, t in ended:
+        ev["start_s"] = round(t - zero, 2)
+    for ev in unified:
+        ev.pop("at", None)
+    stage_costs = [float(e["cost_usd"]) for e in unified if e["kind"] == "stage" and e.get("cost_usd") is not None]
+    costs = stage_costs or [float(e["cost_usd"]) for e in unified if e.get("cost_usd") is not None]
+
     with jsonl_path.open("w", encoding="utf-8") as fh:
         for ev in unified:
             fh.write(json.dumps(ev, ensure_ascii=False, default=str) + "\n")
@@ -254,7 +270,8 @@ def export_unified_trajectory(
         "thinking_tokens": sum(int(e.get("thinking_tokens") or 0) for e in unified),
         "tool_calls": sum(1 for e in unified if e["kind"] == "tool_result"),
         "error_count": sum(1 for e in unified if e.get("is_error")),
-        "total_duration_ms": round(sum(float(e.get("duration_ms") or 0.0) for e in unified), 2),
+        "total_duration_ms": round(sum(float(e.get("duration_ms") or 0.0) for e in unified if e["kind"] != "assistant"), 2),
+        "cost_usd": round(sum(costs), 6) if costs else None,
         "tools_used": tools_used,
         "run_dir": str(run_dir),
         "trajectory_file": str(jsonl_path),
@@ -369,7 +386,8 @@ def load_any_trajectory(
             "reasoning_steps": sum(1 for e in events if e.get("kind") in ("assistant", "stage")),
             "tool_calls": sum(1 for e in events if e.get("kind") == "tool_result"),
             "error_count": sum(1 for e in events if e.get("is_error")),
-            "total_duration_ms": round(sum(float(e.get("duration_ms") or 0.0) for e in events), 2),
+            "total_duration_ms": round(sum(float(e.get("duration_ms") or 0.0) for e in events if e.get("kind") != "assistant"), 2),
+            "cost_usd": meta.get("cost_usd"),
             "tools_used": tools_used,
             "run_dir": str(t_jsonl.parent),
             "trajectory_file": str(t_jsonl),

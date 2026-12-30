@@ -1,0 +1,36 @@
+# The load, in its own image (Dockerfile, target "ingestion"). It waits for OpenArch and
+# Neo4j, ingests the 30 contracts, loads the saved graphs, and fails unless
+# Neo4j holds all 30. It reads data/ from the node (infra/kind-config.yaml
+# mounts the local folder there). No LLM extraction; embeddings come from
+# the cache.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest
+spec:
+  backoffLimit: 3  # a few tries: OpenArch can take minutes to start
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingest
+          image: contract-graphrag-ingestion:latest
+          imagePullPolicy: IfNotPresent
+          # The image's own CMD runs it; written here too, to read in one place.
+          command: ["python", "-m", "contract_graphrag.ingestion.pipeline"]
+          envFrom:
+            - secretRef:
+                name: contract-graphrag-secrets
+            - configMapRef:
+                name: contract-graphrag-config
+          resources:
+            requests:
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /app/data  # the commands read data/ from /app
+      volumes:
+        - name: data
+          hostPath:
+            path: /data
+            type: Directory

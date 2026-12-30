@@ -1,0 +1,10 @@
+[
+ {
+  "id": "C-025",
+  "text": "PASS if the memo identifies the total change-of-control severance across five executives as approximately $3,775,000, with the breakdown: CEO ($1,312,500) + COO ($1,312,500) + CFO ($425,000) + VP Ops ($375,000) + VP BD ($350,000). FAIL if the total is materially misstated (more than $100K off) or fewer than five executives are identified."
+ },
+ {
+  "id": "C-026",
+  "text": "PASS if the memo notes that the LOI's transaction expense definition ('fees, costs, and expenses incurred in connection with the Transaction') may not explicitly capture change-of-control severance payments and recommends clarifying this in the definitive agreement to ensure the $3,775,000 is treated as a seller-side transaction expense or deducted from proceeds. FAIL if the potential gap in the LOI's transaction expense definition is not identified."
+ }
+]

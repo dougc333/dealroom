@@ -1,0 +1,65 @@
+# The API (FastAPI + agent), built from this repository's Dockerfile and
+# copied into kind with `kind load docker-image` (not pulled from a registry).
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  # One replica: the "conversation still answering" lock (409) lives in the
+  # process memory, so two replicas would not share it.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: contract-graphrag:latest
+          imagePullPolicy: IfNotPresent  # the image is loaded into kind, never pulled
+          envFrom:
+            - secretRef:
+                name: contract-graphrag-secrets
+            - configMapRef:
+                name: contract-graphrag-config  # last: its addresses win over .env's
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: contract-graphrag-secrets
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_URL
+              value: "postgresql://graphrag:$(POSTGRES_PASSWORD)@postgres:5432/graphrag"
+          ports:
+            - containerPort: 8000
+          # Ready = every service answers (/health). Until then no question
+          # is sent to it, but it is not restarted.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            timeoutSeconds: 8
+          # Alive = the process accepts connections. Not /health: a Postgres
+          # outage would restart a healthy API for nothing.
+          livenessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: 256Mi

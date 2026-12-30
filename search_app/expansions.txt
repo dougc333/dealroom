@@ -1,0 +1,48 @@
+# id|kind|words.   Chosen by Claude from the right passage on December 27, 2026: only words with a real link to the question, no words of the answer. Written once, then measured.
+# know: anyone with legal or tax knowledge could add them   file: you only know them from the documents   none: no sensible word leads there
+081|know|exceeded grant reserve capacity
+184|file|horizon headcount affected
+038|know|underpayment claimed aggregate audit
+271|know|limitation liability aggregate exceptions breach
+168|know|nonqualified qualified option options
+496|know|ofac iran syria cuba crimea
+156|know|trademark copyrights registered ownership
+347|file|recovery pricing checkout
+383|know|intercompany transfer pricing calculation
+101|know|multiple trailing twelve revenue
+350|know|prize odds official necessary
+436|know|stockholder demand injunctive chancery
+340|file|ruwad stake diluted sovereign
+282|file|sundaram bell amendment
+229|file|theatre lease cinemas guarantor
+498|know|ofac iran syria cuba
+267|know|minimum guarantee termination day
+196|know|leased premises real tenant
+281|file|sundaram bell amendment guarantee
+361|know|states billed gift apportionment
+149|know|owned registrations film titles
+492|none|
+488|know|favorable terms licensee
+360|know|apportionment state assigned billed
+121|know|copyright assignment artist creative writer
+144|know|registrations filed docket application
+114|know|consents change transfers licenses
+147|know|owner recorded registration uspto
+373|know|unrealized built loss gain
+469|know|litigation claims august
+304|know|transfer mechanism clauses safeguards controller
+075|know|dilution capitalization shares
+255|know|consents merger obtained
+292|know|privacy personal share california
+103|know|acquisition acquire manager exceeding
+301|know|limit link personal geolocation
+280|know|direct consumer titles availability
+390|know|transfer pricing oecd master file
+388|know|markup benchmark comparable
+086|file|ellery whitmore voting
+150|know|assigned intellectual
+403|know|retail subscriptions collection sale
+440|know|issuance triggering notify
+384|know|consequences taxpayer federal
+165|know|freelance national insurance deductions
+285|know|notice written term

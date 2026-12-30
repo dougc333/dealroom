@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="628" viewBox="0 0 1000 628" font-family="Helvetica, Arial, sans-serif">
+<title>Phase 4: the four tools</title>
+<rect width="1000" height="628" fill="#0D1117"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#8B949E" stroke-width="1.6"/></marker></defs>
+<text x="20" y="26" font-size="18" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">Phase 4 · The four tools: where each one starts and what it returns</text>
+<text x="20" y="50" font-size="12" fill="#8B949E" text-anchor="start" dominant-baseline="central">Every argument comes from the LLM and passes chat/tools/inputs.py first: a bad value becomes a readable error, never a query.</text>
+<text x="20" y="84" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">STARTS FROM (the LLM fills it)</text>
+<text x="300" y="84" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">TOOL</text>
+<text x="630" y="84" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">RETURNS (JSON the LLM reads)</text>
+<text x="905" y="84" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-weight="bold">STORE</text>
+<rect x="20" y="106" width="35" height="18" rx="9" fill="#E3A04A"/>
+<text x="37.5" y="115" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">str</text>
+<text x="63" y="115" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">a question</text>
+<text x="20" y="138" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">"Who owns the user data…"</text>
+<line x1="258" y1="130" x2="296" y2="130" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="300" y="100" width="290" height="60" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="314" y="120" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">text_tools.py · search_chunks()</text>
+<text x="314" y="141" font-size="11.5" fill="#8B949E" text-anchor="start" dominant-baseline="central">hybrid: vector + words, fused (RRF)</text>
+<line x1="590" y1="130" x2="626" y2="130" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="630" y="106" width="42" height="18" rx="9" fill="#3FB68B"/>
+<text x="651.0" y="115" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">JSON</text>
+<text x="680" y="115" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">chunks: text, chunk_id, doc_id, score</text>
+<text x="630" y="138" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">k=5 · 6,879 chars</text>
+<rect x="905" y="118" width="75" height="24" rx="12" fill="none" stroke="#E3A04A"/>
+<text x="942.5" y="130" font-size="11.5" fill="#E3A04A" text-anchor="middle" dominant-baseline="central" font-weight="bold">OpenArch</text>
+<rect x="20" y="224" width="42" height="18" rx="9" fill="#9D95F0"/>
+<text x="41.0" y="233" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">list</text>
+<text x="70" y="233" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">chunk_ids</text>
+<text x="20" y="256" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">from search_chunks</text>
+<line x1="258" y1="248" x2="296" y2="248" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="300" y="218" width="290" height="60" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="314" y="238" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">graph_tools.py · get_graph_context()</text>
+<text x="314" y="259" font-size="11.5" fill="#8B949E" text-anchor="start" dominant-baseline="central">hop 1 + hop 2, fixed Cypher</text>
+<line x1="590" y1="248" x2="626" y2="248" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="630" y="224" width="42" height="18" rx="9" fill="#3FB68B"/>
+<text x="651.0" y="233" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">JSON</text>
+<text x="680" y="233" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">statements "A -BINDS-&gt; B [chunk]"</text>
+<text x="630" y="256" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">+ chunks_without_facts</text>
+<rect x="905" y="236" width="75" height="24" rx="12" fill="none" stroke="#58A6FF"/>
+<text x="942.5" y="248" font-size="11.5" fill="#58A6FF" text-anchor="middle" dominant-baseline="central" font-weight="bold">Neo4j</text>
+<rect x="20" y="342" width="63" height="18" rx="9" fill="#9D95F0"/>
+<text x="51.5" y="351" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">filters</text>
+<text x="91" y="351" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">party, clause, side, law, dates</text>
+<text x="20" y="374" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">party="Excite", law="California"</text>
+<line x1="258" y1="366" x2="296" y2="366" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="300" y="336" width="290" height="60" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="314" y="356" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">graph_tools.py · filter_contracts()</text>
+<text x="314" y="377" font-size="11.5" fill="#8B949E" text-anchor="start" dominant-baseline="central">one query; a null filter is off</text>
+<line x1="590" y1="366" x2="626" y2="366" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="630" y="342" width="42" height="18" rx="9" fill="#3FB68B"/>
+<text x="651.0" y="351" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">JSON</text>
+<text x="680" y="351" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">count + contracts with chunk_ids</text>
+<text x="630" y="374" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">count: 2 · 542 chars</text>
+<rect x="905" y="354" width="75" height="24" rx="12" fill="none" stroke="#58A6FF"/>
+<text x="942.5" y="366" font-size="11.5" fill="#58A6FF" text-anchor="middle" dominant-baseline="central" font-weight="bold">Neo4j</text>
+<rect x="20" y="460" width="35" height="18" rx="9" fill="#E3A04A"/>
+<text x="37.5" y="469" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">str</text>
+<text x="63" y="469" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">doc_id</text>
+<text x="20" y="492" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">"461a7f79-…"</text>
+<line x1="258" y1="484" x2="296" y2="484" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="300" y="454" width="290" height="60" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="314" y="474" font-size="12.5" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">graph_tools.py · get_contract_details()</text>
+<text x="314" y="495" font-size="11.5" fill="#8B949E" text-anchor="start" dominant-baseline="central">one query + COLLECT subqueries</text>
+<line x1="590" y1="484" x2="626" y2="484" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="630" y="460" width="42" height="18" rx="9" fill="#3FB68B"/>
+<text x="651.0" y="469" font-size="11" fill="#0D1117" text-anchor="middle" dominant-baseline="central" font-weight="bold">JSON</text>
+<text x="680" y="469" font-size="12" fill="#E6EDF3" text-anchor="start" dominant-baseline="central" font-weight="bold">parties, law, every clause + quote</text>
+<text x="630" y="492" font-size="11.5" fill="#C9D1D9" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">7 clauses · 3,826 chars</text>
+<rect x="905" y="472" width="75" height="24" rx="12" fill="none" stroke="#58A6FF"/>
+<text x="942.5" y="484" font-size="11.5" fill="#58A6FF" text-anchor="middle" dominant-baseline="central" font-weight="bold">Neo4j</text>
+<line x1="700" y1="160" x2="700" y2="220" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="708" y="190.0" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">chunk_ids</text>
+<line x1="700" y1="396" x2="700" y2="456" stroke="#8B949E" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="708" y="426.0" font-size="11" fill="#8B949E" text-anchor="start" dominant-baseline="central" font-family="Menlo, Consolas, monospace">doc_id</text>
+<text x="20" y="592" font-size="12" fill="#8B949E" text-anchor="start" dominant-baseline="central">The arrows down the middle are the paths of spec 5.2: one tool's answer is the next tool's input. The agent (phase 5) chooses.</text>
+<text x="20" y="612" font-size="12" fill="#8B949E" text-anchor="start" dominant-baseline="central">Run on the full graph: uv run python -m contract_graphrag.chat.tools.check  ·  sizes from that run</text>
+</svg>

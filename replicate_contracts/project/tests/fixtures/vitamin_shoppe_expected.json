@@ -1,0 +1,223 @@
+{
+  "contracts": [
+    {
+      "doc_id": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "title": "Sponsorship Agreement",
+      "contract_type": "Sponsorship",
+      "agreement_date": "1998-09-23",
+      "effective_date": "1998-09-23",
+      "expiration_date": null,
+      "term_text": "Unless terminated earlier in accordance with the specific terms of this Agreement, the term of this Agreement will begin on the Launch Date and will not end until Excite displays a total of [*****] impressions of the Client advertising banners and promotional placements on the Excite Network as described in this Agreement and pushes [*****] emails using the email vehicles specified in Exhibit B",
+      "auto_renew": null,
+      "notice_period_days": null
+    }
+  ],
+  "parties": [
+    {
+      "name": "Excite, Inc.",
+      "aliases": [
+        "Excite"
+      ]
+    },
+    {
+      "name": "Vitamin Shoppe Industries Inc.",
+      "aliases": [
+        "Client"
+      ]
+    }
+  ],
+  "clauses": [
+    {
+      "clause_id": "7c6079da-2e94-58e6-8ffb-7fd62369d0f2",
+      "category": "License Grant",
+      "text": "Each party hereby grants to the other a non-exclusive, limited license to use its trademarks, service marks or trade names only as specifically described in this Agreement.",
+      "chunk_id": "0eab1602-0b39-5b5a-9f06-56c04e314ffd"
+    },
+    {
+      "clause_id": "9402a4ad-97e1-5219-a69a-34a0e4cc1e55",
+      "category": "Uncapped Liability",
+      "text": "EXCEPT UNDER SECTIONS 13(a) AND 13(b), THE LIABILITY OF EITHER PARTY FOR DAMAGES OR ALLEGED DAMAGES HEREUNDER, WHETHER IN CONTRACT, TORT OR ANY OTHER LEGAL THEORY, IS LIMITED TO, AND WILL NOT EXCEED, THE AMOUNTS TO BE PAID BY CLIENT TO EXCITE HEREUNDER.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9"
+    },
+    {
+      "clause_id": "cb6b97f1-7004-5a11-a31b-fc1d75777824",
+      "category": "Cap On Liability",
+      "text": "EXCEPT UNDER SECTIONS 13(a) AND 13(b), IN NO EVENT WILL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES, WHETHER BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE) OR OTHERWISE, WHETHER OR NOT THAT PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9"
+    },
+    {
+      "clause_id": "fb024fc9-49de-57a8-81e3-71e9a6d7a92a",
+      "category": "Anti-Assignment",
+      "text": "Neither party may assign this Agreement, in whole or in part, without the other party's written consent",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "name": "California"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "PARTY_TO",
+      "source": "Excite, Inc.",
+      "target": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "chunk_id": "a4d5c206-2a7f-52c0-9682-76936e062823",
+      "role": "Excite"
+    },
+    {
+      "type": "PARTY_TO",
+      "source": "Vitamin Shoppe Industries Inc.",
+      "target": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "chunk_id": "a4d5c206-2a7f-52c0-9682-76936e062823",
+      "role": "Client"
+    },
+    {
+      "type": "GOVERNED_BY",
+      "source": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "target": "California",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce",
+      "role": null
+    },
+    {
+      "type": "HAS_CLAUSE",
+      "source": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "target": "7c6079da-2e94-58e6-8ffb-7fd62369d0f2",
+      "chunk_id": "0eab1602-0b39-5b5a-9f06-56c04e314ffd",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "7c6079da-2e94-58e6-8ffb-7fd62369d0f2",
+      "target": "Excite, Inc.",
+      "chunk_id": "0eab1602-0b39-5b5a-9f06-56c04e314ffd",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "7c6079da-2e94-58e6-8ffb-7fd62369d0f2",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "0eab1602-0b39-5b5a-9f06-56c04e314ffd",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "7c6079da-2e94-58e6-8ffb-7fd62369d0f2",
+      "target": "Excite, Inc.",
+      "chunk_id": "0eab1602-0b39-5b5a-9f06-56c04e314ffd",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "7c6079da-2e94-58e6-8ffb-7fd62369d0f2",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "0eab1602-0b39-5b5a-9f06-56c04e314ffd",
+      "role": null
+    },
+    {
+      "type": "HAS_CLAUSE",
+      "source": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "target": "9402a4ad-97e1-5219-a69a-34a0e4cc1e55",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "9402a4ad-97e1-5219-a69a-34a0e4cc1e55",
+      "target": "Excite, Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "9402a4ad-97e1-5219-a69a-34a0e4cc1e55",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "9402a4ad-97e1-5219-a69a-34a0e4cc1e55",
+      "target": "Excite, Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "9402a4ad-97e1-5219-a69a-34a0e4cc1e55",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "HAS_CLAUSE",
+      "source": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "target": "cb6b97f1-7004-5a11-a31b-fc1d75777824",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "cb6b97f1-7004-5a11-a31b-fc1d75777824",
+      "target": "Excite, Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "cb6b97f1-7004-5a11-a31b-fc1d75777824",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "cb6b97f1-7004-5a11-a31b-fc1d75777824",
+      "target": "Excite, Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "cb6b97f1-7004-5a11-a31b-fc1d75777824",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "5e71f243-2fdc-58b6-b751-afadd92a21d9",
+      "role": null
+    },
+    {
+      "type": "HAS_CLAUSE",
+      "source": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+      "target": "fb024fc9-49de-57a8-81e3-71e9a6d7a92a",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "fb024fc9-49de-57a8-81e3-71e9a6d7a92a",
+      "target": "Excite, Inc.",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce",
+      "role": null
+    },
+    {
+      "type": "BINDS",
+      "source": "fb024fc9-49de-57a8-81e3-71e9a6d7a92a",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "fb024fc9-49de-57a8-81e3-71e9a6d7a92a",
+      "target": "Excite, Inc.",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce",
+      "role": null
+    },
+    {
+      "type": "BENEFITS",
+      "source": "fb024fc9-49de-57a8-81e3-71e9a6d7a92a",
+      "target": "Vitamin Shoppe Industries Inc.",
+      "chunk_id": "60e0caa2-6f15-5582-9d8d-ce4573ca80ce",
+      "role": null
+    }
+  ]
+}

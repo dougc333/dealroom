@@ -1,0 +1,26 @@
+{
+  "title": "contract-graphrag development phases",
+  "footer": "Each phase starts only after the previous one is done. One branch per phase (spec 9.3).",
+  "groups": {
+    "data": "Data pipeline",
+    "agent": "Agent and API",
+    "quality": "Quality and delivery"
+  },
+  "phases": [
+    {"group": "data", "name": "1. Documents to chunks", "done_when": "one contract is chunked in OpenArch and found by search_chunks"},
+    {"group": "data", "name": "2. Chunks to facts", "done_when": "the Vitamin Shoppe extraction misses none of the 23 facts of 4.6"},
+    {"group": "data", "name": "3. Facts to graph", "done_when": "30 contracts in Neo4j, extraction scored against CUAD"},
+    {"group": "agent", "name": "4. Graph to tools", "done_when": "the 4 tools return the shapes of section 5"},
+    {"group": "agent", "name": "5. Tools to answers", "done_when": "POST /ask answers with sources; traces show the tool path"},
+    {"group": "quality", "name": "6. Answers to evidence", "done_when": "plain RAG vs GraphRAG scored in LangSmith"},
+    {"group": "quality", "name": "7. Delivery", "done_when": "everything runs on kind with one command and CI is green"},
+    {"group": "quality", "name": "8. Code quality", "done_when": "make check passes locally and in CI, same behavior"},
+    {"group": "quality", "name": "9. Restructure", "done_when": "packages by domain, same behavior, tests type-checked"},
+    {"group": "agent", "name": "10. Conversations", "done_when": "a client reads back a thread it wrote with POST /ask"},
+    {"group": "quality", "name": "11. Storage seams", "done_when": "the tools depend on a vector store interface; one HTTP client"},
+    {"group": "quality", "name": "12. Logs", "done_when": "a request can be followed through JSON log lines"},
+    {"group": "quality", "name": "13. Lean image", "done_when": "the API image runs and is smaller than in phase 7"},
+    {"group": "agent", "name": "14. UI", "done_when": "a question is asked and answered from the browser"},
+    {"group": "quality", "name": "15. Presentation", "done_when": "README with diagram, how to run and results table"}
+  ]
+}

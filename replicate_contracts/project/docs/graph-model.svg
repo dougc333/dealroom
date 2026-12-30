@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="540" viewBox="0 0 680 540" font-family="Helvetica, Arial, sans-serif">
+<title>contract-graphrag graph data model</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8B949E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="540" fill="#0D1117"/>
+<g fill="none" stroke="#8B949E" stroke-width="1.2" marker-end="url(#a)">
+<path d="M555 128 Q340 -20 125 128"/>
+<line x1="157" y1="170" x2="283" y2="170"/>
+<line x1="397" y1="170" x2="523" y2="170"/>
+<line x1="340" y1="227" x2="340" y2="308"/>
+<path d="M312 219 C290 300, 215 255, 287 190"/>
+</g>
+<g font-size="12" fill="#C9D1D9">
+<text x="340" y="42" text-anchor="middle">BINDS / BENEFITS</text>
+<text x="220" y="156" text-anchor="middle">PARTY_TO {role}</text>
+<text x="460" y="156" text-anchor="middle">HAS_CLAUSE</text>
+<text x="350" y="272">GOVERNED_BY</text>
+<text x="215" y="290" text-anchor="middle">AMENDS</text>
+</g>
+<g stroke-width="0.8">
+<circle cx="110" cy="170" r="45" fill="#0F2E25" stroke="#3FB68B"/>
+<circle cx="340" cy="170" r="55" fill="#221F45" stroke="#9D95F0"/>
+<circle cx="570" cy="170" r="45" fill="#0F2E25" stroke="#3FB68B"/>
+<circle cx="340" cy="352" r="42" fill="#0F2E25" stroke="#3FB68B"/>
+<rect x="440" y="305" width="200" height="200" rx="8" fill="#221F45" stroke="#9D95F0"/>
+</g>
+<g font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+<text x="110" y="170" fill="#7EE2B8">Party</text>
+<text x="340" y="170" fill="#C4BEFF">Contract</text>
+<text x="570" y="170" fill="#7EE2B8">Clause</text>
+<text x="340" y="352" fill="#7EE2B8">Jurisdiction</text>
+</g>
+<g font-size="12" fill="#C9D1D9" text-anchor="middle">
+<text x="110" y="236">name</text><text x="110" y="253">aliases</text>
+<text x="570" y="236">clause_id</text><text x="570" y="253">category (33 CUAD)</text><text x="570" y="270">text</text><text x="570" y="287">chunk_id</text>
+<text x="340" y="412">name</text>
+</g>
+<line x1="380" y1="210" x2="455" y2="305" stroke="#888780" stroke-width="0.6" stroke-dasharray="4 3"/>
+<text x="456" y="328" font-size="14" font-weight="bold" fill="#C4BEFF">Contract properties</text>
+<g font-size="12" fill="#C4BEFF">
+<text x="456" y="352">doc_id</text><text x="456" y="369">title</text><text x="456" y="386">contract_type</text><text x="456" y="403">agreement_date</text><text x="456" y="420">effective_date</text><text x="456" y="437">expiration_date (or null)</text><text x="456" y="454">term_text</text><text x="456" y="471">auto_renew</text><text x="456" y="488">notice_period_days</text>
+</g>
+<text x="40" y="525" font-size="12" fill="#C9D1D9">Every relationship also stores chunk_id, the chunk it was extracted from.</text>
+</svg>

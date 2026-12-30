@@ -142,6 +142,7 @@ class FindingRecord:
     verified_quotes: List[Dict[str, str]] = field(default_factory=list)  # [{"doc_id": ..., "location": ..., "quote": ...}]
     recommended_action: str = ""
     open_questions: str = ""
+    error: str = ""  # set when the check could not finish (timeout, unusable reply), so it is not a real "unproven"
 
 
 # ---------- Part 2 Agent Harness Types (mirrors cs329z_hw1/types.py) ----------
@@ -202,6 +203,7 @@ class AgentConfig:
     terminal_timeout: float = 10.0
     user: Optional[UserIO] = None
     aux_lm: Optional[LMCallable] = None
+    require_quotes: bool = True  # refuse a finding whose quote is not word for word in its file (agent/proof.py)
 
 
 @dataclass

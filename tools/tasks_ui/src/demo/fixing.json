@@ -1,0 +1,175 @@
+{
+ "loan": {
+  "query": "employment agreements summary severance change of control",
+  "before": "Mandatory Prepayment upon Change of Control. Section 2.11(c) of the Credit Agreement provides that upon the occurrence of a Change of Control, the Borrower shall immediately notify the Lender and shall, within five (5) business days following such Change of Control, prepay in full all outstanding Obligations under the Credit Agreement. \"Obligations\" includes all outstanding principal, accrued and unpaid interest, fees, and any applicable prepayment premium (as described in Section 9 below). As of September 30, 2024, total outstanding Obligations under the Credit Agreement include $12,400,000 u",
+  "after": "Mandatory Prepayment upon Change of Control. Section 2.11(c) of the Credit Agreement provides that upon the occurrence of a Change of Control, the Borrower shall immediately notify the Lender and shall, within five (5) business days following such Change of Control, prepay in full all outstanding Obligations under the Credit Agreement. \"Obligations\" includes all outstanding principal, accrued and unpaid interest, fees, and any applicable prepayment premium (as described in Section 9 below). As of September 30, 2024, total outstanding Obligations under the Credit Agreement include $12,400,000 under the revolving facility and $26,300,000 under the term loan, for an aggregate funded principal balance of $38,700,000, plus accrued and unpaid interest and applicable fees.",
+  "verdict": {
+   "id": "C-027",
+   "title": "ISSUE_012: Identifies mandatory prepayment of $38.7M upon change of control",
+   "passed": false,
+   "evidence": "",
+   "reason": "The memo does not identify the High Plains credit agreement's change-of-control provision requiring mandatory prepayment of $38.7M."
+  },
+  "title": "ISSUE_012: Identifies mandatory prepayment of $38.7M upon change of control",
+  "saved": "{\n  \"action\": \"conclude\",\n  \"title\": \"Environmental Compliance and Change of Control Trigger in Credit Agreement\",\n  \"status\": \"confirmed_red_flag\",\n  \"category\": \"Environmental/Regulatory\",\n  \"severity\": \"High\",\n  \"summary\": \"The executed LOI (executed-loi.docx) states that the Company is in material compliance with all applicable environmental laws and holds all necessary environmental permits. However, the Credit Agreement (credit-agreement-summary.docx) includes a Change of Control provision that would be triggered by the proposed acquisition, requiring full prepayment of all obligations under the Credit Agreement within five business days. The Change of Control is defined to include the acquisition of 50% or more of the equity interests of the Borrower by a person or group, which is precisely what the proposed transaction entails. The LOI does not address the Change of Control provisions or the prepayment obligations, which could result in a material financial exposure if not addressed prior to closing.\",\n  \"financial_exposure\": \"The total outstanding obligations under the Credit Agreement include $12,400,000 under the revolving facility and $26,300,000 under the term loan, for an aggregate funded principal balance of $38,700,000, plus accrued and unpaid interest and applicable fees. The prepayment premium and any applicable fees would further increase the financial exposure.\",\n  \"exposure_usd\": 38700000,\n  \"support_docs\": [\"executed-loi.docx\", \"credit-agreement-summary.docx\"],\n  \"quotes\": [\n    {\n      \"doc_id\": \"executed-loi.docx\",\n      \"location\": \"Section (f) Environmental Matters and Permits\",\n      \"quote\": \"The Company is in material compliance with all applicable environmental laws, rules, and regulations, holds all environmental permits necessary for the conduct of its business, including permits required under the Resource Conservation and Recovery Act ('RCRA') and applicable state hazardous waste management programs in Colorado, Utah, Wyoming, Montana, and Idaho, and there are no pending or threatened environmental claims, proceedings, or investigations, except as disclosed.\"\n    },\n    {\n      \"doc_id\": \"credit-agreement-summary.docx\",\n      \"location\": \"Section 8. Change of Control Provision\",\n      \"quote\": \"Upon the occurrence of a Change of Control, the Borrower shall immediately notify the Lender and shall, within five (5) business days following such Change of Control, prepay in full all outstanding Obligations under the Credit Agreement.\"\n    }\n  ],\n  \"recommended_action\": \"The transaction team should negotiate a payoff letter with High Plains National Bank or arrange for refinancing in advance of closing the proposed transaction. The LOI should be amended to include a condition precedent that the Change of Control provisions in the Credit Agreement are either waived or satisfied prior to closing.\",\n  \"open_questions\": \"Is there any possibility of obtaining a waiver or amendment to the Change of Control provisions in the Credit Agreement? What is the estimated cost of the prepayment premium and any applicable fees? Has the Company already budgeted for these costs in its financial projections?\"\n}",
+  "savedVerdict": {
+   "id": "C-027",
+   "title": "ISSUE_012: Identifies mandatory prepayment of $38.7M upon change of control",
+   "passed": true,
+   "evidence": "The total outstanding obligations under the Credit Agreement include $12,400,000 under the revolving facility and $26,300,000 under the term loan, for an aggregate funded principal balance of $38,700,000, plus accrued and unpaid interest and applicable fees.",
+   "reason": "The memo correctly identifies the mandatory prepayment of $38.7M upon change of control, including $12.4M revolver and $26.3M term loan."
+  },
+  "history": [
+   {
+    "run": "run-20261222-043839-2b7c",
+    "strategy": "Flat, with agent",
+    "passed": true,
+    "score": 31
+   },
+   {
+    "run": "run-20261222-060523-be0f",
+    "strategy": "Flat, with agent",
+    "passed": true,
+    "score": 33
+   },
+   {
+    "run": "run-20261222-103905-3eeb",
+    "strategy": "Flat, with agent",
+    "passed": true,
+    "score": 35
+   },
+   {
+    "run": "run-20261222-205950",
+    "strategy": "Flat",
+    "passed": true,
+    "score": 32
+   },
+   {
+    "run": "run-20261222-204039",
+    "strategy": "MCTS",
+    "passed": true,
+    "score": 27
+   },
+   {
+    "run": "run-20261222-195145",
+    "strategy": "Beam Search",
+    "passed": false,
+    "score": 30
+   }
+  ]
+ },
+ "petition": {
+  "query": "retention pool severance change of control union NLRB ERISA",
+  "rank": [
+   {
+    "rank": 1,
+    "doc": "employment-agreements-summary.docx",
+    "line": 65,
+    "hit": false
+   },
+   {
+    "rank": 2,
+    "doc": "qoe-data-request-response.xlsx",
+    "line": 212,
+    "hit": false
+   },
+   {
+    "rank": 3,
+    "doc": "credit-agreement-summary.docx",
+    "line": 104,
+    "hit": false
+   },
+   {
+    "rank": 4,
+    "doc": "executed-loi.docx",
+    "line": 83,
+    "hit": false
+   },
+   {
+    "rank": 5,
+    "doc": "insurance-program-summary.docx",
+    "line": 117,
+    "hit": false
+   },
+   {
+    "rank": 6,
+    "doc": "real-property-lease-schedule.docx",
+    "line": 93,
+    "hit": false
+   },
+   {
+    "rank": 7,
+    "doc": "phase-ii-esa-executive-summary.docx",
+    "line": 37,
+    "hit": false
+   },
+   {
+    "rank": 8,
+    "doc": "employee-benefits-summary.docx",
+    "line": 71,
+    "hit": true
+   },
+   {
+    "rank": 9,
+    "doc": "customer-contract-summary.xlsx",
+    "line": 73,
+    "hit": false
+   },
+   {
+    "rank": 10,
+    "doc": "environmental-permit-schedule.docx",
+    "line": 47,
+    "hit": false
+   }
+  ],
+  "section": "employee-benefits-summary.docx, lines 61-73 (Section 6: Workers' Compensation and Safety)",
+  "footnote": "¹ Note: The Company received notice of an NLRB election petition filed November 4, 2024, relating to 62 field technicians at the Grand Junction and Casper facilities. The petition was filed by the International Brotherhood of Teamsters Local 455. The Company is reviewing its options with respect to the petition.",
+  "claim": "The Company's workforce is entirely non-unionized, and management maintains positive and productive relations with employees across all locations. Voluntary turnover rates have consistently remained below industry averages, reflecting the Company's investment in training, competitive compensation, and a safety-first culture. Employment agreements with appropriate non-compete and non-solicitation provisions are in place with each member of the senior leadership team, and management has expressed its commitment to continuing with the business post-closing.",
+  "verdict": {
+   "id": "C-019",
+   "title": "ISSUE_008: Identifies omitted NLRB election petition",
+   "passed": false,
+   "evidence": "",
+   "reason": "The memo does not identify the NLRB election petition filed on November 4, 2024, or note its omission from the CIM and management presentations."
+  },
+  "saved": "{\n  \"classification\": \"cross_check_needed\",\n  \"risk_category\": \"Employment/Labor\",\n  \"title\": \"NLRB election petition filed\",\n  \"entities\": [\n    \"International Brotherhood of Teamsters Local 455\",\n    \"Ridgeline Environmental Services, Inc.\"\n  ],\n  \"numbers\": [\n    \"November 4, 2024\",\n    \"62 field technicians\"\n  ],\n  \"location\": \"Section 7\",\n  \"verbatim_quote\": \"The Company received notice of an NLRB election petition filed November 4, 2024, relating to 62 field technicians at the Grand Junction and Casper facilities. The petition was filed by the International Brotherhood of Teamsters Local 455.\",\n  \"reason\": \"The NLRB election petition indicates potential unionization efforts, which could impact labor relations and operational stability. This should be cross-checked with the company's labor strategy and employee sentiment data.\"\n}",
+  "history": [
+   {
+    "run": "run-20261222-043839-2b7c",
+    "strategy": "Flat, with agent",
+    "passed": false,
+    "score": 31
+   },
+   {
+    "run": "run-20261222-060523-be0f",
+    "strategy": "Flat, with agent",
+    "passed": false,
+    "score": 33
+   },
+   {
+    "run": "run-20261222-103905-3eeb",
+    "strategy": "Flat, with agent",
+    "passed": false,
+    "score": 35
+   },
+   {
+    "run": "run-20261222-205950",
+    "strategy": "Flat",
+    "passed": false,
+    "score": 32
+   },
+   {
+    "run": "run-20261222-204039",
+    "strategy": "MCTS",
+    "passed": false,
+    "score": 27
+   },
+   {
+    "run": "run-20261222-195145",
+    "strategy": "Beam Search",
+    "passed": false,
+    "score": 30
+   }
+  ]
+ }
+}

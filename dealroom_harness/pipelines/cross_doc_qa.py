@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+import socket
+import sys
+import time
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from dealroom_harness.data import verify_quote_in_text
+from tools.file_numbers import FileNumbers, of_paths
 from dealroom_harness.llm import OutputTruncated, split_thinking
 from dealroom_harness.types import (
     DealBaselineCard,
@@ -29,7 +34,7 @@ At each turn respond with ONLY ONE valid JSON object — choose one action:
 1. Search the data room:
    {"action": "search", "query": "specific terms, IDs, or clauses"}
 2. Read a document window (1-indexed start_line):
-   {"action": "read", "doc_id": "exact/rel/path.docx", "start_line": 1}
+   {"action": "read", "file": 177, "start_line": 1}
 3. Conclude your verification:
    {
      "action": "conclude",
@@ -40,14 +45,15 @@ At each turn respond with ONLY ONE valid JSON object — choose one action:
      "summary": "Evidence-grounded synthesis cross-referencing conflicting or confirming documents",
      "financial_exposure": "Quantified dollar/range and valuation/net-debt impact",
      "exposure_usd": null,
-     "support_docs": ["only doc_ids you actually retrieved"],
-     "quotes": [{"doc_id": "exact/doc_id", "location": "Section/Row", "quote": "exact verbatim quote"}],
+     "support_docs": [177, 42],
+     "quotes": [{"file": 177, "location": "Section/Row", "quote": "exact verbatim quote"}],
      "recommended_action": "Concrete pre-signing deliverable, closing condition, escrow, indemnity, or price adjustment",
      "open_questions": "Any unresolved item requiring management/counsel confirmation"
    }
 
 Rules:
-- Cite ONLY exact verbatim doc_ids you actually retrieved via search or read in this session (in both `support_docs` and prose `summary` — NEVER invent, shorten, or abbreviate `.docx`/`.xlsx`/`.pdf` filenames).
+- Every file has a number, shown as "File 177: path". In the JSON fields `file` and `support_docs` use the number. Cite ONLY files you actually retrieved via search or read in this session.
+- In the prose `summary`, write file names exactly as shown (NEVER invent, shorten, or abbreviate `.docx`/`.xlsx`/`.pdf` filenames).
 - Copy verbatim quotes exactly from retrieved text.
 - Cross-check governing LOI definitions (Net Debt, Transaction Expenses, Holdback/Survival) against debt prepayment premiums, change-of-control severance, and unreserved liabilities, and cross-check insurance exclusions against known environmental/litigation reports.
 - Sum ALL individual executive/contract dollar amounts (do not stop at the first two entries), itemize individual EBITDA add-backs and top-10 customer concentration figures when present, and preserve exact case/docket numbers, statutory/FAR citations, prepayment premium percentages/amounts, asset age vs. useful life comparisons, and explicit Closing-condition recommendations.
@@ -55,6 +61,79 @@ Rules:
 - Mark harmless distractors (timely renewals, standard commercial TFC clauses, automatic copyright vesting, normal appraisals) as "cleared_non_issue" rather than red flags."""
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
+
+
+def _repair_json(text: str) -> str:
+    """Escape stray quotes and raw line breaks inside strings, and drop trailing commas.
+
+    Models often quote a term inside a string without escaping it: {"summary": "the state ("CDPHE") said"}.
+    A quote is treated as closing its string only if what follows is valid JSON punctuation there.
+    """
+    out: List[str] = []
+    stack: List[str] = []
+    in_str = False
+    is_key = False
+    expect_key = False
+    i, n = 0, len(text)
+
+    def _next(pos: int) -> int:
+        while pos < n and text[pos] in " \t\r\n":
+            pos += 1
+        return pos
+
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i : i + 2])
+                i += 2
+                continue
+            if ch == '"':
+                k = _next(i + 1)
+                after = text[k] if k < n else ""
+                if is_key:
+                    closes = after == ":"
+                elif after == ",":
+                    m = _next(k + 1)
+                    follow = text[m] if m < n else ""
+                    if stack and stack[-1] == "{":
+                        closes = follow in ('"', "}", "")
+                    else:
+                        closes = follow in ('"', "{", "[", "]", "") or follow.isdigit()
+                else:
+                    closes = after in ("}", "]", "")
+                if closes:
+                    in_str = False
+                    out.append(ch)
+                else:
+                    out.append('\\"')
+            elif ch == "\n":
+                out.append("\\n")
+            elif ch == "\t":
+                out.append("\\t")
+            elif ch != "\r":
+                out.append(ch)
+        elif ch == '"':
+            in_str = True
+            is_key = expect_key
+            out.append(ch)
+        elif ch == "," and _next(i + 1) < n and text[_next(i + 1)] in "}]":
+            pass  # trailing comma
+        else:
+            if ch in "{[":
+                stack.append(ch)
+                expect_key = ch == "{"
+            elif ch in "}]":
+                if stack:
+                    stack.pop()
+                expect_key = False
+            elif ch == ":":
+                expect_key = False
+            elif ch == ",":
+                expect_key = bool(stack) and stack[-1] == "{"
+            out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def _extract_json_obj(raw: str) -> Optional[Dict[str, Any]]:
@@ -70,14 +149,78 @@ def _extract_json_obj(raw: str) -> Optional[Dict[str, Any]]:
     if start != -1 and end > start:
         candidates.append(text[start : end + 1])
 
-    for cand in candidates:
-        try:
-            obj = json.loads(cand)
-            if isinstance(obj, dict):
-                return obj
-        except (ValueError, TypeError):
-            continue
+    # Every candidate is tried as written before any repair is attempted.
+    for fix in (lambda c: c, _repair_json):
+        for cand in candidates:
+            try:
+                obj = json.loads(fix(cand))
+                if isinstance(obj, dict):
+                    return obj
+            except (ValueError, TypeError):
+                continue
     return None
+
+
+_RETRY_WAIT_SECONDS = 3.0
+_BAD_JSON_PROMPT = (
+    "Your last reply was not valid JSON. Send the same content again as ONE valid JSON object and nothing else. "
+    "Escape every double quote inside a string value."
+)
+
+
+def _is_transient(exc: BaseException) -> bool:
+    if isinstance(exc, (TimeoutError, socket.timeout, ConnectionError, http.client.HTTPException)):
+        return True
+    return isinstance(exc, RuntimeError) and bool(
+        re.search(r"LLM network error|LLM HTTP (?:429|5\d\d)\b", str(exc))
+    )
+
+
+def _call_lm(lm: LMCallable, messages: List[Message]) -> str:
+    """Call the model, retrying once after a timeout or connection problem."""
+    try:
+        return lm(messages) or ""
+    except Exception as exc:
+        if not _is_transient(exc):
+            raise
+        print(f"[cross_doc_qa] {type(exc).__name__}: {exc}. Retrying once.", file=sys.stderr, flush=True)
+        time.sleep(_RETRY_WAIT_SECONDS)
+        return lm(messages) or ""
+
+
+def _ask_for_json(lm: LMCallable, messages: List[Message]) -> Tuple[str, Optional[Dict[str, Any]]]:
+    """Return the reply and its JSON object, asking once for a corrected reply if it cannot be parsed."""
+    raw = _call_lm(lm, messages)
+    obj = _extract_json_obj(raw)
+    if obj is not None:
+        return raw, obj
+    retry: List[Message] = list(messages)
+    if raw.strip():
+        retry.append({"role": "assistant", "content": raw})
+    retry.append({"role": "user", "content": _BAD_JSON_PROMPT})
+    try:
+        fixed = _call_lm(lm, retry)
+    except Exception:
+        return raw, None  # keep the original reply for the error report
+    obj = _extract_json_obj(fixed)
+    return (fixed, obj) if obj is not None else (raw, None)
+
+
+def _lost_finding(
+    question: str, issue_id: str, summary: str, seen_doc_ids: Set[str], docs_by_id: Dict[str, DocRecord], error: str
+) -> FindingRecord:
+    """Record a check that could not be completed, and say so on stderr."""
+    print(f"[cross_doc_qa] LOST TO ERROR ({error}): {question[:140]}", file=sys.stderr, flush=True)
+    return FindingRecord(
+        issue_id=issue_id,
+        title=question[:100],
+        status="unsubstantiated",
+        category="Other",
+        severity="Low",
+        summary=summary.strip(),
+        support_docs=sorted(d for d in seen_doc_ids if d in docs_by_id),
+        error=error,
+    )
 
 
 def _clean_support(
@@ -434,23 +577,50 @@ def build_verification_questions(
     return questions
 
 
-def _format_search_results(hits: List[SearchResult]) -> str:
+def _file_label(doc_id: str, files: Optional[FileNumbers]) -> str:
+    n = files.number(doc_id) if files is not None else None
+    return f"doc_id={doc_id}" if n is None else f"File {n}: {doc_id}"
+
+
+def _file_ref(obj: Dict[str, Any], files: FileNumbers) -> str:
+    """The doc_id a reply means: `file` (a number) or `doc_id` (a path, or a name that only one file has)."""
+    ref = obj.get("file") if obj.get("file") is not None else obj.get("doc_id")
+    name = files.name(ref)
+    same = files.named(name) if files.number(name) is None else []
+    return files.paths[same[0]] if len(same) == 1 else name
+
+
+def _format_search_results(hits: List[SearchResult], files: Optional[FileNumbers] = None) -> str:
     if not hits:
         return "Search returned 0 results."
-    lines: List[str] = []
-    for i, h in enumerate(hits, start=1):
-        lines.append(
-            f"[{i}] doc_id={h['doc_id']} | start_line={h['start_line']} | "
-            f"score={h['score']:.2f}\n{h['snippet']}"
-        )
-    return "\n\n".join(lines)
+    return "\n\n".join(
+        f"{_file_label(h['doc_id'], files)} | start_line={h['start_line']} | score={h['score']:.2f}\n{h['snippet']}" for h in hits
+    )
 
 
-def _format_doc_window(win: DocWindow) -> str:
+def _format_doc_window(win: DocWindow, files: Optional[FileNumbers] = None) -> str:
     return (
-        f"Document {win['doc_id']} (lines {win['start_line']}-{win['end_line']} "
+        f"{_file_label(win['doc_id'], files)} (lines {win['start_line']}-{win['end_line']} "
         f"of {win['total_lines']}):\n{win['text']}"
     )
+
+
+def _refs_to_doc_ids(obj: Dict[str, Any], files: FileNumbers) -> Tuple[List[str], List[Dict[str, Any]]]:
+    """`support_docs` and `quotes` of a reply with file numbers turned into doc_ids. A number that doesn't exist is dropped."""
+    docs: List[str] = []
+    for ref in obj.get("support_docs") if isinstance(obj.get("support_docs"), list) else []:
+        try:
+            docs.append(files.name(ref))
+        except FileNotFoundError:
+            pass
+    quotes: List[Dict[str, Any]] = []
+    for q in obj.get("quotes") if isinstance(obj.get("quotes"), list) else []:
+        if isinstance(q, dict):
+            try:
+                quotes.append({**q, "doc_id": _file_ref(q, files)})
+            except FileNotFoundError:
+                pass
+    return docs, quotes
 
 
 def _build_finding_from_obj(
@@ -461,8 +631,9 @@ def _build_finding_from_obj(
     seen_doc_ids: Set[str],
     docs_by_id: Dict[str, DocRecord],
 ) -> FindingRecord:
-    support = _clean_support(obj.get("support_docs"), seen_doc_ids, docs_by_id)
-    verified_quotes = _verify_quotes(obj.get("quotes"), seen_doc_ids, docs_by_id)
+    support_refs, quote_refs = _refs_to_doc_ids(obj, of_paths(docs_by_id))
+    support = _clean_support(support_refs, seen_doc_ids, docs_by_id)
+    verified_quotes = _verify_quotes(quote_refs, seen_doc_ids, docs_by_id)
     return FindingRecord(
         issue_id=issue_id,
         title=str(obj.get("title") or question[:100]).strip(),
@@ -488,8 +659,12 @@ def verify_cross_doc(
     hop_budget: int = 3,
     issue_id: str = "RF-00",
     baseline_context: str = "",
+    first_evidence: str = "",
+    first_doc_ids: Sequence[str] = (),
 ) -> FindingRecord:
     """Run bounded multi-hop cross-document verification (default `hop_budget=3`).
+
+    `first_evidence` is text already retrieved from `first_doc_ids`; it is shown in the first model call.
 
     Enforces:
       - At most `hop_budget` search/read tool steps
@@ -498,30 +673,50 @@ def verify_cross_doc(
       - Never raises on malformed, empty, or truncated LM responses
     """
     budget = max(1, int(hop_budget))
-    seen_doc_ids: Set[str] = set()
+    seen_doc_ids: Set[str] = set(first_doc_ids)
+    files = of_paths(docs_by_id)
+    named = [p for p in files.paths if p in question]  # questions made by code name files by path: give the numbers too
+    named_line = "\nFile numbers: " + "; ".join(files.shown(p) for p in named) if named else ""
     hops_used = 0
+    already_found = f"\n\nAlready retrieved for you:\n{first_evidence}\n\n" if first_evidence else "\n"
 
     # Place static Deal Baseline Card inside the system prompt so vLLM prefix caching
     # reuses the shared KV blocks across all cross-doc verification questions.
+    excel = getattr(search_fn, "excel", None)  # set by excel_search.RoomSearch
     sys_content = _QA_SYSTEM_PROMPT
+    if excel is not None:
+        from dealroom_harness.pipelines.excel_search import ACTIONS
+
+        sys_content += ACTIONS
     if baseline_context and baseline_context.strip():
-        sys_content = f"{_QA_SYSTEM_PROMPT}\n\n## Deal Baseline Card\n{baseline_context.strip()}"
+        sys_content = f"{sys_content}\n\n## Deal Baseline Card\n{baseline_context.strip()}"
+
+    no_think_planner = os.environ.get("DEALROOM_NO_THINK_PLANNER", "1").strip().lower() not in (
+        "0",
+        "false",
+        "no",
+        "off",
+    )
+    planner_suffix = "\n/no_think" if no_think_planner else ""
 
     messages: List[Message] = [
         {"role": "system", "content": sys_content},
         {
             "role": "user",
             "content": (
-                f"Verification question: {question}\n"
-                f"You have a maximum of {budget} search/read hop(s) before concluding."
+                f"Verification question: {question}{named_line}{already_found}"
+                f"You have a maximum of {budget} search/read hop(s) before concluding.{planner_suffix}"
             ),
         },
     ]
 
+    def _lost(summary: str, error: str) -> FindingRecord:
+        return _lost_finding(question, issue_id, summary, seen_doc_ids, docs_by_id, error)
+
     last_raw = ""
     while hops_used < budget:
         try:
-            raw = lm(messages)
+            last_raw, obj = _ask_for_json(lm, messages)
         except OutputTruncated as exc:
             obj = _extract_json_obj(exc.text or "")
             if obj and str(obj.get("action") or "").lower() == "conclude":
@@ -532,40 +727,15 @@ def verify_cross_doc(
                     seen_doc_ids=seen_doc_ids,
                     docs_by_id=docs_by_id,
                 )
-            return FindingRecord(
-                issue_id=issue_id,
-                title=question[:100],
-                status="unsubstantiated",
-                category="Other",
-                severity="Low",
-                summary=f"Verification output truncated before conclusion. {(exc.text or '')[:400]}".strip(),
-                support_docs=sorted(d for d in seen_doc_ids if d in docs_by_id),
+            return _lost(
+                f"Verification output truncated before conclusion. {(exc.text or '')[:400]}", "reply cut off"
             )
         except Exception as exc:
-            return FindingRecord(
-                issue_id=issue_id,
-                title=question[:100],
-                status="unsubstantiated",
-                category="Other",
-                severity="Low",
-                summary=f"Verification failed safely: {type(exc).__name__}: {exc}",
-                support_docs=sorted(d for d in seen_doc_ids if d in docs_by_id),
-            )
+            return _lost(f"Verification failed safely: {type(exc).__name__}: {exc}", f"{type(exc).__name__}: {exc}")
 
-        last_raw = raw or ""
-        obj = _extract_json_obj(last_raw)
         if obj is None:
-            return FindingRecord(
-                issue_id=issue_id,
-                title=question[:100],
-                status="unsubstantiated",
-                category="Other",
-                severity="Low",
-                summary=(
-                    "Unable to parse structured verification response. "
-                    + last_raw.strip()[:400]
-                ).strip(),
-                support_docs=sorted(d for d in seen_doc_ids if d in docs_by_id),
+            return _lost(
+                "Unable to parse structured verification response. " + last_raw.strip()[:400], "invalid JSON reply"
             )
 
         action = str(obj.get("action") or "").strip().lower()
@@ -589,33 +759,38 @@ def verify_cross_doc(
                     did = h.get("doc_id")
                     if did:
                         seen_doc_ids.add(did)
-                obs = _format_search_results(hits)
+                obs = _format_search_results(hits, files)
             except Exception as exc:
                 obs = f"Search error: {type(exc).__name__}: {exc}"
         elif action == "read":
-            doc_id = str(obj.get("doc_id") or "").strip()
+            doc_id = ""
             try:
                 start_line = int(obj.get("start_line") or 1)
             except (ValueError, TypeError):
                 start_line = 1
             try:
+                doc_id = _file_ref(obj, files)
                 win = read_fn(doc_id, start_line)
                 if win.get("doc_id"):
                     seen_doc_ids.add(win["doc_id"])
-                obs = _format_doc_window(win)
+                obs = _format_doc_window(win, files)
             except (LookupError, ValueError) as exc:
                 obs = f"Read error for doc_id={doc_id!r}: {exc}"
             except Exception as exc:
                 obs = f"Read error: {type(exc).__name__}: {exc}"
+        elif action in ("sql", "audit") and excel is not None:
+            obs, source = excel.run(action, obj)
+            if source:
+                seen_doc_ids.add(source)
         else:
-            obs = f"Unknown action {action!r}. Respond with search, read, or conclude JSON."
+            obs = f"Unknown action {action!r}. Respond with search, read, {'sql, audit, ' if excel is not None else ''}or conclude JSON."
 
         remaining = budget - hops_used
         if remaining > 0:
             messages.append(
                 {
                     "role": "user",
-                    "content": f"Observation:\n{obs}\n\nHops remaining: {remaining}.",
+                    "content": f"Observation:\n{obs}\n\nHops remaining: {remaining}.{planner_suffix}",
                 }
             )
         else:
@@ -631,22 +806,18 @@ def verify_cross_doc(
             )
 
     # Final forced conclude step after hop_budget search/read hops.
+    error = "invalid JSON reply"
     try:
-        raw = lm(messages)
+        raw, obj = _ask_for_json(lm, messages)
     except OutputTruncated as exc:
         raw = exc.text or ""
+        obj = _extract_json_obj(raw)
+        error = "reply cut off"
     except Exception as exc:
-        return FindingRecord(
-            issue_id=issue_id,
-            title=question[:100],
-            status="unsubstantiated",
-            category="Other",
-            severity="Low",
-            summary=f"Final conclusion call failed safely: {type(exc).__name__}: {exc}",
-            support_docs=sorted(d for d in seen_doc_ids if d in docs_by_id),
+        return _lost(
+            f"Final conclusion call failed safely: {type(exc).__name__}: {exc}", f"{type(exc).__name__}: {exc}"
         )
 
-    obj = _extract_json_obj(raw or "")
     if obj is not None:
         return _build_finding_from_obj(
             obj,
@@ -656,15 +827,6 @@ def verify_cross_doc(
             docs_by_id=docs_by_id,
         )
 
-    return FindingRecord(
-        issue_id=issue_id,
-        title=question[:100],
-        status="unsubstantiated",
-        category="Other",
-        severity="Low",
-        summary=(
-            f"Hop budget ({budget}) exhausted without parseable conclude JSON. "
-            + (raw or "").strip()[:400]
-        ).strip(),
-        support_docs=sorted(d for d in seen_doc_ids if d in docs_by_id),
+    return _lost(
+        f"Hop budget ({budget}) exhausted without parseable conclude JSON. " + raw.strip()[:400], error
     )

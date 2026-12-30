@@ -1,4 +1,4 @@
-"""Chunked room search index with bounded 150-token snippets and 1,500-token read windows."""
+"""Chunked room search index with bounded snippets (150 tokens, or one whole paragraph) and 1,500-token read windows."""
 
 from __future__ import annotations
 
@@ -9,7 +9,9 @@ import hashlib
 import heapq
 import os
 from pathlib import Path
+import itertools
 import sqlite3
+import sys
 from typing import Any, Dict, List, Optional, Set, Tuple
 import zlib
 
@@ -137,12 +139,15 @@ def _clip_line_around_query(line: str, q_terms: Set[str], max_tokens: int) -> st
     return clipped.strip()
 
 
+MAX_PARAGRAPH_TOKENS = 400
+
+
 def _grounded_snippet(
     chunk: _ChunkMeta,
     q_terms: Set[str],
     max_tokens: int = 150,
 ) -> Tuple[int, str]:
-    """Select consecutive lines around the best-matching line, strictly <= `max_tokens`."""
+    """Select lines around the best match: up to `max_tokens`, or one whole paragraph up to `MAX_PARAGRAPH_TOKENS`."""
     lines = chunk.lines
     if not lines:
         return chunk.start_line, ""
@@ -158,7 +163,11 @@ def _grounded_snippet(
             best_len_bonus = len(ltoks)
             best_idx = idx
 
-    # If the single best line exceeds budget, window directly within it.
+    # A paragraph a little over budget is returned whole: cutting it can drop the sentence that completes the fact.
+    if max_tokens < count_tokens(lines[best_idx]) <= MAX_PARAGRAPH_TOKENS:
+        return chunk.start_line + best_idx, lines[best_idx]
+
+    # If the single best line still exceeds budget, window directly within it.
     if count_tokens(lines[best_idx]) > max_tokens:
         return (
             chunk.start_line + best_idx,
@@ -193,7 +202,7 @@ def search_room(
     k: int = 8,
     folder: Optional[str] = None,
 ) -> List[SearchResult]:
-    """Search room chunks via BM25, returning top-`k` grounded `<= 150`-token snippets."""
+    """Search room chunks via BM25, returning top-`k` grounded snippets (see `_grounded_snippet`)."""
     if isinstance(index, SQLiteRoomIndex):
         return index.search(query, k=k, folder=folder)
     if k <= 0 or not query or not index.chunks:
@@ -490,9 +499,10 @@ class SQLiteRoomIndex:
             self.k1 = float(self.meta.get("k1", str(K1)))
             # Load compact float array of doc_norm (~4 bytes/chunk -> ~160KB for 40K chunks)
             norms = [0.0] * self.n_chunks
-            for cid, norm in conn.execute("SELECT chunk_id, doc_norm FROM chunks"):
-                norms[cid] = norm
-            self._doc_norm = norms
+            paths, doc_ids = [""] * self.n_chunks, [""] * self.n_chunks
+            for cid, norm, rel_path, doc_id in conn.execute("SELECT chunk_id, doc_norm, rel_path, doc_id FROM chunks"):
+                norms[cid], paths[cid], doc_ids[cid] = norm, sys.intern(rel_path), sys.intern(doc_id)
+            self._doc_norm, self._paths, self._doc_ids = norms, paths, doc_ids
         finally:
             conn.close()
 
@@ -532,14 +542,25 @@ class SQLiteRoomIndex:
                     tf = arr[i + 1]
                     scores[cid] += term_idf * (tf * k1_plus_1) / (tf + doc_norm[cid])
 
+            if folder:
+                wanted = {p for p in set(self._paths) if _folder_matches(p, folder)}
+                scores = {cid: score for cid, score in scores.items() if self._paths[cid] in wanted}
             if not scores:
                 return []
 
             pool_k = len(scores) if folder else min(len(scores), max(k * 12, 80))
             top_hits = heapq.nsmallest(pool_k, scores.items(), key=lambda kv: (-kv[1], kv[0]))
+            # The best chunk of each document first, then further chunks: only these k need their text.
+            first: Dict[str, Tuple[int, float]] = {}
+            for hit in top_hits:
+                first.setdefault(self._doc_ids[hit[0]], hit)
+                if len(first) >= k:
+                    break
+            best = {cid for cid, _ in first.values()}
+            top_hits = [*first.values(), *itertools.islice((h for h in top_hits if h[0] not in best), k - len(first))]
             cand_ids = [cid for cid, _ in top_hits]
 
-            # Fetch chunk metadata & text only for top candidates (chunked in batches of 900 for SQLite var limit)
+            # Fetch chunk metadata & text only for these (chunked in batches of 900 for SQLite var limit)
             chunk_map: Dict[int, _ChunkMeta] = {}
             for offset in range(0, len(cand_ids), 900):
                 batch = cand_ids[offset : offset + 900]

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -12,6 +14,7 @@ from dealroom_harness.agent.compaction import clip_tool_result, compact_messages
 from dealroom_harness.agent.memory import FindingsStore, make_memory_tools
 from dealroom_harness.agent.terminal import make_terminal_tool
 from dealroom_harness.tokens import count_message_tokens, count_tokens
+from tools.file_numbers import of_folder
 from dealroom_harness.types import (
     AgentConfig,
     AgentResult,
@@ -262,63 +265,60 @@ def parse_response(text: str) -> ParsedResponse:
 # ---------- Dealroom Tool Wiring ----------
 
 
-def _resolve_workbook_path(workbook: str, documents_dir: Optional[Path]) -> str:
-    raw = Path(workbook).expanduser()
+def _resolve_workbook_path(workbook: str | int, documents_dir: Optional[Path]) -> str:
+    """The path of a workbook, given by its file number, path or name."""
+    base = Path(documents_dir).resolve() if documents_dir is not None else None
+    numbers = of_folder(base) if base is not None else None
+    if numbers is not None:
+        workbook = numbers.name(workbook)
+    raw = Path(str(workbook)).expanduser()
     if raw.is_file():
         return str(raw.resolve())
-    if documents_dir is not None:
-        base = Path(documents_dir).resolve()
-        candidate = base / workbook
+    if base is not None and numbers is not None:
+        candidate = base / raw
         if candidate.is_file():
             return str(candidate.resolve())
-        target_name = Path(workbook).name.lower()
-        for match in base.rglob("*.xlsx"):
-            if match.name.lower() == target_name:
-                return str(match.resolve())
-        available = sorted(
-            str(p.relative_to(base))
-            for p in base.rglob("*.xlsx")
-            if not p.name.startswith(("~$", "."))
-        )[:15]
+        for n in numbers.named(raw.name):
+            return str(base / numbers.paths[n])
+        books = {p: p.rsplit("/", 1)[-1].lower() for p in numbers.paths if p.lower().endswith(".xlsx") and not p.rsplit("/", 1)[-1].startswith("~$")}
+        near = sorted(books) if len(books) <= 15 else sorted(books, key=lambda p: -difflib.SequenceMatcher(None, raw.name.lower(), books[p]).ratio())[:8]
         raise FileNotFoundError(
-            f"Workbook not found: {workbook}. Available .xlsx workbooks in VDR: {available}"
+            f"Workbook not found: {workbook}. {'Available .xlsx workbooks in VDR:' if len(books) <= 15 else 'Closest real workbooks:'} {[numbers.shown(p) for p in near]}. Use the number."
         )
     return str(raw)
 
 
-def _fallback_read_doc(documents_dir: Path, doc_id: str, start_line: int = 1, max_tokens: int = 1500) -> Dict[str, Any]:
-    target = (documents_dir / doc_id).resolve()
-    if not target.is_file():
-        name_low = Path(doc_id).name.lower()
-        found = next((p for p in documents_dir.rglob("*") if p.is_file() and p.name.lower() == name_low), None)
-        if found is None:
-            raise FileNotFoundError(f"Document not found: {doc_id}")
-        target = found
-    # Security: prevent escaping documents_dir
-    if not str(target).startswith(str(documents_dir.resolve())):
-        raise PermissionError("Path outside documents_dir is forbidden.")
-    ext = target.suffix.lower()
-    if ext == ".docx":
-        from tools.bm25_docs import extract_docx_lines
+def _with_numbers(result: Any, documents_dir: Optional[Path]) -> Any:
+    """Puts the file number in front of every document or workbook in a tool result."""
+    if documents_dir is None:
+        return result
+    root, numbers = Path(documents_dir).resolve(), of_folder(documents_dir)
 
-        lines = extract_docx_lines(target)
-    elif ext == ".pptx":
-        from tools.bm25_docs import extract_pptx_lines
+    def walk(x: Any) -> Any:
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        if not isinstance(x, dict):
+            return x
+        out = {k: walk(v) for k, v in x.items()}
+        key = next((k for k in ("doc_id", "workbook") if isinstance(out.get(k), str)), None)
+        if key is not None and "file" not in out:
+            path = out[key]
+            if path.startswith(str(root)):
+                path = out[key] = Path(path).relative_to(root).as_posix()
+            same = numbers.named(path)
+            n = numbers.number(path) if numbers.number(path) is not None else same[0] if len(same) == 1 else None
+            if n is not None:
+                out = {"file": n, **out}
+        return out
 
-        lines = extract_pptx_lines(target)
-    elif ext == ".xlsx":
-        from tools.xlsx_tools import parse_workbook
+    return walk(result)
 
-        sheets = parse_workbook(target)
-        lines = []
-        for s in sheets:
-            lines.append(f"=== Sheet: {s.name} ({s.maxr}x{s.maxc}) ===")
-            for r in range(1, s.maxr + 1):
-                vals = [s.get(r, c) for c in range(1, s.maxc + 1)]
-                if any(v is not None and v != "" for v in vals):
-                    lines.append(f"R{r}: " + " | ".join("" if v is None else str(v) for v in vals))
-    else:
-        lines = target.read_text(encoding="utf-8", errors="replace").splitlines()
+
+def _fallback_read_doc(documents_dir: Path, doc_id: str | int, start_line: int = 1, max_tokens: int = 1500) -> Dict[str, Any]:
+    from dealroom_harness.agent.proof import file_lines, resolve_file
+
+    target = resolve_file(doc_id, documents_dir)[0]
+    lines = file_lines(target)
 
     total = len(lines)
     idx = max(0, int(start_line) - 1)
@@ -352,22 +352,21 @@ def build_dealroom_tools(
     """Build the full suite of read-only VDR investigation + Findings Register tools."""
     docs_dir = Path(config.documents_dir).resolve() if config.documents_dir is not None else None
     lazy_index_holder: Dict[str, Any] = {"index": room_index}
+    index_lock = threading.Lock()
 
     def _get_room_index() -> Any:
-        if lazy_index_holder["index"] is not None:
-            return lazy_index_holder["index"]
-        if docs_dir is None:
-            return None
-        try:
-            from dealroom_harness.data import load_documents
-            from dealroom_harness.pipelines.room_index import build_room_index
+        """The BM25 index over all files. A room of the benchmark has a stored one; any other folder gets one in memory. An error is not hidden."""
+        with index_lock:
+            if lazy_index_holder["index"] is None:
+                if docs_dir is None:
+                    raise RuntimeError("documents_dir is not configured for search_room.")
+                from dealroom_harness.data import load_vdr_corpus
+                from dealroom_harness.pipelines.room_index import build_or_open_vdr_index, build_room_index
+                from tools.xlsx_tools import DEFAULT_ROOT
 
-            docs = load_documents(docs_dir)
-            idx = build_room_index(docs)
-            lazy_index_holder["index"] = idx
-            return idx
-        except Exception:
-            return None
+                stored = DEFAULT_ROOT in docs_dir.parents
+                lazy_index_holder["index"] = build_or_open_vdr_index(docs_dir) if stored else build_room_index(load_vdr_corpus(docs_dir)[0])
+            return lazy_index_holder["index"]
 
     def _tool_get_room_manifest(max_tokens: int = 2500, refresh: bool = False) -> Dict[str, Any]:
         from tools.room_manifest import get_room_manifest
@@ -390,17 +389,17 @@ def build_dealroom_tools(
     def _tool_list_sheets(workbook: str) -> Dict[str, Any]:
         from tools.xlsx_tools import list_sheets
 
-        return list_sheets(_resolve_workbook_path(workbook, docs_dir))
+        return _with_numbers(list_sheets(_resolve_workbook_path(workbook, docs_dir)), docs_dir)
 
     def _tool_search_sheets(query: str, k: int = 8) -> Dict[str, Any]:
         from tools.xlsx_tools import search_sheets
 
-        return search_sheets(query=query, k=k, root=str(docs_dir) if docs_dir else None)
+        return _with_numbers(search_sheets(query=query, k=k, root=str(docs_dir) if docs_dir else None), docs_dir)
 
     def _tool_query_sql(workbook: str, sql: str, max_rows: int = 200) -> Dict[str, Any]:
         from tools.xlsx_tools import query_sql
 
-        return query_sql(_resolve_workbook_path(workbook, docs_dir), sql=sql, max_rows=max_rows)
+        return _with_numbers(query_sql(_resolve_workbook_path(workbook, docs_dir), sql=sql, max_rows=max_rows), docs_dir)
 
     def _tool_read_range(
         workbook: str,
@@ -411,52 +410,38 @@ def build_dealroom_tools(
     ) -> Dict[str, Any]:
         from tools.xlsx_tools import read_range
 
-        return read_range(
+        got = read_range(
             _resolve_workbook_path(workbook, docs_dir),
             sheet=sheet,
             start_row=start_row,
             end_row=end_row,
             show_formulas=show_formulas,
         )
+        return _with_numbers(got, docs_dir)
 
     def _tool_formula_audit(workbook: str) -> Dict[str, Any]:
         from tools.xlsx_tools import formula_audit
 
-        return formula_audit(_resolve_workbook_path(workbook, docs_dir))
+        return _with_numbers(formula_audit(_resolve_workbook_path(workbook, docs_dir)), docs_dir)
 
-    def _tool_search_room(query: str, k: int = 8) -> Any:
-        idx = _get_room_index()
-        if idx is not None and hasattr(idx, "search"):
-            return idx.search(query, k=k)
-        if docs_dir is None:
-            raise RuntimeError("documents_dir is not configured for search_room.")
-        # Direct BM25 fallback over docx/pptx via tools.bm25_docs
-        from tools.bm25_docs import build_index
+    def _search_room(query: str, k: int = 8) -> Any:
+        from dealroom_harness.pipelines.room_index import search_room
 
-        b_idx, _ = build_index(docs_dir)
-        hits = b_idx.search(query, k=k)
-        return [
-            {
-                "doc_id": ch.doc_name,
-                "title": ch.doc_name,
-                "start_line": ch.start_line,
-                "snippet": ch.text[:600],
-                "score": round(score, 4),
-            }
-            for ch, score in hits
-        ]
+        return search_room(_get_room_index(), query, k=k)
 
-    def _tool_read_doc(doc_id: str, start_line: int = 1, max_tokens: int = 1500) -> Any:
-        idx = _get_room_index()
-        if idx is not None and hasattr(idx, "read"):
-            try:
-                return idx.read(doc_id, start_line=start_line, max_tokens=max_tokens)
-            except TypeError:
-                return idx.read(doc_id, start_line=start_line)
+    def _read_doc(doc_id: str, start_line: int = 1, max_tokens: int = 1500) -> Any:
         if docs_dir is None:
             raise RuntimeError("documents_dir is not configured for read_doc.")
         return _fallback_read_doc(docs_dir, doc_id, start_line=start_line, max_tokens=max_tokens)
 
+    def _tool_search_room(query: str, k: int = 8) -> Any:
+        return _with_numbers(_search_room(query, k), docs_dir)
+
+    def _tool_read_doc(doc_id: str | int, start_line: int = 1, max_tokens: int = 1500) -> Any:
+        name = of_folder(docs_dir).name(doc_id) if docs_dir else str(doc_id)
+        return _with_numbers(_read_doc(name, start_line, max_tokens), docs_dir)
+
+    file_ref = {"type": ["integer", "string"], "description": "File number from the manifest or a search result, for example 177"}
     tools: List[ToolSpec] = [
         ToolSpec(
             name="get_room_manifest",
@@ -491,7 +476,7 @@ def build_dealroom_tools(
             description="List sheets, dimensions, headers, formula counts, and cross-sheet links for an .xlsx workbook.",
             parameters={
                 "type": "object",
-                "properties": {"workbook": {"type": "string"}},
+                "properties": {"workbook": file_ref},
                 "required": ["workbook"],
             },
             fn=_tool_list_sheets,
@@ -517,7 +502,7 @@ def build_dealroom_tools(
             parameters={
                 "type": "object",
                 "properties": {
-                    "workbook": {"type": "string"},
+                    "workbook": file_ref,
                     "sql": {"type": "string"},
                     "max_rows": {"type": "integer"},
                 },
@@ -532,7 +517,7 @@ def build_dealroom_tools(
             parameters={
                 "type": "object",
                 "properties": {
-                    "workbook": {"type": "string"},
+                    "workbook": file_ref,
                     "sheet": {"type": "string"},
                     "start_row": {"type": "integer"},
                     "end_row": {"type": "integer"},
@@ -548,7 +533,7 @@ def build_dealroom_tools(
             description="Audit SUM() formulas vs cached values, Excel errors, and reconciliation notes in an .xlsx workbook.",
             parameters={
                 "type": "object",
-                "properties": {"workbook": {"type": "string"}},
+                "properties": {"workbook": file_ref},
                 "required": ["workbook"],
             },
             fn=_tool_formula_audit,
@@ -556,7 +541,7 @@ def build_dealroom_tools(
         ),
         ToolSpec(
             name="search_room",
-            description="Lexical BM25 search across data room documents with grounded snippets.",
+            description="Lexical BM25 search across all data room files (Word, Excel, PowerPoint, email, text) with grounded snippets.",
             parameters={
                 "type": "object",
                 "properties": {
@@ -574,7 +559,7 @@ def build_dealroom_tools(
             parameters={
                 "type": "object",
                 "properties": {
-                    "doc_id": {"type": "string"},
+                    "doc_id": file_ref,
                     "start_line": {"type": "integer"},
                     "max_tokens": {"type": "integer"},
                 },
@@ -584,7 +569,7 @@ def build_dealroom_tools(
             read_only=True,
         ),
         make_terminal_tool(config),
-        *make_memory_tools(store),
+        *make_memory_tools(store, docs_dir if config.require_quotes else None, docs_dir),
     ]
 
     if config.user is not None:
@@ -614,6 +599,14 @@ def build_dealroom_tools(
 # ---------- MemorySession Agent Loop ----------
 
 
+class _Timed(list):
+    """A transcript that notes when each event happened, for the trace page."""
+
+    def append(self, event: Dict[str, Any]) -> None:
+        event.setdefault("at", round(time.time(), 3))
+        super().append(event)
+
+
 class MemorySession:
     """Bounded confirmatory diligence agent loop with MHM-LRU compaction and strict guardrails."""
 
@@ -634,13 +627,15 @@ class MemorySession:
         )
         self.registry = ToolRegistry(active_tools)
         self.mhm = MultiHeadMemory(num_heads=4)
-        self.transcript: List[Dict[str, Any]] = []
+        self.transcript: List[Dict[str, Any]] = _Timed()
         self.tokens_used: int = 0
 
         system_parts = [
             "You are a senior M&A due-diligence attorney conducting a rigorous, source-grounded red-flag review.",
             "Verify every claim, number, date, entity, permit, and contract clause against primary documents.",
             "Never access task.json or fabricate citations.",
+            *(["Every file has a number: [177] in the manifest, \"file\": 177 in results. Give tools the number, not the name."] if tools is None and config.documents_dir is not None else []),
+            *(["Every red flag needs quotes, copied word for word from read_doc. The code looks them up and refuses the finding if one is not in the file."] if tools is None and config.documents_dir is not None and config.require_quotes else []),
             render_tools(self.registry.schemas()),
         ]
         mem_prompt = self.findings_store.load_memory_prompt()
@@ -706,6 +701,7 @@ class MemorySession:
                 aux_lm,
                 current_user_msg=message,
                 mhm=self.mhm,
+                files=of_folder(self.config.documents_dir) if self.config.documents_dir is not None else None,
             )
 
             prompt_tokens = count_message_tokens(self.messages)
@@ -741,6 +737,7 @@ class MemorySession:
 
             raw_reply = ""
             truncated = False
+            t_lm0 = time.perf_counter()
             try:
                 raw_reply = self.lm(list(self.messages))
             except Exception as exc:
@@ -758,6 +755,8 @@ class MemorySession:
                     "turn": turn,
                     "content": raw_reply,
                     "truncated": truncated,
+                    "duration_ms": round((time.perf_counter() - t_lm0) * 1000.0, 2),
+                    "cost_usd": getattr(self.lm, "last_cost_usd", None),
                     "prompt_tokens": prompt_tokens,
                     "completion_tokens": comp_tokens,
                 }

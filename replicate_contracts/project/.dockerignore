@@ -1,0 +1,27 @@
+# What never goes into the image: secrets, data, local environments and
+# anything the running app does not need. The build only sends what is left.
+
+# Secrets and personal notes
+.env*
+notes/
+.claude/
+
+# Data (contracts, saved graphs, caches): mounted at run time, never baked in
+data/
+
+# Local environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.git/
+.DS_Store
+
+# Not needed to run the app
+docs/
+tests/
+scripts/
+infra/
+k8s/
+.github/

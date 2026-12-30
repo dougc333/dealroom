@@ -1,0 +1,178 @@
+[
+ {
+  "n": 1,
+  "question": "What are the loss payment amount of all claims by claim number?"
+ },
+ {
+  "n": 2,
+  "question": "What is the average loss of each policy by policy number where loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?"
+ },
+ {
+  "n": 3,
+  "question": "Return all the policies and their policy holder by id"
+ },
+ {
+  "n": 4,
+  "question": "Return all the policies we have by policy number, effective date and expiration date?"
+ },
+ {
+  "n": 5,
+  "question": "Return agents and the policy they have sold that have had a claim and the corresponding loss reserve amount by agent id, policy number and claim number"
+ },
+ {
+  "n": 6,
+  "question": "What is the total loss of each policy by policy number where total loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?"
+ },
+ {
+  "n": 7,
+  "question": "Return all the claims by claim number that were closed in 2019"
+ },
+ {
+  "n": 8,
+  "question": "Return policy holders and the claims they have made and the correspoinding catastrophe"
+ },
+ {
+  "n": 9,
+  "question": "What are the loss payment, loss reserve, expense payment, expense reserve amount by claim number and corresponding policy number, policy holder, premium amount paid, the catastrophe it had, and the agent who sold it?"
+ },
+ {
+  "n": 10,
+  "question": "What is the total loss of each claim by claim number where total loss is the sum of loss payment, loss reserve, expense payment, expense reserve amount?"
+ },
+ {
+  "n": 11,
+  "question": "What is the total amount of premiums paid by policy number?"
+ },
+ {
+  "n": 12,
+  "question": "What is the total amount of premiums that a policy holder has paid?"
+ },
+ {
+  "n": 13,
+  "question": "What are the loss reserve amount of all claims by claim number?"
+ },
+ {
+  "n": 14,
+  "question": "Return agents and the policy they have sold that have had a claim and the corresponding expense payment amount by agent id, policy number and claim number"
+ },
+ {
+  "n": 15,
+  "question": "What is the loss ratio, number of claims, total loss by policy number and premium where total loss is the sum of loss payment, loss reserve, expense payment, expense reserve amount and loss ratio is total loss divided by premium?"
+ },
+ {
+  "n": 16,
+  "question": "What is the total loss of each policy that an agent has sold by agent id where total loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?"
+ },
+ {
+  "n": 17,
+  "question": "What are the expense payment amount of all claims by claim number?"
+ },
+ {
+  "n": 18,
+  "question": "Return all the claims we have by claim number, open date and close date?"
+ },
+ {
+  "n": 19,
+  "question": "What is the premium amount of all policies by policy number?"
+ },
+ {
+  "n": 20,
+  "question": "What are the loss payment, loss reserve, expense payment, expense reserve amount by claim number and corresponding policy number, policy holder and premium amount paid?"
+ },
+ {
+  "n": 21,
+  "question": "What are the total loss, which is the sum of loss payment, loss reserve, expense payment, expense reserve amount by catastrophe and policy number?"
+ },
+ {
+  "n": 22,
+  "question": "What is the premium amount of all policies by policy number, coverage effective date and coverage expiration date"
+ },
+ {
+  "n": 23,
+  "question": "What are all the premiums that have been paid by policy holders?"
+ },
+ {
+  "n": 24,
+  "question": "How many claims do we have?"
+ },
+ {
+  "n": 25,
+  "question": "What are the total loss, which is the sum of loss payment, loss reserve, expense payment, expense reserve amount by claim number, catastrophe and corresponding policy number?"
+ },
+ {
+  "n": 26,
+  "question": "What are all our policies that have a claim associated to them by policy and claim number?"
+ },
+ {
+  "n": 27,
+  "question": "What are the total loss, which is the sum of loss payment, loss reserve, expense payment, expense reserve amount by claim number and corresponding policy number, policy holder and premium amount paid?"
+ },
+ {
+  "n": 28,
+  "question": "Return agents and the policy they have sold that have had a claim and the corresponding catastrophe it had."
+ },
+ {
+  "n": 29,
+  "question": "What is the total amount of premiums that a policy holder has paid by policy number?"
+ },
+ {
+  "n": 30,
+  "question": "What is the average loss of each policy by policy number and number of claims where loss is the sum of loss payment, loss reserve, expense payment, expense reserve amounts?"
+ },
+ {
+  "n": 31,
+  "question": "What is the average time to settle a claim by policy number?"
+ },
+ {
+  "n": 32,
+  "question": "How many policies have agents sold by agent id?"
+ },
+ {
+  "n": 33,
+  "question": "How many claims have been placed by policy number?"
+ },
+ {
+  "n": 34,
+  "question": "Return all the policies and the agents that sold them by policy number and agent id"
+ },
+ {
+  "n": 35,
+  "question": "What is the average policy size which is the the total amount of premium divided by the number of policies?"
+ },
+ {
+  "n": 36,
+  "question": "What is the total loss amounts, which is the sum of loss payment, loss reserve amount by claim number?"
+ },
+ {
+  "n": 37,
+  "question": "What are the loss payment, loss reserve, expense payment, expense reserve amount by claim number and corresponding policy number, policy holder, premium amount paid and the agent who sold it?"
+ },
+ {
+  "n": 38,
+  "question": "Return agents and the policies they have sold that have had a claim and the corresponding loss payment amount by agent id, policy number and claim number"
+ },
+ {
+  "n": 39,
+  "question": "What is the loss ratio of each policy and agent who sold it by policy number and agent id?"
+ },
+ {
+  "n": 40,
+  "question": "How many policies does each policy holder have by policy holder id?"
+ },
+ {
+  "n": 41,
+  "question": "How many policies do we have?"
+ },
+ {
+  "n": 42,
+  "question": "What are the loss payment, loss reserve, expense payment, expense reserve amount by claim number?"
+ },
+ {
+  "n": 43,
+  "question": "Return agents and the policy they have sold that have had a claim and the corresponding expense reserve amount by agent id, policy number and claim number"
+ },
+ {
+  "n": 44,
+  "question": "What are the expense reserve amount of all claims by claim number?"
+ }
+]

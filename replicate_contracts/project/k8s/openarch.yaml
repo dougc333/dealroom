@@ -1,0 +1,71 @@
+# OpenArch: stores the contracts and their chunks, and searches them.
+# It needs MongoDB (as a replica set) and OpenSearch; until they answer it
+# fails and Kubernetes restarts it. The uploaded files (PDFs, embeddings
+# Parquet) are kept on a volume, as in infra/docker-compose.yml.
+apiVersion: v1
+kind: Service
+metadata:
+  name: openarch-app
+spec:
+  selector:
+    app: openarch
+  ports:
+    - port: 8080
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: openarch-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openarch
+spec:
+  replicas: 1
+  # One pod at a time on the volume: the old one stops before a new one starts.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: openarch
+  template:
+    metadata:
+      labels:
+        app: openarch
+    spec:
+      # The image runs as openarch-user (group 1000); the volume is made
+      # writable for that group.
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: openarch
+          image: ghcr.io/hyland/openarch-app-jvm:latest
+          env:
+            - name: OPENSEARCH_ADDRESSLIST
+              value: "http://opensearch:9200"
+            - name: NUXEO_MONGODB_SERVER
+              value: "mongo:27017"
+            - name: NUXEO_MONGODB_DBNAME
+              value: openarch
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /deployments/nxserver/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: openarch-data

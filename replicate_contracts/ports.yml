@@ -1,0 +1,10 @@
+# Other ports than the author's, so other programs on this computer aren't in the way. MongoDB and OpenSearch need none.
+services:
+  openarch-app:
+    ports: !override ["127.0.0.1:18080:8080"]
+  mongodb:
+    ports: !reset []
+  opensearch:
+    ports: !reset []
+  neo4j:
+    ports: !override ["127.0.0.1:17474:7474", "127.0.0.1:17687:7687"]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dealroom sites</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#181817);--card:light-dark(#fff,#232322);--ink:light-dark(#1d1d1b,#eeede8);--mute:light-dark(#62625d,#a5a49d);--line:light-dark(#dddcd6,#3a3936);--ok:light-dark(#17713f,#63c58f);--warn:light-dark(#935800,#e6ad4a);--link:light-dark(#2457a8,#8db3f3)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:32px 20px 48px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:26px;margin:0}h2{font-size:17px;margin:32px 0 10px}p{margin:0}.mute{color:var(--mute)}a{color:var(--link)}
+.site{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.top{display:flex;gap:12px;align-items:baseline;justify-content:space-between}.name{font-weight:600}
+.state{white-space:nowrap;font-size:14px;color:var(--mute)}.state.up{color:var(--ok)}.state.warn{color:var(--warn)}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:15px}.note{color:var(--warn);font-size:14px;margin-top:6px}
+.cmd{display:flex;gap:8px;align-items:flex-start;margin-top:10px}code{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}button:hover{border-color:var(--link)}button:disabled{opacity:.6;cursor:default}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
+</style></head><body>
+<h1>Dealroom sites</h1><p>Search, review and grading for Harvey’s 12 deal rooms.</p><p class="mute" id="sum" role="status">Checking…</p><p style="margin-top:12px"><button id="all" hidden>Start all</button></p><main id="list"></main>
+<h2>Stopping a site</h2><p class="mute">This page doesn't stop sites. If you started one in Terminal, press Ctrl+C there. Otherwise run this with the site's port:</p>
+<div class="cmd"><code id="stop">kill $(lsof -ti tcp:PORT -sTCP:LISTEN)</code></div>
+<script>
+let sites=[], now={}, busy={}, said={};
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+function command(s){
+  const copy=el('button',{textContent:'Copy',onclick:async()=>{try{await navigator.clipboard.writeText(s.start);copy.textContent='Copied'}catch{copy.textContent='Select and copy'}setTimeout(()=>copy.textContent='Copy',1500)}});
+  copy.setAttribute('aria-label','Copy start command for '+s.name);
+  const row=el('div',{className:'cmd'},el('code',{textContent:s.start}),copy);
+  if(now[s.id]==='down'&&s.button!==false){const b=el('button',{textContent:busy[s.id]?'Starting…':'Start',disabled:!!busy[s.id],onclick:()=>start(s)});b.setAttribute('aria-label','Start '+s.name);row.append(b)}
+  return row}
+function card(s){
+  const st=now[s.id], missing=(s.needs||[]).filter(n=>now[n]!=='up').map(n=>sites.find(x=>x.id===n));
+  let text='Not running',cls='';
+  if(st==='up'&&missing.length){text='▲ Running, but without data';cls='warn'}else if(st==='up'){text='● Running';cls='up'}else if(st==='broken'){text='▲ Not answering';cls='warn'}else text='○ Not running';
+  const c=el('div',{className:'site'},el('div',{className:'top'},el('span',{className:'name',textContent:s.name}),el('span',{className:'state '+cls,textContent:text})),el('p',{className:'mute',textContent:s.about}));
+  if(s.url&&st==='up'){const l=el('div',{className:'links'});for(const [n,u] of [[s.url.replace('http://',''),s.url],...Object.entries(s.links||{})])l.append(el('a',{href:u,target:'_blank',rel:'noopener',textContent:n}));c.append(l)}
+  if(missing.length)c.append(el('p',{className:'note',textContent:'It also needs '+missing.map(m=>`${m.name} (${m.port})`).join(', ')+', which isn\'t working now.'}));
+  if(s.note&&st!=='up')c.append(el('p',{className:'note',textContent:s.note}));
+  if(said[s.id])c.append(el('p',{className:'note',textContent:said[s.id]}));
+  if(st==='up'){const d=el('details',{open:!!openIds[s.id],ontoggle:e=>openIds[s.id]=e.target.open},el('summary',{textContent:'Start command'}),command(s));c.append(d)}else c.append(command(s));
+  c.append(el('p',{className:'mute',style:'font-size:13px;margin-top:8px',textContent:'Folder: '+s.folder}));return c}
+const openIds={};let last='';
+function draw(force){
+  const key=JSON.stringify([now,busy,said]);if(key===last&&!force)return;last=key;
+  const list=document.getElementById('list');list.replaceChildren();
+  for(const g of [...new Set(sites.map(s=>s.group))]){list.append(el('h2',{textContent:g}));sites.filter(s=>s.group===g).forEach(s=>list.append(card(s)))}
+  document.getElementById('sum').textContent=`${sites.filter(s=>now[s.id]==='up').length} of ${sites.length} are running. Checked every 5 seconds.`;
+  const off=sites.filter(s=>s.all!==false&&s.button!==false&&now[s.id]==='down'&&!busy[s.id]),b=document.getElementById('all');b.hidden=!off.length;b.textContent=off.length===1?'Start '+off[0].name:`Start all ${off.length} that aren’t running`;b.onclick=()=>off.forEach(start)}
+async function check(){
+  try{now=await (await fetch('/status')).json();for(const s of sites)if(now[s.id]==='up'){delete busy[s.id];delete said[s.id]}else if(busy[s.id]&&Date.now()-busy[s.id]>45000){delete busy[s.id];said[s.id]=`It did not start. See start_page/logs/${s.id}.log.`}draw()}
+  catch{document.getElementById('sum').textContent='The start page\'s own server has stopped, so the signs below may be old.';last=''}}
+async function start(s){delete said[s.id];busy[s.id]=Date.now();draw();
+  try{const r=await fetch('/start/'+s.id,{method:'POST'});if(!r.ok){said[s.id]=(await r.json()).error;delete busy[s.id]}}catch{said[s.id]='The start page\'s server did not answer.';delete busy[s.id]}
+  draw();setTimeout(check,1500)}
+(async()=>{sites=await (await fetch('/sites')).json();await check();setInterval(check,5000);})();
+</script></body></html>

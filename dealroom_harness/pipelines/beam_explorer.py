@@ -15,7 +15,7 @@ Pure Python 3.9+ stdlib. Zero rubric/criteria leakage.
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 import json
 import math
 import os
@@ -24,7 +24,7 @@ import re
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from dealroom_harness.llm import BudgetExceeded, ScriptedLM
-from dealroom_harness.pipelines.cross_doc_qa import verify_cross_doc
+from dealroom_harness.pipelines.beamsearch_qa import answer_beamsearch_qa
 from dealroom_harness.types import (
     DealBaselineCard,
     DocRecord,
@@ -33,6 +33,7 @@ from dealroom_harness.types import (
     LMCallable,
     Message,
     SearchResult,
+    ToolSpec,
     TriageCard,
 )
 
@@ -57,6 +58,7 @@ class BeamConfig:
     diversity_penalty: float = 0.25
     dedup_jaccard: float = 0.60
     max_workers: Optional[int] = None
+    search_first: bool = True  # beamsearch_qa: retrieve evidence before the first model call
 
     @classmethod
     def from_env(cls, **overrides: Any) -> "BeamConfig":
@@ -73,6 +75,7 @@ class BeamConfig:
             beam_width=_env_int("DEALROOM_BEAM_WIDTH", cls.beam_width),
             max_depth=_env_int("DEALROOM_BEAM_DEPTH", cls.max_depth),
             branch_factor=_env_int("DEALROOM_BEAM_BRANCH", cls.branch_factor),
+            search_first=os.environ.get("DEALROOM_BEAMSEARCH_SEARCH_FIRST", "1").strip().lower() not in ("0", "false", "no", "off"),
         )
         for k, v in overrides.items():
             if hasattr(cfg, k) and v is not None:
@@ -98,6 +101,10 @@ class BeamState:
     exposure_usd: Optional[float] = None
     support_docs: List[str] = field(default_factory=list)
     finding_title: str = ""
+    error: str = ""
+    query: str = ""  # search words for the first look; the question is used if empty
+    doc_id: str = ""  # file and line that produced this lead, if any
+    start_line: int = 1
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -115,6 +122,7 @@ class BeamState:
             "exposure_usd": self.exposure_usd,
             "support_docs": list(self.support_docs),
             "finding_title": self.finding_title,
+            "error": self.error,
         }
 
 
@@ -127,6 +135,11 @@ class BeamResult:
     depths_completed: int
     beams_evaluated: int
     budget_stopped: bool = False
+    contexts: List[Dict[str, Any]] = field(default_factory=list)  # what each beam's last model call was sent
+
+    @property
+    def lost_to_errors(self) -> int:
+        return sum(1 for depth in self.frontier_history for b in depth if b.get("error"))
 
     def to_dict(self) -> Dict[str, Any]:
         confirmed = sum(1 for f in self.findings if f.status == "confirmed_red_flag")
@@ -135,10 +148,12 @@ class BeamResult:
             "depths_completed": self.depths_completed,
             "beams_evaluated": self.beams_evaluated,
             "budget_stopped": self.budget_stopped,
+            "lost_to_errors": self.lost_to_errors,
             "findings_count": len(self.findings),
             "confirmed_red_flags": confirmed,
             "cleared_non_issues": cleared,
             "frontier_history": self.frontier_history,
+            "findings": [asdict(f) for f in self.findings],
         }
 
 
@@ -216,7 +231,7 @@ def prune_diverse_beams(
         best_idx = 0
         best_eff = -float("inf")
         for i, cand in enumerate(remaining):
-            f_key = (cand.folder or "root").lower()
+            f_key = (cand.folder or cand.risk_category or "root").lower()
             c_key = (cand.risk_category or "Other").lower()
             penalty = diversity_penalty * (folder_counts.get(f_key, 0) + 0.5 * cat_counts.get(c_key, 0))
             eff = cand.cumulative_score - penalty
@@ -225,7 +240,7 @@ def prune_diverse_beams(
                 best_idx = i
         chosen = remaining.pop(best_idx)
         selected.append(chosen)
-        f_key = (chosen.folder or "root").lower()
+        f_key = (chosen.folder or chosen.risk_category or "root").lower()
         c_key = (chosen.risk_category or "Other").lower()
         folder_counts[f_key] = folder_counts.get(f_key, 0) + 1
         cat_counts[c_key] = cat_counts.get(c_key, 0) + 1
@@ -246,6 +261,7 @@ class BeamExplorer:
         triage_cards: Sequence[TriageCard] = (),
         config: Optional[BeamConfig] = None,
         baseline_context: str = "",
+        seed_queries: Sequence[str] = (),
     ) -> None:
         self.baseline = baseline
         self.docs_by_id = docs_by_id
@@ -255,9 +271,11 @@ class BeamExplorer:
         self.triage_cards = list(triage_cards)
         self.config = config or BeamConfig.from_env()
         self.baseline_context = baseline_context
+        self.seed_queries = [q.strip() for q in seed_queries if q and q.strip()]
 
         self._next_id = 0
         self.findings: List[FindingRecord] = []
+        self.contexts: List[Dict[str, Any]] = []
         self._seen_title_tokens: List[Set[str]] = []
         self._seen_questions: Set[str] = set()
 
@@ -289,8 +307,27 @@ class BeamExplorer:
             self._seen_title_tokens.append(toks)
 
     def seed_initial_beams(self) -> List[BeamState]:
-        """Create Depth-0 candidate beams from headline claims, triage cards, and BM25 probes."""
+        """Create Depth-0 candidate beams from explicit seed queries, headline claims, triage cards, and BM25 probes."""
         candidates: List[BeamState] = []
+
+        # 0. Explicit caller / tool seed queries (highest priority)
+        for sq in self.seed_queries[: self.config.beam_width]:
+            if sq.lower() in self._seen_questions:
+                continue
+            self._seen_questions.add(sq.lower())
+            candidates.append(
+                BeamState(
+                    beam_id=self._new_beam_id(0),
+                    parent_id=None,
+                    depth=0,
+                    title=sq[:100],
+                    question=sq,
+                    folder=None,
+                    risk_category="Other",
+                    prior=1.0,
+                    cumulative_score=1.0,
+                )
+            )
 
         # 1. Headline management claims from DealBaselineCard
         for claim in (self.baseline.headline_claims or [])[: min(4, self.config.beam_width)]:
@@ -308,6 +345,7 @@ class BeamExplorer:
                     depth=0,
                     title=claim[:100],
                     question=q,
+                    query=claim,
                     folder=None,
                     risk_category="Financial/Valuation",
                     prior=0.90,
@@ -359,6 +397,8 @@ class BeamExplorer:
                     risk_category=card.risk_category or "Other",
                     prior=pr,
                     cumulative_score=pr,
+                    query=detail,
+                    doc_id=card.doc_id,
                 )
             )
 
@@ -412,25 +452,49 @@ class BeamExplorer:
                 ],
             }
             top_folders = sorted({_top_folder(did) for did in self.docs_by_id})
-            probed_folders = [f for f in top_folders if f != "root"] or ["root"]
+            non_root_folders = [f for f in top_folders if f != "root"]
 
-            for fld in probed_folders:
-                fld_low = fld.lower()
-                angles: List[Tuple[str, str, float]] = []
-                for key, key_angles in folder_query_angles.items():
-                    if key in fld_low:
-                        angles = key_angles
-                        break
-                if not angles:
-                    angles = [("discrepancy overstatement violation change of control unaccrued liability", "Other", 0.62)]
+            if non_root_folders:
+                probe_specs: List[Tuple[str, Optional[str], List[Tuple[str, str, float]]]] = []
+                for fld in non_root_folders:
+                    fld_low = fld.lower()
+                    angles: List[Tuple[str, str, float]] = []
+                    for key, key_angles in folder_query_angles.items():
+                        if key in fld_low:
+                            angles = key_angles
+                            break
+                    if not angles:
+                        angles = [("discrepancy overstatement violation change of control unaccrued liability", "Other", 0.62)]
+                    probe_specs.append((fld, fld, angles))
+            else:
+                # Flat single-folder VDR (e.g., Project Ridgeline): infer active domains from filenames
+                joined_names = " ".join(self.docs_by_id.keys()).lower()
+                flat_domain_map: List[Tuple[str, str, List[Tuple[str, str, float]]]] = [
+                    ("Financial/QoE", r"qoe|financ|ebitda|credit|debt", folder_query_angles["financ"]),
+                    ("Environmental/Permits", r"environ|permit|esa|phase-ii", [
+                        ("permit untransferred pending transfer hazardous waste phase II remediation accrual", "Environmental/Regulatory", 0.92),
+                    ]),
+                    ("Commercial/Contracts", r"customer|contract|vendor|supplier", folder_query_angles["commerc"]),
+                    ("Litigation/Regulatory", r"litig|regulat|dispute|violation", [
+                        ("notice of violation penalty litigation settlement accrual reserve", "Litigation", 0.90),
+                    ]),
+                    ("Insurance", r"insur|pll|policy", folder_query_angles["insur"]),
+                    ("Employment/Benefits", r"employ|benefit|labor", folder_query_angles["employ"]),
+                    ("Corporate/Structure", r"org-chart|equity|lease|loi|cim", folder_query_angles["transact"]),
+                ]
+                probe_specs = [
+                    (label, None, angs)
+                    for label, pat, angs in flat_domain_map
+                    if re.search(pat, joined_names)
+                ] or [("root", None, [("discrepancy overstatement violation change of control unaccrued liability", "Other", 0.62)])]
 
+            for fld_label, fld_filter, angles in probe_specs:
                 seen_doc_in_fld: Set[str] = set()
                 for q_terms, cat, prior in angles:
                     try:
-                        hits = self.search_fn(q_terms, k=6, folder=None if fld == "root" else fld)
+                        hits = self.search_fn(q_terms, k=6, folder=fld_filter)
                     except TypeError:
                         hits = self.search_fn(q_terms, k=6)
-                    # Boost .xlsx schedules in Financial/Accounting folders so numeric bridges are not drowned out by prose memos
                     if cat == "Financial/Valuation":
                         hits = sorted(
                             hits,
@@ -442,7 +506,7 @@ class BeamExplorer:
                             continue
                         seen_doc_in_fld.add(h["doc_id"])
                         q = (
-                            f"Audit {h['doc_id']} (around line {h['start_line']}) in folder '{fld}' "
+                            f"Audit {h['doc_id']} (around line {h['start_line']}) in '{fld_label}' "
                             f"regarding {q_terms}. Quantify exact dollar discrepancies, unaccrued "
                             f"liabilities, overstatements, or contractual triggers, and cross-check "
                             f"against governing deal agreements and trial balances."
@@ -455,12 +519,15 @@ class BeamExplorer:
                                 beam_id=self._new_beam_id(0),
                                 parent_id=None,
                                 depth=0,
-                                title=f"{fld}: {h['doc_id'].rsplit('/', 1)[-1]}"[:100],
+                                title=f"{fld_label}: {h['doc_id'].rsplit('/', 1)[-1]}"[:100],
                                 question=q,
-                                folder=None if fld == "root" else fld,
+                                folder=fld_filter,
                                 risk_category=cat,
                                 prior=prior,
                                 cumulative_score=prior,
+                                query=q_terms,
+                                doc_id=h["doc_id"],
+                                start_line=int(h["start_line"]),
                             )
                         )
                         added_for_angle += 1
@@ -475,16 +542,19 @@ class BeamExplorer:
 
     def _evaluate_one(self, beam: BeamState) -> Tuple[BeamState, Optional[FindingRecord], bool]:
         budget_hit = False
+        context: Dict[str, Any] = {"beam_id": beam.beam_id, "question": beam.question, "messages": []}
+        self.contexts.append(context)
 
         def _guarded_lm(msgs: List[Message]) -> str:
             nonlocal budget_hit
+            context["messages"] = [dict(m) for m in msgs]
             try:
                 return self.lm(msgs)
             except BudgetExceeded:
                 budget_hit = True
                 raise
 
-        finding = verify_cross_doc(
+        finding = answer_beamsearch_qa(
             beam.question,
             self.search_fn,
             self.read_fn,
@@ -492,6 +562,10 @@ class BeamExplorer:
             _guarded_lm,
             hop_budget=self.config.hop_budget,
             baseline_context=self.baseline_context,
+            query=beam.query,
+            doc_id=beam.doc_id,
+            start_line=beam.start_line,
+            search_first=self.config.search_first,
         )
         return beam, finding, budget_hit
 
@@ -535,6 +609,7 @@ class BeamExplorer:
                     risk_category=finding.category or beam.risk_category,
                     prior=0.75,
                     cumulative_score=beam.cumulative_score,
+                    query=finding.title,
                 )
             )
         return children
@@ -577,7 +652,8 @@ class BeamExplorer:
 
                 beam.step_score = step_score
                 beam.cumulative_score = round(beam.cumulative_score + step_score, 4)
-                beam.status = "duplicate" if is_dup else finding.status
+                beam.error = finding.error
+                beam.status = "error" if finding.error else ("duplicate" if is_dup else finding.status)
                 beam.exposure_usd = finding.exposure_usd
                 beam.support_docs = list(finding.support_docs)
                 beam.finding_title = finding.title
@@ -616,6 +692,7 @@ class BeamExplorer:
             depths_completed=depths_completed,
             beams_evaluated=beams_evaluated,
             budget_stopped=budget_stopped,
+            contexts=list(self.contexts),
         )
 
 
@@ -629,6 +706,7 @@ def run_beam_exploration(
     triage_cards: Sequence[TriageCard] = (),
     config: Optional[BeamConfig] = None,
     baseline_context: str = "",
+    seed_queries: Sequence[str] = (),
 ) -> BeamResult:
     """Convenience entry point to run Diverse Beam Search over a VDR."""
     explorer = BeamExplorer(
@@ -640,6 +718,7 @@ def run_beam_exploration(
         triage_cards=triage_cards,
         config=config,
         baseline_context=baseline_context,
+        seed_queries=seed_queries,
     )
     return explorer.run()
 
@@ -649,3 +728,84 @@ def export_beam_trace(result: BeamResult, output_path: Path) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result.to_dict(), indent=2), encoding="utf-8")
     return output_path
+
+
+def make_beam_search_tool(
+    baseline: DealBaselineCard,
+    docs_by_id: Dict[str, DocRecord],
+    search_fn: SearchFn,
+    read_fn: ReadFn,
+    lm: LMCallable,
+    *,
+    triage_cards: Sequence[TriageCard] = (),
+    config: Optional[BeamConfig] = None,
+    baseline_context: str = "",
+) -> ToolSpec:
+    """Wrap Diverse Beam Search as a standalone read-only `ToolSpec` (`beam_search`)."""
+    base_cfg = config or BeamConfig.from_env()
+
+    def _fn(
+        seed_query: Optional[str] = None,
+        beam_width: Optional[int] = None,
+        max_depth: Optional[int] = None,
+        branch_factor: Optional[int] = None,
+        hop_budget: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        run_cfg = BeamConfig(
+            beam_width=beam_width if beam_width is not None else base_cfg.beam_width,
+            max_depth=max_depth if max_depth is not None else base_cfg.max_depth,
+            branch_factor=branch_factor if branch_factor is not None else base_cfg.branch_factor,
+            hop_budget=hop_budget if hop_budget is not None else base_cfg.hop_budget,
+            max_findings=base_cfg.max_findings,
+            diversity_penalty=base_cfg.diversity_penalty,
+            dedup_jaccard=base_cfg.dedup_jaccard,
+            max_workers=base_cfg.max_workers,
+        )
+        seeds = [seed_query] if (seed_query and seed_query.strip()) else []
+        res = run_beam_exploration(
+            baseline,
+            docs_by_id,
+            search_fn,
+            read_fn,
+            lm,
+            triage_cards=triage_cards,
+            config=run_cfg,
+            baseline_context=baseline_context,
+            seed_queries=seeds,
+        )
+        return res.to_dict()
+
+    return ToolSpec(
+        name="beam_search",
+        description=(
+            "Run Diverse Beam Search multi-hop evidence exploration across VDR folders/domains, "
+            "pruning duplicate categories and expanding confirmed red flags into deeper reserve/insurance checks."
+        ),
+        parameters={
+            "type": "object",
+            "properties": {
+                "seed_query": {
+                    "type": "string",
+                    "description": "Optional initial cross-document hypothesis or discrepancy question to seed Depth 0.",
+                },
+                "beam_width": {
+                    "type": "integer",
+                    "description": "Number of diverse beams to retain per depth (default 10).",
+                },
+                "max_depth": {
+                    "type": "integer",
+                    "description": "Maximum beam expansion depth (default 3).",
+                },
+                "branch_factor": {
+                    "type": "integer",
+                    "description": "Follow-up hypotheses spawned per confirmed finding (default 1).",
+                },
+                "hop_budget": {
+                    "type": "integer",
+                    "description": "Maximum search/read hops per beam evaluation (default 2).",
+                },
+            },
+        },
+        fn=_fn,
+        read_only=True,
+    )

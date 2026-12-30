@@ -1,0 +1,5 @@
+results/
+project/data/
+project/.env
+project/.venv/
+__pycache__/

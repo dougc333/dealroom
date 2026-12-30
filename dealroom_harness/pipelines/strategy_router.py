@@ -3,16 +3,14 @@
 Profiles a Virtual Data Room strictly from its `documents_dir` filesystem
 topology (file counts, folder entropy/skew, file-type mix, byte sizes) and
 runtime budget/concurrency — NEVER reading `task.json` or grading `criteria` —
-and recommends one of four exploration strategies:
+and recommends an exploration strategy:
 
-  - `flat_exhaustive` : doc_count <= 50 (exhaustive triage + cross_doc_qa)
-  - `beam_search`     : large VDR with broad, balanced folders / strong `.xlsx`
-                        mix and sufficient concurrency for parallel beam expansion
-  - `mcts`            : large VDR with skewed folder distribution, heavy `.eml`
-                        correspondence chains, or tight budget requiring UCB1
-                        adaptive allocation
-  - `hybrid_beam_mcts`: very large VDR (>= 3,300 docs) combining high folder
-                        breadth with high correspondence/chain complexity
+  - `flat_exhaustive`      : doc_count <= 50 (exhaustive triage + cross_doc_qa)
+  - `matter_dossier_audit` : large VDR (> 50 docs): 3-phase Deal Spine & 100%
+                             breadcrumb exhaustion -> quota-protected subfolder
+                             structural diff & canonical matter registry ->
+                             deep 6-point multi-doc & Python-math dossiers
+  - `mcts`                 : optional UCB1 tree exploration (explicit override)
 
 Pure Python 3.9+ stdlib.
 """
@@ -86,7 +84,7 @@ class CorpusProfile:
 class StrategyRecommendation:
     """Recommended solver search strategy + concrete hyperparameters and rationale."""
 
-    strategy: str  # "flat_exhaustive" | "beam_search" | "mcts" | "hybrid_beam_mcts"
+    strategy: str  # "flat_exhaustive" | "matter_dossier_audit" | "mcts"
     confidence: float
     rationale: List[str]
     recommended_params: Dict[str, Any]
@@ -207,106 +205,30 @@ def recommend_strategy(
             profile=profile,
         )
 
-    # Compute continuous affinity scores for MCTS vs. Diverse Beam Search
-    mcts_score = 0.0
-    beam_score = 0.0
-
-    # Folder skew vs. balance
-    if profile.folder_gini >= 0.38 or profile.folder_entropy_norm <= 0.80:
-        mcts_score += 2.0
-        reasons.append(
-            f"Skewed folder distribution (Gini={profile.folder_gini:.2f}, "
-            f"norm_entropy={profile.folder_entropy_norm:.2f}) favors MCTS UCB1 adaptive allocation."
-        )
-    else:
-        beam_score += 1.5
-        reasons.append(
-            f"Balanced folder spread ({profile.top_folder_count} folders, "
-            f"norm_entropy={profile.folder_entropy_norm:.2f}) favors Diverse Beam Search breadth."
-        )
-
-    # File-type mix: correspondence chains (.eml) vs. structured schedules (.xlsx)
-    if profile.eml_ratio >= 0.12:
-        mcts_score += 1.5
-        reasons.append(
-            f"High email/correspondence share ({profile.eml_ratio * 100:.1f}% .eml) indicates "
-            f"multi-hop narrative chains suited to MCTS rollouts."
-        )
-    if profile.xlsx_ratio >= 0.15:
-        beam_score += 1.5
-        reasons.append(
-            f"Strong spreadsheet/schedule share ({profile.xlsx_ratio * 100:.1f}% .xlsx) favors "
-            f"parallel Diverse Beam Search financial cross-checks."
-        )
-
-    # Budget tightness relative to flat triage cost
+    # 2. Large rooms: 3-Phase Matter Dossier Audit
     tight_budget = budget_usd is not None and budget_usd > 0 and profile.est_flat_triage_usd > (budget_usd * 0.65)
+    max_matters = 28 if tight_budget else (50 if profile.doc_count >= VERY_LARGE_DOC_LIMIT else 45)
+
+    reasons.append(
+        f"Large corpus ({profile.doc_count:,} docs across {profile.top_folder_count} folders): "
+        f"use 3-phase matter_dossier_audit (Deal Spine & 100% breadcrumb exhaustion -> "
+        f"quota-protected subfolder structural diff & canonicalization -> 6-point deep dossiers)."
+    )
     if tight_budget:
-        mcts_score += 2.5
         reasons.append(
-            f"Tight budget (${budget_usd:.2f} vs. ~${profile.est_flat_triage_usd:.2f} est. flat triage) "
-            f"favors budget-capped MCTS rollouts over broad sweeps."
+            f"Tight budget (${budget_usd:.2f} vs. ~${profile.est_flat_triage_usd:.2f} est. flat triage): "
+            f"cap Phase-3 canonical matters to top {max_matters} (preserving per-domain minimums)."
         )
 
-    # Concurrency favors parallel beam expansion
-    if concurrency >= 8:
-        beam_score += 1.0
-        reasons.append(
-            f"High concurrency ({concurrency}x) maximizes Diverse Beam Search parallel frontier throughput."
-        )
-
-    # Very large VDRs (>= 3,300 docs) with both wide breadth and high chain complexity -> Hybrid
-    if (
-        profile.doc_count >= VERY_LARGE_DOC_LIMIT
-        and profile.top_folder_count >= 10
-        and not tight_budget
-        and abs(mcts_score - beam_score) <= 1.5
-    ):
-        reasons.append(
-            f"Very large VDR ({profile.doc_count:,} docs, {profile.top_folder_count} folders) with "
-            f"mixed breadth + chain signals: use Hybrid (Beam Depth-0 seeding -> MCTS deep rollouts)."
-        )
-        return StrategyRecommendation(
-            strategy="hybrid_beam_mcts",
-            confidence=0.82,
-            rationale=reasons,
-            recommended_params={
-                "beam_width": min(14, max(8, profile.top_folder_count)),
-                "beam_depth": 1,
-                "mcts_rollouts": 48,
-                "mcts_max_depth": 3,
-                "hop_budget": 2,
-            },
-            profile=profile,
-        )
-
-    if mcts_score > beam_score:
-        conf = min(0.95, 0.65 + 0.08 * (mcts_score - beam_score))
-        return StrategyRecommendation(
-            strategy="mcts",
-            confidence=conf,
-            rationale=reasons,
-            recommended_params={
-                "mcts_rollouts": 32 if tight_budget else 48,
-                "mcts_max_depth": 3,
-                "branch_factor": 3,
-                "exploration_c": 1.414,
-                "hop_budget": 2,
-            },
-            profile=profile,
-        )
-
-    conf = min(0.95, 0.65 + 0.08 * (beam_score - mcts_score))
     return StrategyRecommendation(
-        strategy="beam_search",
-        confidence=conf,
+        strategy="matter_dossier_audit",
+        confidence=0.95,
         rationale=reasons,
         recommended_params={
-            "beam_width": min(12, max(8, profile.top_folder_count)),
-            "beam_depth": 3,
-            "branch_factor": 2,
-            "diversity_penalty": 0.25,
-            "hop_budget": 2,
+            "breadcrumb_batch_size": 4,
+            "max_canonical_matters": max_matters,
+            "min_matters_per_domain": 1,
+            "max_workers": max(1, concurrency),
         },
         profile=profile,
     )

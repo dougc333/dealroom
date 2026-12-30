@@ -1,0 +1,263 @@
+
+== 1 of 5: the author's program
+
+== 2 of 5: the contracts (106 MB)
+
+== 3 of 5: cut the contracts into parts
+  20 chunks  BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT.PDF
+
+== 4 of 5: databases
+ Image neo4j:5 Pulling 
+ Image opensearchproject/opensearch:2.19.6 Pulling 
+ 4f4fb700ef54 Pulling fs layer 0B
+ 37ea7aef79f6 Pulling fs layer 0B
+ 51c97f618b81 Pulling fs layer 0B
+ 9e918f91a846 Pulling fs layer 0B
+ e9073219c6bc Pulling fs layer 0B
+ 2d88130d9d32 Pulling fs layer 0B
+ 26782b400d9c Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ e9073219c6bc Already exists 0B
+ 26782b400d9c Already exists 0B
+ 4f4fb700ef54 Already exists 0B
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 673.2MB
+ 2d88130d9d32 Downloading 674.2MB
+ 2d88130d9d32 Downloading 675.3MB
+ 2d88130d9d32 Downloading 676.3MB
+ 2d88130d9d32 Downloading 677.4MB
+ 2d88130d9d32 Downloading 677.4MB
+ 2d88130d9d32 Downloading 680.5MB
+ 2d88130d9d32 Downloading 681.6MB
+ 2d88130d9d32 Downloading 682.6MB
+ 2d88130d9d32 Downloading 684.7MB
+ 2d88130d9d32 Downloading 685.8MB
+ 2d88130d9d32 Downloading 686.8MB
+ 2d88130d9d32 Downloading 688.9MB
+ 2d88130d9d32 Downloading 688.9MB
+ 2d88130d9d32 Downloading 691MB
+ 2d88130d9d32 Downloading 693.1MB
+ 2d88130d9d32 Downloading 694.2MB
+ 2d88130d9d32 Downloading 695.2MB
+ 2d88130d9d32 Downloading 695.2MB
+ Image neo4j:5 Pulled 
+ 2d88130d9d32 Downloading 696.3MB
+ 2d88130d9d32 Downloading 698.4MB
+ 2d88130d9d32 Downloading 699.4MB
+ 2d88130d9d32 Downloading 701.5MB
+ 2d88130d9d32 Downloading 702.5MB
+ 2d88130d9d32 Downloading 702.5MB
+ 2d88130d9d32 Downloading 702.5MB
+ 2d88130d9d32 Downloading 705.7MB
+ 2d88130d9d32 Downloading 706.7MB
+ 2d88130d9d32 Downloading 706.7MB
+ 2d88130d9d32 Downloading 708.8MB
+ 2d88130d9d32 Downloading 708.8MB
+ 2d88130d9d32 Downloading 709.9MB
+ 2d88130d9d32 Downloading 713MB
+ 2d88130d9d32 Downloading 713MB
+ 2d88130d9d32 Downloading 713MB
+ 2d88130d9d32 Downloading 715.1MB
+ 2d88130d9d32 Downloading 716.2MB
+ 2d88130d9d32 Downloading 717.2MB
+ 2d88130d9d32 Downloading 717.2MB
+ 2d88130d9d32 Downloading 717.2MB
+ 2d88130d9d32 Downloading 717.2MB
+ 2d88130d9d32 Downloading 719.3MB
+ 2d88130d9d32 Downloading 719.3MB
+ 2d88130d9d32 Downloading 720.4MB
+ 2d88130d9d32 Downloading 720.4MB
+ 2d88130d9d32 Downloading 720.4MB
+ 2d88130d9d32 Downloading 722.5MB
+ 2d88130d9d32 Downloading 723.5MB
+ 2d88130d9d32 Downloading 724.6MB
+ 2d88130d9d32 Downloading 726.7MB
+ 2d88130d9d32 Downloading 726.7MB
+ 2d88130d9d32 Downloading 728.8MB
+ 2d88130d9d32 Downloading 730.9MB
+ 2d88130d9d32 Downloading 731.9MB
+ 2d88130d9d32 Downloading 734MB
+ 2d88130d9d32 Downloading 734.5MB
+ 2d88130d9d32 Downloading 735.6MB
+ 2d88130d9d32 Download complete 0B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 1B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 2B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 3B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 4B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 5B
+ 2d88130d9d32 Extracting 6B
+ 2d88130d9d32 Extracting 6B
+ 2d88130d9d32 Extracting 6B
+ 2d88130d9d32 Extracting 6B
+ 2d88130d9d32 Extracting 6B
+ e9073219c6bc Pull complete 0B
+ 26782b400d9c Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 2d88130d9d32 Pull complete 0B
+ Image opensearchproject/opensearch:2.19.6 Pulled 
+ Network contracts_default Creating 
+ Network contracts_default Created 
+ Volume contracts_neo4j-data Creating 
+ Volume contracts_neo4j-data Created 
+ Volume contracts_openarch-data Creating 
+ Volume contracts_openarch-data Created 
+ Volume contracts_mongodb-data Creating 
+ Volume contracts_mongodb-data Created 
+ Volume contracts_opensearch-data Creating 
+ Volume contracts_opensearch-data Created 
+ Container contracts-mongodb-1 Creating 
+ Container contracts-opensearch-1 Creating 
+ Container contracts-neo4j-1 Creating 
+ Container contracts-opensearch-1 Created 
+ Container contracts-mongodb-1 Created 
+ Container contracts-mongodb-init-1 Creating 
+ Container contracts-neo4j-1 Created 
+ Container contracts-mongodb-init-1 Created 
+ Container openarch-app Creating 
+ Container openarch-app Created 
+ Container contracts-opensearch-1 Starting 
+ Container contracts-neo4j-1 Starting 
+ Container contracts-mongodb-1 Starting 
+ Container contracts-opensearch-1 Started 
+ Container contracts-mongodb-1 Started 
+ Container contracts-mongodb-init-1 Starting 
+ Container contracts-neo4j-1 Started 
+ Container contracts-mongodb-init-1 Started 
+ Container contracts-opensearch-1 Waiting 
+ Container contracts-mongodb-init-1 Waiting 
+ Container contracts-mongodb-init-1 Exited 
+ Container contracts-opensearch-1 Healthy 
+ Container openarch-app Starting 
+ Container openarch-app Started 
+Waiting for the databases.. ready
+
+== 5 of 5: search index (the first time downloads the embedding model, 1.2 GB)
+  22 chunks  156.8s  ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement.pdf
+  66 chunks   14.5s  InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement.pdf
+  26 chunks    8.9s  LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement.pdf
+  45 chunks   14.9s  NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement.pdf
+  39 chunks   12.9s  PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement.pdf
+  25 chunks    8.0s  ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement.pdf
+  26 chunks    8.3s  LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1.pdf
+   4 chunks    2.7s  LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement2.pdf
+  87 chunks   25.4s  CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1.pdf
+   1 chunks    2.1s  CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement2.pdf
+   1 chunks    2.2s  CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement3.pdf
+  15 chunks    2.6s  CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4.pdf
+  32 chunks    6.9s  BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement1.pdf
+   2 chunks    2.1s  BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement2.pdf
+   7 chunks    3.4s  BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement3.pdf
+   4 chunks    2.0s  BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement4.pdf
+  12 chunks    4.3s  BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement.pdf
+   4 chunks    3.0s  SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement.PDF
+   6 chunks    3.3s  FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.pdf
+   3 chunks    2.5s  FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.pdf
+   8 chunks    3.8s  FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_POWEROF.pdf
+   4 chunks    3.3s  FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT.pdf
+  30 chunks    8.5s  LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT.PDF
+  30 chunks   11.2s  VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT.PDF
+  22 chunks    6.3s  GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT.PDF
+  21 chunks    6.6s  N2KINC_10_16_1997-EX-10.16-SPONSORSHIP AGREEMENT.PDF
+  21 chunks    6.5s  NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP AGREEMENT.PDF
+  30 chunks    9.4s  VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT.PDF
+   4 chunks    3.0s  INTELLIGENTHIGHWAYSOLUTIONS,INC_01_18_2018-EX-10.1-Strategic Alliance Agreement.PDF
+  20 chunks    6.9s  BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT.PDF
+
+30 contracts, 617 chunks, 0 failed; full-run cost about US$ 0.0057
+
+== Ready. Nothing was paid. Next: ./run.sh try
+./run.sh: line 76: syntax error near unexpected token `f'
+
+== DeepSeek reads one contract
+1/1 VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMEN: FAILED, chunk a4d5c206-2a7f-52c0-9682-76936e062823: API error: Error code: 403 - Hyperbolic says 403: error code: 1010
+
+This step cost $0.000 by our own count. 1 failed.
+Start the same command again: only what is missing is paid for.

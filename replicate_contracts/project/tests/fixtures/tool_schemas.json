@@ -1,0 +1,208 @@
+{
+  "agent": [
+    {
+      "name": "search_chunks",
+      "description": "Find contract passages by meaning and wording (hybrid search over all contracts).\n\nUse for questions about what a contract says, and when you do not yet know\nwhich contract is involved. Do not use to count or list contracts (use\nfilter_contracts) or to get every clause of a known contract (use\nget_contract_details).\n\nArgs:\n    query: The question, or the words to look for, in English.\n    k: How many passages to return, 1 to 10.\n    doc_id: Search inside one contract only: a doc_id returned by another tool.\n\nReturns the passages best first, each with text, chunk_id (cite it), doc_id\nand a rank score: higher is better, about 0.01 to 0.03, not a similarity.",
+      "schema": {
+        "description": "Find contract passages by meaning and wording (hybrid search over all contracts).\n\nUse for questions about what a contract says, and when you do not yet know\nwhich contract is involved. Do not use to count or list contracts (use\nfilter_contracts) or to get every clause of a known contract (use\nget_contract_details).\n\nArgs:\n    query: The question, or the words to look for, in English.\n    k: How many passages to return, 1 to 10.\n    doc_id: Search inside one contract only: a doc_id returned by another tool.\n\nReturns the passages best first, each with text, chunk_id (cite it), doc_id\nand a rank score: higher is better, about 0.01 to 0.03, not a similarity.",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "k": {
+            "default": 5,
+            "title": "K",
+            "type": "integer"
+          },
+          "doc_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Doc Id"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_chunks",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_graph_context",
+      "description": "Graph facts around passages found by search_chunks: their contract, who each\nclause binds or benefits, the governing law, other contracts of the same parties.\n\nUse right after search_chunks, with its chunk_ids, when the passage alone\ndoes not say who is bound or which law applies. Do not use without\nchunk_ids from search_chunks.\n\nArgs:\n    chunk_ids: 1 to 20 chunk_ids returned by search_chunks.\n    hops: 1 for the facts read from these passages only; 2 to add their\n        neighbours (contract, parties, law), read from other passages.\n\nReturns one fact per line as \"source -RELATION-> target [chunk_id]\".\nPassages with no fact are listed in chunks_without_facts.",
+      "schema": {
+        "description": "Graph facts around passages found by search_chunks: their contract, who each\nclause binds or benefits, the governing law, other contracts of the same parties.\n\nUse right after search_chunks, with its chunk_ids, when the passage alone\ndoes not say who is bound or which law applies. Do not use without\nchunk_ids from search_chunks.\n\nArgs:\n    chunk_ids: 1 to 20 chunk_ids returned by search_chunks.\n    hops: 1 for the facts read from these passages only; 2 to add their\n        neighbours (contract, parties, law), read from other passages.\n\nReturns one fact per line as \"source -RELATION-> target [chunk_id]\".\nPassages with no fact are listed in chunks_without_facts.",
+        "properties": {
+          "chunk_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Chunk Ids",
+            "type": "array"
+          },
+          "hops": {
+            "default": 2,
+            "title": "Hops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chunk_ids"
+        ],
+        "title": "get_graph_context",
+        "type": "object"
+      }
+    },
+    {
+      "name": "filter_contracts",
+      "description": "Count and list contracts by party, clause type, governing law or expiration date.\n\nUse for \"how many\" and \"which contracts\" questions across contracts: the\ncount is exact. Do not use to read a contract in full (use\nget_contract_details or search_chunks).\n\nArgs:\n    party: A company name as written in the question, e.g. \"Excite\".\n    clause_category: A CUAD clause type, e.g. \"Anti-Assignment\", \"Non-Compete\".\n    side: \"BINDS\" (the clause obliges the party) or \"BENEFITS\" (it protects\n        the party); needs party.\n    jurisdiction: Governing law, e.g. \"California\" or \"NY\".\n    expires_before: Date as YYYY-MM-DD; contracts with an unknown\n        expiration date are never returned.\n    expires_after: Date as YYYY-MM-DD; same rule.\n    limit: How many contracts to list, 1 to 50; count covers all of them.\n\nReturns count and, per contract, doc_id, title, the other parties, the law,\nthe chunk_ids where the match is found and quotes to cite (the matching\nclauses, or the sentences naming the party or the law). If nothing\nmatches a known party, hint lists its contracts.",
+      "schema": {
+        "description": "Count and list contracts by party, clause type, governing law or expiration date.\n\nUse for \"how many\" and \"which contracts\" questions across contracts: the\ncount is exact. Do not use to read a contract in full (use\nget_contract_details or search_chunks).\n\nArgs:\n    party: A company name as written in the question, e.g. \"Excite\".\n    clause_category: A CUAD clause type, e.g. \"Anti-Assignment\", \"Non-Compete\".\n    side: \"BINDS\" (the clause obliges the party) or \"BENEFITS\" (it protects\n        the party); needs party.\n    jurisdiction: Governing law, e.g. \"California\" or \"NY\".\n    expires_before: Date as YYYY-MM-DD; contracts with an unknown\n        expiration date are never returned.\n    expires_after: Date as YYYY-MM-DD; same rule.\n    limit: How many contracts to list, 1 to 50; count covers all of them.\n\nReturns count and, per contract, doc_id, title, the other parties, the law,\nthe chunk_ids where the match is found and quotes to cite (the matching\nclauses, or the sentences naming the party or the law). If nothing\nmatches a known party, hint lists its contracts.",
+        "properties": {
+          "party": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Party"
+          },
+          "clause_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clause Category"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Side"
+          },
+          "jurisdiction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Jurisdiction"
+          },
+          "expires_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expires Before"
+          },
+          "expires_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expires After"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "filter_contracts",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_contract_details",
+      "description": "Everything the graph holds about one contract: dates, term, parties and their\nroles, governing law, amendments, and every extracted clause with its quote,\nchunk_id and the parties it binds or benefits.\n\nUse when one contract is known and you need its full picture. Do not use to\nsearch for text or to compare many contracts (use filter_contracts first).\nA field the graph lacks is named in hint: read the text for it.\n\nArgs:\n    doc_id: The contract's doc_id, as returned by search_chunks or filter_contracts.",
+      "schema": {
+        "description": "Everything the graph holds about one contract: dates, term, parties and their\nroles, governing law, amendments, and every extracted clause with its quote,\nchunk_id and the parties it binds or benefits.\n\nUse when one contract is known and you need its full picture. Do not use to\nsearch for text or to compare many contracts (use filter_contracts first).\nA field the graph lacks is named in hint: read the text for it.\n\nArgs:\n    doc_id: The contract's doc_id, as returned by search_chunks or filter_contracts.",
+        "properties": {
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "title": "get_contract_details",
+        "type": "object"
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "name": "search_chunks",
+      "description": "Find contract passages by meaning and wording (hybrid search over all contracts).\n\nArgs:\n    query: The question, or the words to look for, in English.\n    k: How many passages to return, 1 to 10.\n    doc_id: Search inside one contract only: a doc_id returned by an earlier search.\n\nReturns the passages best first, each with text, chunk_id (cite it), doc_id\nand a rank score: higher is better, about 0.01 to 0.03, not a similarity.",
+      "schema": {
+        "description": "Find contract passages by meaning and wording (hybrid search over all contracts).\n\nArgs:\n    query: The question, or the words to look for, in English.\n    k: How many passages to return, 1 to 10.\n    doc_id: Search inside one contract only: a doc_id returned by an earlier search.\n\nReturns the passages best first, each with text, chunk_id (cite it), doc_id\nand a rank score: higher is better, about 0.01 to 0.03, not a similarity.",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "k": {
+            "default": 5,
+            "title": "K",
+            "type": "integer"
+          },
+          "doc_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Doc Id"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_chunks",
+        "type": "object"
+      }
+    }
+  ]
+}

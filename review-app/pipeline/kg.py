@@ -19,6 +19,21 @@ HEADING = re.compile(r"^(?:Disclosure )?(?:Schedule|Section)\s+\d+\.\d+")
 CONSENT_WORDS = re.compile(r"(?i)consent|no conflict|change[- ]of[- ]control")
 PROSE_LIST = re.compile(r"(?i)schedule\s+\d+\.\d+(?:\([a-z]\))?\s+(?:lists|sets forth|identifies)")
 
+# "Schedule 4.4(b) does not list Acme, Inc." names companies that are NOT on the list
+NOT_LISTED = re.compile(r"(?i)\b(?:(?:does|do|did) not (?:list|include|identify|set forth|contain|reference|disclose|schedule)|(?:is|are|was|were) not (?:listed|included|identified|scheduled|set forth|disclosed)|omits?|contains? no (?:row|entry|entries|listing|reference)|not listed|not referenced|not included)\b")
+
+def without_not_listed(text):
+    """The text without the sentences and lists that say what is not on a schedule."""
+    keep, skip = [], False
+    for line in text.split("\n"):
+        if skip and (HEADING.match(line.strip()) or "|" in line or not line.strip()): skip = False
+        if skip: continue
+        if NOT_LISTED.search(line):
+            if line.strip().endswith(":") or len(line.strip()) < 80: skip = True; continue      # a title or "contains no row for:", then names
+            line = " ".join(x for x in re.split(r"(?<=[.])\s+(?=[A-Z\u201c(])", line) if not NOT_LISTED.search(x))
+        keep.append(line)
+    return "\n".join(keep)
+
 def consent_text(text):
     """The parts of a deal's schedules that list required consents: headed sections (title on the same line or
     the next three), table rows under them, and prose sentences of the form 'Schedule 4.4(a) lists X'."""
@@ -30,7 +45,7 @@ def consent_text(text):
         if inside: keep.append(line)
     for sentence in re.split(r"(?<=[.;])\s+", text):
         if PROSE_LIST.search(sentence) and CONSENT_WORDS.search(sentence): keep.append(sentence)
-    return "\n".join(keep)
+    return without_not_listed("\n".join(keep))
 
 def initials(name):
     return "".join(w[0] for w in re.findall(r"[A-Z][a-z]+", name)).lower()
@@ -104,7 +119,7 @@ def build(deal, db_path=DB, schema=None, sheets_path=None):
     sheets_path = sheets_path if sheets_path is not None else sheetsmod.SHEETS_DB
     db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     docs = [{"id": i, "path": p, "type": t, "name": p.split("/")[-1].lower(), "text": zlib.decompress(b).decode().replace("*", "")}
-            for i, p, t, b in db.execute("select id, path, type, text from docs where deal=? and type in ('docx','eml') order by path", (deal,))]
+            for i, p, t, b in db.execute("select id, path, type, text from docs where deal=? and type in ('docx','eml','pptx','txt') order by path", (deal,))]
     papers = cd.transaction_papers(docs)
     paper_ids = {d["id"] for d in papers}
     # the deal's own parties: names in the opening of the merger agreement and schedules, plus anything sharing their first word
@@ -225,6 +240,8 @@ def export(g, deal):
     return {"deal": deal, "schema_version": g.schema["version"], "consent_list_found": found, "consent_requested": asked,
             "counts": {t: sum(n["type"] == t for n in g.nodes.values()) for t in g.schema["nodes"]},
             "edge_counts": dict(collections.Counter(e["rel"] for e in g.edges)),
+            # everything with a consent clause that is not on the list, also if somebody has already asked for the consent
+            "not_on_list": sorted({g.nodes[e["t"]]["label"] for e in g.edges if e["rel"] == "NEEDS_CONSENT" and not e["scheduled"]}) if found else [],
             "unscheduled_consents": sorted({g.nodes[e["t"]]["label"] for e in lost}),
             "nodes": list(g.nodes.values()), "edges": g.edges}
 

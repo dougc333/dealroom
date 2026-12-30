@@ -4,7 +4,7 @@ version: 1
 
 nodes:
   Document:
-    from: docs.db rows of type docx, eml and xlsx
+    from: docs.db rows of type docx, eml, pptx, txt and xlsx
     key: document id
     properties: {name: str, kind: str}
     kinds:                       # first match wins, tested on the file name

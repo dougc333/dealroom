@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Conflicting-Evidence Guardrail in Top-k RAG</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: 1280px 720px; margin: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: #0b1120; color: #e2e8f0;
+  }
+  .slide {
+    width: 1280px; height: 720px; padding: 30px 48px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(circle at 86% 14%, rgba(251, 191, 36, 0.12), transparent 40%),
+                radial-gradient(circle at 12% 88%, rgba(45, 212, 191, 0.10), transparent 42%),
+                #0b1120;
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #fbbf24; margin-bottom: 5px;
+  }
+  h1 { font-size: 30px; font-weight: 800; color: #f8fafc; letter-spacing: -0.02em; }
+  .sub { font-size: 14px; color: #94a3b8; margin-top: 4px; }
+
+  /* 4-stage pipeline */
+  .flow {
+    display: grid; grid-template-columns: 1fr 22px 1.15fr 22px 1.15fr 22px 1fr;
+    align-items: center; gap: 4px; margin: 12px 0;
+  }
+  .box {
+    background: #131c31; border: 1px solid #263554; border-radius: 11px;
+    padding: 11px 13px; height: 102px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .box.hard { border-color: #2dd4bf; background: linear-gradient(180deg, rgba(45,212,191,0.12), #131c31); }
+  .box.soft { border-color: #fbbf24; background: linear-gradient(180deg, rgba(251,191,36,0.10), #131c31); }
+  .step { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+  .box.hard .step { color: #2dd4bf; }
+  .box.soft .step { color: #fbbf24; }
+  .name { font-size: 14.5px; font-weight: 700; color: #f8fafc; }
+  .desc { font-size: 11.8px; color: #cbd5e1; line-height: 1.35; }
+  .arrow { text-align: center; font-size: 19px; font-weight: 700; color: #475569; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px;
+    background: rgba(15, 23, 42, 0.9); color: #7dd3fc; padding: 1px 5px; border-radius: 4px;
+  }
+
+  /* 2-col main */
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; flex: 1; min-height: 0; margin-bottom: 10px; }
+  .card {
+    background: #11192c; border: 1px solid #22304c; border-radius: 12px;
+    padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card h2 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: #94a3b8; margin-bottom: 10px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+  th {
+    text-align: left; font-size: 11.5px; font-weight: 700; color: #94a3b8;
+    padding: 7px 9px; border-bottom: 1px solid #263554;
+  }
+  td {
+    padding: 9px 9px; border-bottom: 1px solid rgba(38, 53, 84, 0.65);
+    color: #e2e8f0; vertical-align: top; line-height: 1.4;
+  }
+  tr:last-child td { border-bottom: none; }
+  b { color: #f8fafc; }
+
+  .ex { display: flex; flex-direction: column; gap: 10px; }
+  .panel { border-radius: 9px; padding: 11px 13px; font-size: 12.5px; line-height: 1.45; }
+  .panel.bad { background: rgba(248, 113, 113, 0.10); border-left: 3px solid #f87171; }
+  .panel.good { background: rgba(45, 212, 191, 0.10); border-left: 3px solid #2dd4bf; }
+  .panel .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .panel.bad .lbl { color: #fca5a5; }
+  .panel.good .lbl { color: #5eead4; }
+  .json {
+    margin-top: 6px; background: #090f1d; border: 1px solid #1e2d4a; border-radius: 6px;
+    padding: 7px 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.8px; color: #93c5fd; white-space: pre; line-height: 1.4;
+  }
+  .note { font-size: 12px; color: #94a3b8; line-height: 1.4; }
+
+  .foot {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b;
+    padding-top: 8px; border-top: 1px solid #1e293b;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div>
+    <div class="eyebrow">RAG / LLM Grounding Guardrail · Not an Agentic Guardrail</div>
+    <h1>Conflicting-Evidence Guardrail for Top-k Passages</h1>
+    <div class="sub">Stop the LLM from silently picking one number or averaging contradictions when retrieved passages disagree</div>
+  </div>
+
+  <div class="flow">
+    <div class="box">
+      <div class="step">Input · Top-k</div>
+      <div class="name">Retrieved Passages</div>
+      <div class="desc"><code>[2] CIM: $22.8M</code> vs. <code>[7] QofE: $23.8M</code> both enter context.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box hard">
+      <div class="step">Layer 1 · Hard Guardrail</div>
+      <div class="name">NLI / Numeric Pre-Check</div>
+      <div class="desc">Deterministic number/date diff or NLI contradiction classifier across pairs.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box soft">
+      <div class="step">Layer 2 · Soft LLM Guardrail</div>
+      <div class="name">Structured Output Schema</div>
+      <div class="desc">Forces <code>status: consensus | conflict | not_found</code> with per-claim citations.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box hard">
+      <div class="step">Runtime Action</div>
+      <div class="name">Surface Both Sources</div>
+      <div class="desc">Refuses single unhedged answer; flags conflict for human/auditor review.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h2>LLM / RAG Guardrail vs. Agentic Guardrail</h2>
+        <table>
+          <thead>
+            <tr><th style="width:22%"></th><th style="width:39%">LLM / RAG Guardrail (this)</th><th style="width:39%">Agentic Guardrail</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Where it sits</b></td>
+              <td>Generation / grounding layer (between <code>top-k</code> passages and answer)</td>
+              <td>Tool &amp; execution loop (between LLM action and environment)</td>
+            </tr>
+            <tr>
+              <td><b>What it blocks</b></td>
+              <td>Silent conflict resolution, ungrounded claims, hallucinated numbers</td>
+              <td>Unsafe tool calls, budget overruns, compaction filename loss</td>
+            </tr>
+            <tr>
+              <td><b>Examples here</b></td>
+              <td>Top-k contradiction check; Lean <code>NOT IN BROCHURE</code> policy check</td>
+              <td><code>UserIO.approve</code>, <code>PermissionMiddleware</code>, pinned VDR filenames</td>
+            </tr>
+            <tr>
+              <td><b>Hard vs. Soft</b></td>
+              <td><b>Soft:</b> prompt schema · <b>Hard:</b> deterministic / NLI check overrides LLM</td>
+              <td><b>Hard:</b> middleware &amp; deterministic state checks block execution</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>Why 2 layers:</b> A prompt-only LLM guardrail can still silently pick whichever passage appeared first; pairing it with a deterministic/NLI check guarantees conflicts are surfaced.</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h2>Example: Dealroom <code>ISSUE_001</code> (Adjusted EBITDA)</h2>
+        <div class="ex">
+          <div class="panel bad">
+            <div class="lbl">Without Guardrail (Silent Pick)</div>
+            “Adjusted EBITDA is <b>$22.8M</b> [2].” — silently ignores the conflicting QofE workbook figure (<b>$23.8M</b> [7]), hiding a $1.0M red flag.
+          </div>
+          <div class="panel good">
+            <div class="lbl">With 2-Layer Conflict Guardrail</div>
+            Surfaces both figures with citations and blocks single-value synthesis:
+            <div class="json">{
+  "status": "conflict",
+  "claims": [
+    {"value": "$22.8M", "source": "[2] CIM"},
+    {"value": "$23.8M", "source": "[7] QofE.xlsx"}
+  ],
+  "delta": "$1.0M unreconciled — escalate"
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Dealroom · Grounding vs. Agentic Guardrails</span>
+    <span>Layer 1 (Hard NLI/Numeric) + Layer 2 (Soft Structured LLM)</span>
+  </div>
+</div>
+</body>
+</html>

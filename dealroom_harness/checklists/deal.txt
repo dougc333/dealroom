@@ -1,0 +1,196 @@
+# Questions a buyer's lawyer or accountant asks in any acquisition of a company.
+# General deal knowledge only: no names, amounts or facts of a data room, and nothing from grading points.
+# One question per line, under its area. Edit freely.
+
+## Ownership and authority
+Who owns the shares, and do the cap table, share register and SEC filings show the same share count?
+Which options, warrants, convertible notes or unvested equity awards become shares or cash at closing?
+Which shareholders have veto, consent, preemptive or registration rights?
+Did the board and any special committee approve the transaction, and were conflicts of interest disclosed?
+Which directors or officers have a personal interest in the transaction or in a contract with the company?
+Which related party transactions exist, and were they approved and disclosed?
+Are there subsidiaries, joint ventures or minority interests with transfer restrictions or put and call rights?
+Are any entities not in good standing, or missing from the organization chart?
+Do the bylaws or certificate of incorporation contain anti-takeover provisions or supermajority votes?
+Which state or foreign law approvals do shareholders or courts have to give?
+
+## Transaction terms
+How does the merger agreement or letter of intent define net debt, working capital and transaction expenses?
+What is the purchase price, exchange ratio or premium, and how can it be adjusted?
+What are the conditions to closing and the outside date?
+What is the termination fee and when is it payable?
+What are the indemnity cap, basket, escrow, holdback and survival period?
+Which liabilities are excluded from the indemnity or from the escrow?
+Which interim operating covenants limit the company before closing, and were any breached?
+What are the success fees of financial advisors and other transaction advisors, and are they accrued?
+Is there a tail fee or a second advisor who can claim a fee?
+Which exclusivity, no-shop or matching rights apply?
+Is there a material adverse effect clause, and which events are carved out?
+What does the fairness opinion assume, and do its projections match management's forecast?
+
+## Earnings quality
+How is adjusted EBITDA or adjusted OIBDA reconciled to net income?
+Which add-backs are recurring costs rather than one-time costs?
+Which add-backs have no supporting documentation?
+Are synergies or cost savings that have not been achieved included in adjusted earnings?
+Are the same costs added back twice or shown in more than one adjustment?
+Does the trial balance agree with the reported earnings and the management bridge?
+Which costs were capitalized that should have been expensed?
+Were expenses or revenue recorded in the wrong period?
+What did the auditor propose as adjustments, and which were not booked?
+Is there a material weakness or significant deficiency in internal controls?
+Were financial statements restated, or accounting policies changed?
+What are the normalized earnings after removing unusual items?
+How do segment results reconcile to consolidated results?
+
+## Revenue and receivables
+When is revenue recognized, and does the policy match the contract terms?
+Is revenue shown gross or net when the company acts as an agent?
+Which side letters, rebates, credits or refunds reduce revenue?
+How large is deferred revenue, and what does it cost to fulfil it?
+Which receivables are overdue, disputed or uncollectible, and is the allowance large enough?
+Which customers make up the largest share of revenue, and are their contracts about to expire?
+Are subscriber, user or other operating metrics defined consistently and supported by system data?
+Do reported subscriber counts include free trials, inactive, duplicate or promotional accounts?
+What are churn, retention and average revenue per user, and how are they calculated?
+Do audience, usage or advertising delivery figures have discrepancies or makegood obligations?
+Are gift cards, prepaid balances or loyalty points recorded as liabilities?
+
+## Forecast
+Which assumptions drive the forecast, and do historical results support them?
+Does the forecast include revenue from contracts that have not been signed or renewed?
+How do actual results compare with the budget for the latest period?
+Which costs are missing from the forecast?
+Is there a downside case, and does the company still meet its covenants in it?
+
+## Debt and cash
+What is the total debt, including leases, letters of credit, guarantees and other debt-like items?
+Which debt must be repaid or offered for repurchase on a change of control?
+What prepayment premium, make-whole or breakage cost is due on repayment?
+Which financial covenants apply, and how close is the company to a breach?
+Has there been a default, waiver or amendment under a credit agreement or indenture?
+Which liens or security interests exist on the assets?
+Which off-balance sheet arrangements, guarantees or commitments exist?
+How much cash is restricted, trapped abroad or needed for operations?
+Which hedges or derivatives end at closing, and what do they cost?
+What is the normal level of working capital, and is current working capital below it?
+Is there a pension, factoring or securitization liability that counts as debt?
+
+## Reserves and contingent liabilities
+Which loss contingencies are not accrued or not disclosed?
+Is the litigation reserve lower than the settlement offers or the expert damages estimate?
+Which accruals changed close to the balance sheet date?
+Which impairments of goodwill, intangible assets, content or inventory were not recorded?
+Which purchase commitments or minimum guarantees are not on the balance sheet?
+Which contingent payments or earn-outs from earlier acquisitions are still owed?
+
+## Material contracts
+Which contracts need consent for an assignment or a change of control?
+Which contracts can the counterparty terminate on a change of control or for convenience?
+Which contracts expire or come up for renewal in the next twelve months?
+Which contracts contain exclusivity, non-compete or most favored nation clauses?
+Which contracts have minimum volumes, minimum guarantees or take-or-pay obligations?
+Which contracts are in breach, or have received a notice of default or a cure notice?
+Which contracts contain uncapped liability or unusual indemnities?
+Which contracts are missing a signature, an exhibit or an amendment?
+Has a counterparty disputed fees, claimed an audit right or withheld payment?
+Which consents or waivers have been requested, and which are still outstanding?
+Which supplier is the only source of a critical product or service?
+Which government contracts need novation or have special compliance rules?
+Which distribution, licensing or affiliation agreements are critical to revenue, and what are their renewal terms?
+
+## Litigation
+Which lawsuits, arbitrations or class actions are pending or threatened?
+What damages do the plaintiffs claim, and what does the expert report say?
+What settlement has been offered or authorized, and at what amount?
+What do outside counsel say about the likelihood of loss?
+What are the next court deadlines, hearings and trial dates?
+Is there an injunction, consent decree or judgment that limits the business?
+Did a legal hold fail, or were documents lost or deleted?
+What do audit inquiry letters to counsel leave out?
+Which claims do the insurers dispute or cover only under a reservation of rights?
+
+## Regulation and government
+Which antitrust filings and approvals does the transaction need, and what are the timing agreements?
+Which overlaps or market shares could lead to a divestiture?
+Which government investigations, subpoenas or civil investigative demands are open, and what are their deadlines?
+Which foreign investment approvals are needed?
+Which licenses or permits must be transferred, renewed or approved at closing?
+Do foreign ownership limits apply to the licenses?
+Were any notices of violation, fines or enforcement actions received?
+Is there compliance with sanctions, export controls and embargoes?
+Were there payments to officials or agents that could breach anti-corruption law?
+Which commitments were made to a regulator, and have they been kept?
+Which disclosures to regulators differ from the internal records?
+
+## Tax
+Which tax audits are open, and what adjustments do the tax authorities propose?
+Which uncertain tax positions exist, and is the reserve large enough?
+Will the change of ownership limit the use of net operating losses or tax credits?
+Is transfer pricing documented and supported?
+Are there unpaid sales, use, payroll or withholding taxes in any state or country?
+Which tax sharing, tax receivable or tax indemnity agreements exist?
+Will the transaction structure qualify for the intended tax treatment?
+Which parachute payments cause excise tax, a gross-up or a lost deduction?
+
+## Employees and benefits
+Which executives receive severance, bonuses or accelerated equity on a change of control?
+Is the trigger for payments single or double, and who can claim good reason?
+What is the total cost of the retention pool, and who pays it?
+Which key employees have no non-compete, or have announced that they will leave?
+Which collective bargaining agreements apply, and when do they expire?
+Are there union organizing efforts, strikes, grievances or labor board charges?
+Is the pension or multiemployer plan underfunded, and what is the withdrawal liability?
+Does the retirement plan comply with ERISA and the tax rules?
+Which retiree medical or deferred compensation obligations exist?
+Are workers misclassified as contractors or as exempt from overtime?
+Which harassment, discrimination or whistleblower complaints were made?
+Are layoffs planned that need notice under the WARN Act or foreign law?
+Which employees need a visa or work permit that depends on the employer?
+
+## Intellectual property
+Which patents, trademarks, copyrights and domain names does the company own, and are they registered in its name?
+Is there a gap in the chain of title for important works or technology?
+Did all employees and contractors assign their inventions and works?
+Which rights revert, expire or can be terminated by authors or licensors?
+Which third parties claim infringement?
+Which open source licenses are used in the products, and do any require release of source code?
+Which licenses from others are critical, and can they be transferred?
+What was sublicensed or used outside the licensed territory or period?
+Which royalties, residuals or participations are owed, underpaid or under audit?
+Which intellectual property is pledged, jointly owned or subject to restrictions?
+
+## Technology, privacy and security
+Which security incidents or data breaches happened, and was notice given in time?
+What did the latest penetration test or security audit find, and what is still open?
+Which critical vulnerabilities or end-of-life systems remain?
+Does the use of personal data match the privacy policy and the consent that was given?
+Which privacy laws, such as GDPR, CCPA or COPPA, may have been breached?
+Is personal data transferred across borders without a valid basis?
+Which consumer protection complaints exist about cancellation, automatic renewal or marketing?
+Is there a tested disaster recovery and business continuity plan?
+Which system migrations or integrations are late or over budget?
+
+## Property and environment
+Which leases need landlord consent for an assignment or a change of control?
+Which leases expire soon or have rent increases, restoration duties or guarantees?
+Are there title defects, liens, easements or zoning problems?
+What does the environmental site assessment find, and what does the cleanup cost?
+Which permits are expired, or in the name of another entity?
+Is there asbestos, mold or another building hazard?
+Which repairs or capital expenditure were postponed?
+
+## Insurance
+Which policies end or change on a change of control, and is tail coverage needed?
+Which exclusions remove coverage for known claims?
+Are the limits large enough for the pending claims?
+Were claims reported to the insurer in time?
+Which retentions or deductibles does the company still have to pay?
+Is there self-insurance with too small a reserve?
+
+## Conflicts between documents
+Where do two documents give a different amount for the same item?
+Where do two documents give a different date for the same event?
+Which draft, superseded or unsigned version differs from the final one?
+Which management statement is contradicted by the underlying records?
+Which schedule leaves out an item that another file lists?

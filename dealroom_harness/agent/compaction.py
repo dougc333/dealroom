@@ -8,13 +8,16 @@ selection so the other H - 1 heads stay structurally shielded across compactions
 from __future__ import annotations
 
 import re
-from typing import List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence
 
 from dealroom_harness.tokens import count_message_tokens, count_tokens
 from dealroom_harness.types import LMCallable, Message
+from tools.file_numbers import FileNumbers, from_ranges, ranges
 
 MEMORY_HEADER = "[Recurrent Memory Bank (Multi-Head LRU)]"
 PINNED_FILES_HEADER = "[Pinned Exact VDR Filenames — use ONLY these exact names]: "
+PINNED_NUMBERS_HEADER = "[Files seen so far, as number name. Use the number]: "
+_ALSO_SEEN = "Also seen, by number only: "
 _TOOL_RESULT_PREFIX = "Tool "
 _TRUNC_MARKER = "\n...[truncated]..."
 _FILENAME_RE = re.compile(
@@ -23,24 +26,58 @@ _FILENAME_RE = re.compile(
 )
 
 
-def _extract_pinned_filenames(messages: Sequence[Message], limit: int = 30) -> List[str]:
-    """Deterministically harvest exact VDR filenames so compaction never evicts them."""
-    seen: set = set()
-    xlsx_first: List[str] = []
-    others: List[str] = []
+def _extract_pinned_filenames(messages: Sequence[Message]) -> List[str]:
+    """Every exact VDR file name in the messages, the last one mentioned first."""
+    last: Dict[str, str] = {}
     for m in messages:
-        content = str(m.get("content") or "")
-        for match in _FILENAME_RE.finditer(content):
-            fname = match.group(1)
-            low = fname.lower()
-            if low in seen or low == "task.json":
-                continue
-            seen.add(low)
-            if low.endswith(".xlsx"):
-                xlsx_first.append(fname)
-            else:
-                others.append(fname)
-    return (xlsx_first + others)[:limit]
+        for match in _FILENAME_RE.finditer(str(m.get("content") or "")):
+            low = match.group(1).lower()
+            if low != "task.json":
+                last.pop(low, None)
+                last[low] = match.group(1)
+    return list(last.values())[::-1]
+
+
+def _pinned_line(messages: Sequence[Message], max_tokens: int, files: Optional[FileNumbers] = None) -> str:
+    """The files seen so far, for after a compaction. There is no limit on how many, only on the tokens.
+
+    Names come first, the latest first. When `max_tokens` is reached, the rest is kept by number, "12-57, 90", so no file is lost.
+    Without `files` (no data room on disk) there are no numbers: then it says how many names were left out.
+    """
+    names = _extract_pinned_filenames(messages)
+    if files is None:
+        kept = _fit(names, max_tokens - count_tokens(PINNED_FILES_HEADER) - 12)
+        left = len(names) - len(kept)
+        return PINNED_FILES_HEADER + ", ".join(kept) + (f" (and {left} more: look them up in the manifest)" if left else "") if names else ""
+    seen = list(dict.fromkeys(n for name in names for n in files.named(name)))
+    for m in messages:  # numbers that an earlier compaction kept without their name
+        for text in re.findall(re.escape(_ALSO_SEEN) + r"([\d, -]+)", str(m.get("content") or "")):
+            seen += [n for n in from_ranges(text) if n < len(files.paths) and n not in seen]
+    if not seen:
+        return ""
+
+    def entry(n: int) -> str:
+        path = files.paths[n]
+        name = path.rsplit("/", 1)[-1]
+        return f"{n} {path if len(files.named(name)) > 1 else name}"
+
+    kept = _fit([entry(n) for n in seen], max_tokens - count_tokens(PINNED_NUMBERS_HEADER))
+    while True:
+        rest = _ALSO_SEEN + ranges(seen[len(kept):]) if len(kept) < len(seen) else ""
+        line = PINNED_NUMBERS_HEADER + "; ".join(kept) + ("\n" + rest if rest else "")
+        if not kept or count_tokens(line) <= max_tokens:
+            return line
+        kept = kept[: len(kept) * 3 // 4]
+
+
+def _fit(items: List[str], max_tokens: int) -> List[str]:
+    used, out = 0, []
+    for x in items:
+        used += count_tokens(x) + 1
+        if used > max_tokens:
+            break
+        out.append(x)
+    return out
 
 
 def clip_tool_result(content: str, context_budget: int) -> str:
@@ -203,6 +240,7 @@ def compact_messages(
     aux_lm: LMCallable,
     current_user_msg: str,
     mhm: Optional[MultiHeadMemory] = None,
+    files: Optional[FileNumbers] = None,
 ) -> List[Message]:
     """Compact conversation messages using 3 tiers to guarantee token budget compliance.
 
@@ -220,6 +258,8 @@ def compact_messages(
     max_tokens_per_head = min(400, max(100, context_budget // 24))
 
     msgs = [dict(m) for m in messages]
+    # Harvest exact VDR filenames BEFORE any tier compacts or trims messages. They may take a quarter of the budget.
+    pinned_line = _pinned_line(msgs, context_budget // 4, files)
     cur_idx = _find_current_user_idx(msgs, current_user_msg)
 
     # Tier 1: Cheap — shorten old tool-result messages strictly before the active turn
@@ -232,12 +272,15 @@ def compact_messages(
                 "content": f"{header} [Earlier tool output omitted to stay within context budget.]",
             }
             tier1_changed = True
-    if tier1_changed and count_message_tokens(msgs) <= context_budget:
-        return msgs
-
-    # Harvest exact VDR filenames BEFORE any tier compacts or trims messages
-    pinned_files = _extract_pinned_filenames(msgs)
-    pinned_line = (PINNED_FILES_HEADER + ", ".join(pinned_files)) if pinned_files else ""
+    if tier1_changed:
+        # The shortened outputs held file names too, so the list goes in here as well, in place of an older one
+        shorter = [m for m in msgs[1:] if not _is_memory_msg(m)]
+        memory = "\n\n".join(x for x in (bank.render() or MEMORY_HEADER, pinned_line) if x)
+        if pinned_line or bank.has_content():
+            shorter.insert(0, {"role": "user", "content": memory})
+        shorter.insert(0, msgs[0])
+        if count_message_tokens(shorter) <= context_budget:
+            return shorter
 
     # Tier 2: MHM-LRU select-then-update on evicted older turns (excluding existing memory bank)
     system_msg = msgs[0]
@@ -307,7 +350,7 @@ def compact_messages(
     # Extreme budget edge case: trim current_user_msg (and system_msg only if required)
     sys_copy = dict(system_msg)
     cur_copy = dict(cur_entry)
-    if pinned_line and PINNED_FILES_HEADER not in cur_copy.get("content", ""):
+    if pinned_line and pinned_line not in cur_copy.get("content", ""):
         cur_copy["content"] = f"{pinned_line}\n\n{cur_copy.get('content', '')}"
     overhead = 12
     avail = max(0, context_budget - overhead)

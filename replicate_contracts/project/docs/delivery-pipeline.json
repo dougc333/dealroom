@@ -1,0 +1,79 @@
+{
+  "title": "Phase 7 · From the repository to an answer on a local Kubernetes cluster",
+  "subtitle": "Boxes are steps (file · command); what each step hands to the next is on the arrow. A real run: a fresh kind cluster built by scripts/kind-up.sh.",
+  "svg_title": "contract-graphrag phase 7: kind cluster, image, Secret and manifests, the ingestion Job, then the API answering a question",
+  "flow": [
+    {
+      "kind": "start",
+      "type": "file",
+      "title": "the repository + .env",
+      "example": "src/ · Dockerfile · k8s/*.yaml · infra/kind-config.yaml · .env (keys, never in Git)"
+    },
+    {
+      "kind": "step",
+      "name": "kind create cluster",
+      "what": "one node, a Docker container; data/ mounted at /data",
+      "uses": ["infra/kind-config.yaml"]
+    },
+    {
+      "kind": "data",
+      "type": "api",
+      "title": "empty cluster · node contract-graphrag-control-plane",
+      "example": "Kubernetes running, no pod yet"
+    },
+    {
+      "kind": "step",
+      "name": "docker build · kind load docker-image",
+      "what": "build our image and copy it into the node (no registry)",
+      "uses": ["Dockerfile", ".dockerignore"]
+    },
+    {
+      "kind": "data",
+      "type": "file",
+      "title": "image contract-graphrag:latest",
+      "example": "only /app/.venv · runs as user \"app\" · no .env, data/ or notes/ inside"
+    },
+    {
+      "kind": "step",
+      "name": "kubectl create secret · kubectl apply -f k8s/",
+      "what": "keys from .env into a Secret, then every manifest",
+      "uses": ["k8s/config.yaml", "k8s/*.yaml"],
+      "side": [["file", ".env"]]
+    },
+    {
+      "kind": "data",
+      "type": "api",
+      "title": "6 pods ready · 0 restarts",
+      "example": "api · neo4j · postgres · openarch · opensearch · mongodb"
+    },
+    {
+      "kind": "step",
+      "name": "Job ingest · contract_graphrag.ingestion.pipeline",
+      "what": "wait for OpenArch and Neo4j, ingest, load, check 30",
+      "uses": ["ingestion/pipeline.py", "ingest.py", "graph/load.py"],
+      "side": [["file", "/data PDFs"]]
+    },
+    {
+      "kind": "data",
+      "type": "str",
+      "title": "pipeline done: 30 contracts in OpenArch and Neo4j",
+      "example": "30 contracts, 618 chunks, 0 failed · Contract 30, Party 31, Clause 168"
+    },
+    {
+      "kind": "step",
+      "name": "API pod · POST /ask",
+      "what": "through kubectl port-forward svc/api 8000:8000",
+      "uses": ["chat/router.py", "chat/agent/agent.py"],
+      "api": "OpenAI",
+      "side": [["db", "Postgres"]]
+    },
+    {
+      "kind": "end",
+      "type": "py",
+      "title": "answer + 2 checked sources · HTTP 200",
+      "example": "\"The Delaware-governed contracts are: Co-Branding Agreement and Master Supply…\""
+    }
+  ],
+  "footer": "scripts/kind-up.sh runs every step; rerunning it updates the Secret and the image. CI (GitHub Actions) runs the tests and docker build on every push.",
+  "run": "Run: scripts/kind-up.sh  ·  fresh cluster to Job complete in 5 min 52 s  ·  the follow-up \"How many of them are there?\" → \"2 contracts\""
+}

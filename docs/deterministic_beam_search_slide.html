@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deterministic Multi-Hop Search: Rule- &amp; Reranker-Guided Beam Search</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: 1280px 720px; margin: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: #0b1120; color: #e2e8f0;
+  }
+  .slide {
+    width: 1280px; height: 720px; padding: 26px 44px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.14), transparent 42%),
+                radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.10), transparent 45%),
+                #0b1120;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #2dd4bf; margin-bottom: 6px;
+  }
+  h1 { font-size: 30px; font-weight: 800; line-height: 1.15; color: #f8fafc; letter-spacing: -0.02em; }
+  .sub { font-size: 14px; color: #94a3b8; margin-top: 6px; }
+  .badge {
+    background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.45);
+    color: #5eead4; padding: 8px 14px; border-radius: 10px; text-align: right; flex-shrink: 0;
+  }
+  .badge .big { font-size: 20px; font-weight: 800; color: #f8fafc; }
+  .badge .small { font-size: 11px; color: #99f6e4; margin-top: 2px; }
+
+  /* Pipeline strip */
+  .flow {
+    display: grid; grid-template-columns: 1fr 24px 1.15fr 24px 1.15fr 24px 0.9fr;
+    align-items: center; gap: 4px; margin: 10px 0 10px;
+  }
+  .box {
+    background: #131c31; border: 1px solid #263554; border-radius: 12px;
+    padding: 10px 13px; height: 100px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .box.hi { border-color: #2dd4bf; background: linear-gradient(180deg, rgba(20,184,166,0.12), #131c31); }
+  .box .step { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8; }
+  .box.hi .step { color: #2dd4bf; }
+  .box .name { font-size: 15px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .box .desc { font-size: 12px; color: #cbd5e1; line-height: 1.35; }
+  .box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+    background: rgba(15, 23, 42, 0.85); color: #7dd3fc; padding: 1px 5px; border-radius: 4px;
+  }
+  .arrow { text-align: center; font-size: 20px; font-weight: 700; color: #475569; }
+
+  /* Main 2-col body */
+  .grid { display: grid; grid-template-columns: 1.48fr 1fr; gap: 16px; flex: 1; min-height: 0; margin-bottom: 10px; }
+  .card {
+    background: #11192c; border: 1px solid #22304c; border-radius: 12px;
+    padding: 13px 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card h2 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: #94a3b8; margin-bottom: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: left; font-size: 11px; font-weight: 700; color: #94a3b8;
+    padding: 5px 8px; border-bottom: 1px solid #263554;
+  }
+  td { padding: 6px 8px; border-bottom: 1px solid rgba(38, 53, 84, 0.65); color: #e2e8f0; vertical-align: top; }
+  tr.win td { background: rgba(45, 212, 191, 0.11); color: #f8fafc; font-weight: 600; }
+  tr.win td:first-child { border-left: 3px solid #2dd4bf; }
+  .tag {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .tag.g { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
+  .tag.a { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
+  .tag.r { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
+
+  /* Right column */
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi {
+    background: #0f172a; border: 1px solid #243352; border-radius: 10px; padding: 11px 13px;
+  }
+  .kpi .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .val { font-size: 24px; font-weight: 800; color: #2dd4bf; margin-top: 2px; }
+  .kpi .meta { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+  .codebox {
+    background: #090f1d; border: 1px solid #1e2d4a; border-radius: 8px; padding: 7px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.38;
+    color: #93c5fd; white-space: pre-wrap; word-break: break-word;
+  }
+  .trade { display: flex; flex-direction: column; gap: 6px; font-size: 11.8px; line-height: 1.35; }
+  .trade div { padding: 6px 10px; border-radius: 8px; }
+  .trade .keep { background: rgba(45, 212, 191, 0.10); border-left: 3px solid #2dd4bf; }
+  .trade .give { background: rgba(251, 191, 36, 0.09); border-left: 3px solid #fbbf24; }
+  .trade b { color: #f8fafc; }
+
+  .foot {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b;
+    padding-top: 8px; border-top: 1px solid #1e293b;
+  }
+  .foot code { color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top">
+    <div>
+      <div class="eyebrow">Dealroom Search Architecture · Deterministic Multi-Hop Replacement</div>
+      <h1>Rule- &amp; Reranker-Guided Beam Search</h1>
+      <div class="sub">Zero LLM calls during multi-hop search — 100% deterministic branching, $0 search API cost, 1 LLM call at the end</div>
+    </div>
+    <div class="badge">
+      <div class="big">1 LLM Call / Query</div>
+      <div class="small">vs. 20–41 calls for ReAct / LLM-Beam</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="box">
+      <div class="step">Stage 1 · Seed</div>
+      <div class="name">BM25 + Vector DB</div>
+      <div class="desc">Merges lexical hits with <code>bge-m3</code> cosine similarity across 186,769 passages.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box hi">
+      <div class="step">Stage 2 · Deterministic Clues</div>
+      <div class="name">Regex Clue Extractor</div>
+      <div class="desc"><code>CLUE</code> extracts amounts, <code>Section/Schedule/Exhibit</code> refs &amp; proper nouns — no LLM.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box hi">
+      <div class="step">Stage 3 · Parallel Search</div>
+      <div class="name">Beam (w=4, b=3, d=4)</div>
+      <div class="desc">Keeps 4 leads alive; scored by local <code>bge-reranker-v2-m3</code> cross-encoder.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <div class="step">Stage 4 · Answer</div>
+      <div class="name">1 Final LLM Call</div>
+      <div class="desc">Synthesizes cited answer from the top 10 ranked passages.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h2>Search Control &amp; Cost Comparison</h2>
+        <table>
+          <thead>
+            <tr><th>Architecture</th><th>Search Control</th><th>LLM Calls</th><th>Search Cost</th><th>Deterministic?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1-Shot Hybrid</b><br><span style="color:#94a3b8;font-size:11px">BM25 + Vector + Rerank</span></td>
+              <td>Single hop</td>
+              <td>1</td>
+              <td><span class="tag g">$0</span></td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><b>Short ReAct</b><br><span style="color:#94a3b8;font-size:11px">CS329Z email_qa (≤3 hops)</span></td>
+              <td>Greedy 1-path</td>
+              <td>2–3</td>
+              <td><span class="tag g">Low</span></td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><b>Long ReAct</b><br><span style="color:#94a3b8;font-size:11px">hapi / tasks_ui agent</span></td>
+              <td>Greedy 1-path</td>
+              <td>20–30<br><span style="color:#94a3b8;font-size:10.5px">quadratic ctx</span></td>
+              <td><span class="tag r">Highest</span></td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><b>LLM-Guided Beam / MCTS</b><br><span style="color:#94a3b8;font-size:11px">LLM rates every passage</span></td>
+              <td>Parallel / Tree</td>
+              <td>~41</td>
+              <td><span class="tag a">High (~15×)</span></td>
+              <td>No</td>
+            </tr>
+            <tr class="win">
+              <td><b>Rule/Reranker Beam</b><br><span style="color:#99f6e4;font-size:11px">search_app/search.py + mix.py</span></td>
+              <td>Parallel (w=4)<br><span style="color:#99f6e4;font-size:10.5px">survives weak Hop-1</span></td>
+              <td>1<br><span style="color:#99f6e4;font-size:10.5px">answer only</span></td>
+              <td><span class="tag g">$0 API</span></td>
+              <td><b>100% Yes</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;margin-top:8px;">
+        Note: <b>Rule/Reranker MCTS</b> also uses $0 in-loop LLM cost, but requires a fixed RNG seed for repeatability.
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card" style="padding:14px 16px;">
+        <h2>Media-Recap Benchmark (370 Questions)</h2>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="lbl">First 10 Passages</div>
+            <div class="val">296 / 370</div>
+            <div class="meta"><b>+25</b> over BM25 (271) · 31 won, 6 lost</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">First 100 Passages</div>
+            <div class="val">326 / 370</div>
+            <div class="meta"><b>+13</b> over BM25 (313) · 0 search LLM calls</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px 16px; flex:1;">
+        <h2>Implemented Code &amp; Trade-Off</h2>
+        <div class="codebox"># search_app/search.py (line 16) — deterministic clue extraction
+CLUE = re.compile(r"\$?\d[\d,]*\.?\d*(?:\s?(?:million|billion))?"
+  r"|(?:Section|Schedule|Exhibit|Article)\s\d[\w.()]*"
+  r"|[A-Z][\w&amp;'-]+(?:\s(?:of\s)?[A-Z][\w&amp;'-]+){0,3}")</div>
+        <div class="trade" style="margin-top:9px;">
+          <div class="keep"><b>You keep:</b> 4 parallel branches, exact repeatability, millisecond latency, and <b>$0</b> search API spend.</div>
+          <div class="give"><b>You trade off:</b> clues come from regex/entities rather than LLM paraphrases — largely recovered by <code>bge-m3</code> + <code>bge-reranker-v2-m3</code>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Source: <code>dealroom/search_app/search.py</code> · <code>mix.py</code> · <code>/beam-models</code> (2,600 files · 186,769 passages)</span>
+    <span>Deterministic Multi-Hop Retrieval</span>
+  </div>
+</div>
+</body>
+</html>

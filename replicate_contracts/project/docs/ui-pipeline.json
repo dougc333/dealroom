@@ -1,0 +1,19 @@
+{
+  "title": "Phase 14 · UI: a question from the browser, answered with its sources",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is written on the arrow. Example: a conversation saved in phase 5, asked again from the page.",
+  "svg_title": "contract-graphrag phase 14: the web page served at / posts the question to /ask and shows the answer with its checked sources",
+  "flow": [
+    {"kind": "start", "type": "api", "title": "GET / · the browser opens the page", "example": "ui/router.py sends ui/index.html: HTML, CSS and JavaScript in one file"},
+    {"kind": "step", "name": "ui/index.html · ask()", "what": "fetch POST /ask with the question and the last thread_id",
+     "note": "no thread_id yet: the API makes one"},
+    {"kind": "data", "type": "api", "title": "POST /ask · {question, thread_id}", "example": "\"And which of those are governed by New York law?\" · the thread_id of turn 1"},
+    {"kind": "step", "name": "chat/router.py · post_ask()", "what": "the agent answers; each quote checked (phases 5-12, unchanged)",
+     "uses": ["chat/service.py · answer_question()"]},
+    {"kind": "data", "type": "api", "title": "AskResponse · {answer, sources, thread_id}", "example": "\"2 contracts are governed by New York law.\" · 2 sources"},
+    {"kind": "step", "name": "ui/index.html · showSources()", "what": "answer and each source as text: doc_id · chunk_id, then the quote",
+     "note": "textContent only: a tag in a quote is shown, never run"},
+    {"kind": "end", "type": "str", "title": "the page · one turn per question", "example": "the thread_id is kept: the next question continues the conversation"}
+  ],
+  "footer": "Errors (409, 422, 503, 504, 500) show the API's message in place of an answer. No framework, no build step, no new dependency.",
+  "run": "Run: uv run uvicorn contract_graphrag.main:app, then open http://localhost:8000/"
+}

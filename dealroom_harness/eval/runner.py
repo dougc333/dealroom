@@ -251,7 +251,7 @@ def evaluate_task(
         if lm is None:
             from dealroom_harness.llm import LM
 
-            lm = LM(tag=f"solver/{slug}")
+            lm = LM(tag=f"solver/{slug}", run_id=rid)
         if aux_lm is None:
             aux_lm = lm
         solve_res = run_solve_task(
@@ -268,8 +268,9 @@ def evaluate_task(
         solver_meta = {
             "triage_count": solve_res.get("triage_count", 0),
             "findings_count": solve_res.get("findings_count", 0),
+            "lost_to_errors": solve_res.get("lost_to_errors", 0),
         }
-        if on_progress is not None and use_agent:
+        if on_progress is not None and use_agent and solve_res.get("strategy") not in ("beam_search", "beam_cover"):
             try:
                 on_progress({"stage": "part2_agent", "status": "done", "detail": f"Deliverables compiled ({len(written_files)} files)"})
             except Exception:
@@ -304,7 +305,7 @@ def evaluate_task(
         if judge_lm is None:
             from dealroom_harness.llm import LM
 
-            judge_lm = LM("judge", tag=f"eval/{slug}/judge")
+            judge_lm = LM("judge", tag=f"eval/{slug}/judge", run_id=rid)
         verdicts = judge_criteria(
             answer_key,
             written_files,
@@ -375,7 +376,11 @@ def rescore_run(
         if judge_lm is None:
             from dealroom_harness.llm import LM
 
-            judge_lm = LM("judge", tag=f"rescore/{record.get('task_slug', 'task')}/judge")
+            judge_lm = LM(
+                "judge",
+                tag=f"rescore/{record.get('task_slug', 'task')}/judge",
+                run_id=str(record.get("run_id") or ""),
+            )
         effective_slice = eval_slice if eval_slice is not None else record.get("eval_slice")
         verdicts = judge_criteria(
             answer_key,

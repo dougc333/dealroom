@@ -1,0 +1,134 @@
+{
+  "title": "Phase 5 · From a question to an answer with checked sources",
+  "subtitle": "Boxes are steps (file · function); the data each step hands to the next is on the arrow. A real run: question 1 of docs/evaluation/phase-5-answers.md.",
+  "svg_title": "contract-graphrag phase 5: the steps from a question to an answer with checked sources",
+  "flow": [
+    {
+      "kind": "start",
+      "type": "api",
+      "title": "POST /ask",
+      "example": "{\"question\": \"Who owns the user data in the Vitamin Shoppe agreement?\", \"thread_id\": \"phase5-q1-…\"}"
+    },
+    {
+      "kind": "step",
+      "name": "chat/router.py · post_ask()",
+      "what": "checks the question (422) and that the thread is free (409)",
+      "uses": [
+        "chat/service.py",
+        "chat/dependencies.py"
+      ]
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "question + thread_id",
+      "example": "ask(agent, \"Who owns the user data…\", \"phase5-q1-…\")"
+    },
+    {
+      "kind": "step",
+      "name": "chat/agent/agent.py · LLM, step 1",
+      "what": "system prompt + the saved conversation + the new question",
+      "uses": [
+        "chat/agent/prompt.py",
+        "chat/config.py"
+      ],
+      "api": "OpenAI · 1,582 tokens in, 1.3 s",
+      "side": [
+        [
+          "db",
+          "memory"
+        ]
+      ]
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "tool call",
+      "example": "filter_contracts(party=\"Vitamin Shoppe\")"
+    },
+    {
+      "kind": "step",
+      "name": "chat/tools/graph_tools.py · filter_contracts()",
+      "what": "a fixed Cypher query with the LLM's filters",
+      "uses": [
+        "chat/tools/inputs.py",
+        "neo4j_db/client.py"
+      ],
+      "api": "Neo4j (Cypher)"
+    },
+    {
+      "kind": "data",
+      "type": "str",
+      "title": "JSON · 1 contract",
+      "example": "{\"count\": 1, \"contracts\": [{\"doc_id\": \"461a7f79…\", \"title\": …}]}"
+    },
+    {
+      "kind": "step",
+      "name": "chat/agent/agent.py · LLM, step 2",
+      "what": "the named contract is found: search inside it",
+      "api": "OpenAI · 1,834 tokens in, 0.9 s"
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "tool call",
+      "example": "search_chunks(doc_id=\"461a7f79…\", query=\"user data own ownership data\")"
+    },
+    {
+      "kind": "step",
+      "name": "chat/tools/text_tools.py · search_chunks()",
+      "what": "hybrid search (text + vectors) in one contract",
+      "uses": [
+        "chat/tools/search.py",
+        "openarch/client.py"
+      ],
+      "api": "OpenArch + OpenAI embeddings"
+    },
+    {
+      "kind": "data",
+      "type": "str",
+      "title": "JSON · 5 chunks with their text",
+      "example": "{\"chunk_id\": \"09e1841c…\", \"text\": \"…User Data will be owned by Client…\"}"
+    },
+    {
+      "kind": "step",
+      "name": "chat/agent/agent.py · LLM, step 3",
+      "what": "no more tools: the answer, in the FinalAnswer shape",
+      "api": "OpenAI · 4,231 tokens in, 1.3 s"
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "FinalAnswer · answer + sources",
+      "example": "Source(chunk_id=\"09e1841c…\", quote=\"User Data will be owned by Client, …\")"
+    },
+    {
+      "kind": "step",
+      "name": "chat/agent/sources.py · check_sources()",
+      "what": "is each quote, word for word, in a tool result of the conversation?",
+      "uses": [
+        "graph_model/quotes.py"
+      ],
+      "note": "a quote not found, or under 3 words, is dropped and logged"
+    },
+    {
+      "kind": "data",
+      "type": "py",
+      "title": "1 source kept, 0 dropped",
+      "example": "CheckedSource(doc_id=\"461a7f79…\", chunk_id=\"09e1841c…\", quote=…)"
+    },
+    {
+      "kind": "step",
+      "name": "chat/service.py · answer_question()",
+      "what": "answers; the thread is free again"
+    },
+    {
+      "kind": "end",
+      "type": "api",
+      "title": "200 OK",
+      "example": "{\"answer\": \"Client owns the user data. …\", \"sources\": [{\"doc_id\", \"chunk_id\", \"quote\"}], \"thread_id\": …}"
+    }
+  ],
+  "footer": "LangGraph saves the conversation in Postgres after every step; LangSmith records the trace. Limits: 12 steps, 60 s (504). A service down: 503.",
+  "run": "Run: uv run uvicorn contract_graphrag.main:app --env-file .env  ·  this question: 3 LLM calls, 7,855 tokens, 4.8 s"
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- The web page of phase 14: one file, no build step. It asks through
+     POST /ask (spec 6.2) and shows the answer with its sources. Text from the
+     model and from the contracts is always set with textContent, never as
+     markup (decision D3 of the phase 14 plan). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>contract-graphrag</title>
+<style>
+  /* The dark palette of the figures in docs/ (GitHub dark). */
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --accent: #58a6ff; --quote: #e3a04a; --error: #f85149;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 160px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .intro { color: var(--muted); margin: 0 0 24px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  button {
+    font: inherit; color: var(--text); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: #238636; border-color: #2ea043; }
+  .turn { border-top: 1px solid var(--line); padding: 20px 0; }
+  .question { font-weight: 600; margin: 0 0 8px; }
+  .answer { white-space: pre-wrap; margin: 0; }
+  .error { color: var(--error); }
+  .sources { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .source { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .where { font: 12px/1.4 Menlo, Consolas, monospace; color: var(--muted); }
+  blockquote { margin: 6px 0 0; padding-left: 10px; border-left: 3px solid var(--quote); }
+  .none { color: var(--muted); margin: 12px 0 0; font-size: 14px; }
+  form {
+    position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg);
+    border-top: 1px solid var(--line); padding: 12px 20px;
+  }
+  .bar { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  textarea {
+    font: inherit; color: var(--text); background: var(--panel); resize: none;
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-height: 44px;
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .actions { display: flex; gap: 8px; align-items: start; }
+  .status { max-width: 760px; margin: 6px auto 0; color: var(--muted); font-size: 13px; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>contract-graphrag</h1>
+  <p class="intro">Ask about 30 commercial contracts (CUAD). The agent searches the
+    text and a knowledge graph; every quote below was checked against the contract
+    it names.</p>
+  <div class="examples" id="examples">
+    <!-- Questions the agent answered with checked sources in phase 5. -->
+    <button type="button">How many contracts bind Excite to an anti-assignment clause?</button>
+    <button type="button">Which contracts can be terminated for convenience?</button>
+  </div>
+  <div id="turns"></div>
+</main>
+
+<form id="ask">
+  <div class="bar">
+    <textarea id="question" name="question" rows="1" maxlength="2000" required
+      placeholder="Ask a question about the contracts" aria-label="Question"></textarea>
+    <div class="actions">
+      <button type="submit" class="primary" id="send">Ask</button>
+      <button type="button" id="new">New conversation</button>
+    </div>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  // The conversation lives here: the thread_id of the last answer goes with
+  // the next question, so a follow-up continues it (decision D4).
+  let threadId = null;
+
+  const form = document.getElementById("ask");
+  const input = document.getElementById("question");
+  const send = document.getElementById("send");
+  const turns = document.getElementById("turns");
+  const status = document.getElementById("status");
+  const buttons = document.querySelectorAll("button");
+
+  // While an answer is pending, every button waits too: "New conversation"
+  // would be undone by the late answer's thread_id, and an example would
+  // replace the user's draft (review findings 1 and 2 of phase 14).
+  function setBusy(busy) {
+    for (const button of buttons) button.disabled = busy;
+  }
+
+  // A new element with its text: the only way text reaches the page.
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // What to say for a status code that is not an answer (spec 6.5).
+  function errorText(status, body) {
+    if (status === 422) return "The question must be between 1 and 2,000 characters.";
+    if (status === 500) return "Something went wrong on the server. Try again.";
+    if (body && typeof body.detail === "string") return body.detail;
+    return `The server answered ${status}.`;
+  }
+
+  function showSources(turn, sources) {
+    if (sources.length === 0) {
+      turn.append(el("p", "none", "No source could be verified for this answer."));
+      return;
+    }
+    const list = el("ol", "sources");
+    for (const source of sources) {
+      const item = el("li", "source");
+      item.append(el("div", "where", `${source.doc_id} · ${source.chunk_id}`));
+      item.append(el("blockquote", "", source.quote));
+      list.append(item);
+    }
+    turn.append(list);
+  }
+
+  async function ask(question) {
+    const turn = el("section", "turn");
+    turn.append(el("p", "question", question));
+    turns.append(turn);
+    turn.scrollIntoView({ behavior: "smooth" });
+
+    setBusy(true);
+    status.textContent = "The agent is working; an answer can take up to a minute.";
+    try {
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, thread_id: threadId }),
+      });
+      const body = await response.json().catch(() => null);
+      if (response.ok) {
+        threadId = body.thread_id;
+        turn.append(el("p", "answer", body.answer));
+        showSources(turn, body.sources);
+      } else {
+        turn.append(el("p", "answer error", errorText(response.status, body)));
+      }
+    } catch {
+      turn.append(el("p", "answer error", "The server could not be reached."));
+    } finally {
+      setBusy(false);
+      status.textContent = threadId ? "Follow-up questions continue this conversation." : "";
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || send.disabled) return;
+    input.value = "";
+    ask(question);
+  });
+
+  // Enter sends; Shift+Enter starts a new line. An Enter that confirms a word
+  // in an input method (Japanese, Chinese) is not a send.
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  document.getElementById("new").addEventListener("click", () => {
+    threadId = null;
+    turns.replaceChildren();
+    status.textContent = "";
+    input.focus();
+  });
+
+  for (const example of document.querySelectorAll("#examples button")) {
+    example.addEventListener("click", () => {
+      input.value = example.textContent;
+      form.requestSubmit();
+    });
+  }
+</script>
+</body>
+</html>

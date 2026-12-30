@@ -113,6 +113,7 @@ interface McpTrajectorySummary {
   thinking_tokens?: number
   tool_calls?: number
   error_count: number
+  cost_usd?: number | null
   total_duration_ms: number
   tools_used: string[]
   run_dir: string
@@ -137,6 +138,8 @@ interface McpTrajectoryEvent {
   duration_ms: number
   is_error: boolean
   result_bytes: number
+  start_s?: number
+  cost_usd?: number | null
   preview?: string
   content?: string
   result_preview?: string
@@ -173,6 +176,7 @@ interface LedgerEntry {
   cache_key?: string
   model: string
   tag: string
+  run_id?: string
   prompt_tokens: number
   completion_tokens: number
   reasoning_tokens?: number
@@ -211,6 +215,7 @@ interface EvalRunRecord {
   }
   verdicts?: Array<{ id: string; title: string; passed: boolean; evidence: string; reason: string }>
   checks?: Array<{ name: string; passed: boolean; detail: string }>
+  diagnosis?: Diagnosis
   new_usd?: number
   elapsed_seconds?: number
   current_stage?: string
@@ -219,7 +224,51 @@ interface EvalRunRecord {
   recent_ledger?: LedgerEntry[]
 }
 
-type TabKey = 'triage' | 'manifest' | 'rubric' | 'trajectory' | 'workers'
+type LossState = 'PASS' | 'RETRIEVAL' | 'ASSEMBLY' | 'LOST' | 'MODEL'
+interface Diagnosis {
+  checks?: Record<string, { state: LossState; lucky: boolean; facts: Array<{ fact: string; files: string[]; beams: string[] }>; together: string[] }>
+  counts?: Partial<Record<LossState, number>>
+  facts_seen?: number
+  facts_total?: number
+  coverage?: { sections?: number; unread?: string[]; links?: number; unexamined?: string[] }
+}
+
+const LOSS: Record<Exclude<LossState, 'PASS'>, { name: string; what: string; color: string }> = {
+  RETRIEVAL: { name: 'Retrieval error', what: 'No beam was ever shown a needed passage', color: '#f87171' },
+  ASSEMBLY: { name: 'Context assembly error', what: 'Every passage was found, but never put in front of one beam together', color: '#fbbf24' },
+  LOST: { name: 'Lost beam', what: 'The beam that had everything ended in a technical error', color: '#94a3b8' },
+  MODEL: { name: 'Model error', what: 'One beam had everything, but did not report it', color: '#c084fc' },
+}
+
+function LossTag({ state }: { state: Exclude<LossState, 'PASS'> }) {
+  return <span className="badge" title={LOSS[state].what} style={{ color: LOSS[state].color, border: `1px solid ${LOSS[state].color}`, background: 'transparent' }}>{LOSS[state].name}</span>
+}
+
+function DiagnosisCell({ d }: { d?: NonNullable<Diagnosis['checks']>[string] }) {
+  if (!d) return <span style={{ color: '#64748b' }}>Not a fact check</span>
+  if (d.state === 'PASS' && !d.lucky) return null
+  return (
+    <>
+      {d.state === 'PASS' ? <span style={{ color: '#fbbf24' }}>Passed without the evidence</span> : <LossTag state={d.state} />}
+      <ul style={{ margin: '6px 0 0', paddingLeft: 16, color: '#94a3b8' }}>
+        {d.facts.map((f) => (
+          <li key={f.fact}>{f.fact}: {f.beams.length ? `seen by ${f.beams.slice(0, 4).join(', ')}${f.beams.length > 4 ? ` and ${f.beams.length - 4} more` : ''}` : <strong style={{ color: '#f87171' }}>never seen (in {f.files[0]})</strong>}</li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+/** Split a call tag such as `eval/corporate-ma__some-task/judge` into its task and step. */
+function describeCall(tag: string): { task: string; step: string } {
+  const parts = tag.split('/')
+  const slug = parts.find((p) => p.includes('__'))
+  if (!slug) return { task: 'no task', step: tag }
+  const step = tag.startsWith('rescore/') ? 'rescore judge' : tag.endsWith('/judge') ? 'judge' : parts[0]
+  return { task: slug.split('__').slice(1).join('__'), step }
+}
+
+type TabKey = 'triage' | 'manifest' | 'rubric' | 'trajectory' | 'workers' | 'beam' | 'mcts' | 'fixing'
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskSummary[]>([])
@@ -251,6 +300,7 @@ export default function App() {
 
   // Live Solve & Eval state
   const [evalSlice, setEvalSlice] = useState<number>(10)
+  const [evalStrategy, setEvalStrategy] = useState<string>('')
   const [evalUseAgent, setEvalUseAgent] = useState<boolean>(true)
   const [evalRuns, setEvalRuns] = useState<EvalRunRecord[]>([])
   const [activeEval, setActiveEval] = useState<EvalRunRecord | null>(null)
@@ -292,7 +342,6 @@ export default function App() {
   const [trajectoryDetail, setTrajectoryDetail] = useState<McpTrajectoryDetail | null>(null)
   const [livePoll, setLivePoll] = useState<boolean>(true)
   const [demoRunning, setDemoRunning] = useState<boolean>(false)
-  const [expandedSteps, setExpandedSteps] = useState<Record<number, boolean>>({})
 
   const loadTasks = useCallback(async () => {
     const res = await fetch('/api/tasks')
@@ -594,7 +643,6 @@ export default function App() {
       if (!res.ok) throw new Error(data.error || 'Demo run failed')
       setTrajectoryDetail(data)
       setSelectedRunId(data.run_id)
-      setExpandedSteps({ 1: true, 3: true })
       await loadTrajectories(data.run_id)
     } catch (e) {
       setErrMsg(String(e))
@@ -661,6 +709,7 @@ export default function App() {
           slug: selectedTask.slug,
           eval_slice: evalSlice,
           use_agent: evalUseAgent,
+          strategy: evalStrategy,
         }),
       })
       const data = await res.json()
@@ -701,9 +750,7 @@ export default function App() {
     }
   }
 
-  const toggleStep = (step: number) => {
-    setExpandedSteps((prev) => ({ ...prev, [step]: !prev[step] }))
-  }
+  const isDemo = tab === 'beam' || tab === 'mcts' || tab === 'fixing'
 
   const budgetPct = activeRun
     ? Math.min(100, (activeRun.spent_usd / Math.max(0.0001, activeRun.config.max_budget_usd)) * 100)
@@ -750,6 +797,8 @@ export default function App() {
       <main className="main">
         {selectedTask ? (
           <>
+            {/* The demos are the same whichever task is selected, so its header is hidden. */}
+            {!isDemo && (
             <header className="topbar">
               <div>
                 <h2>{selectedTask.title}</h2>
@@ -764,6 +813,7 @@ export default function App() {
                 )}
               </div>
             </header>
+            )}
 
             <nav className="tabs">
               <button className={`tab-btn ${tab === 'triage' ? 'active' : ''}`} onClick={() => setTab('triage')}>
@@ -788,7 +838,7 @@ export default function App() {
                   loadTrajectories()
                 }}
               >
-                MCP Trajectory ({trajectories.length})
+                Trace ({trajectories.length})
               </button>
               <button
                 className={`tab-btn ${tab === 'workers' ? 'active' : ''}`}
@@ -799,6 +849,15 @@ export default function App() {
               >
                 Worker Pool ({workers.filter((w) => w.status === 'online').length}/{workers.length})
               </button>
+              <button className={`tab-btn ${tab === 'beam' ? 'active' : ''}`} onClick={() => setTab('beam')}>
+                Beam Search Demo
+              </button>
+              <button className={`tab-btn ${tab === 'mcts' ? 'active' : ''}`} onClick={() => setTab('mcts')}>
+                MCTS Demo
+              </button>
+              <button className={`tab-btn ${tab === 'fixing' ? 'active' : ''}`} onClick={() => setTab('fixing')}>
+                Fixing Errors Demo
+              </button>
             </nav>
 
             <div className="content">
@@ -808,6 +867,10 @@ export default function App() {
                 </div>
               )}
 
+              {(tab === 'beam' || tab === 'mcts') && <SearchDemo key={tab} kind={tab} />}
+              {tab === 'fixing' && <FixingDemo />}
+              {!isDemo && (
+                <>
               <div className="kpi-grid">
                 <div className="card" style={{ marginBottom: 0 }}>
                   <div className="kpi-label">Documents</div>
@@ -832,6 +895,8 @@ export default function App() {
               </div>
 
               <div style={{ height: 14 }} />
+                </>
+              )}
 
               {tab === 'triage' && (
                 <>
@@ -1067,6 +1132,13 @@ export default function App() {
                           <option value={50}>Slice: 50 criteria</option>
                           <option value={0}>All criteria ({selectedTask.criteria_count})</option>
                         </select>
+                        <select value={evalStrategy} onChange={(e) => setEvalStrategy(e.target.value)} title="Search strategy for this run">
+                          <option value="">Strategy: automatic</option>
+                          <option value="flat_exhaustive">Flat</option>
+                          <option value="beam_search">Beam Search</option>
+                          <option value="beam_cover">Beam Search, full coverage</option>
+                          <option value="mcts">MCTS</option>
+                        </select>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#cbd5e1' }}>
                           <input
                             type="checkbox"
@@ -1173,6 +1245,7 @@ export default function App() {
                           const rowKey = `${le.timestamp}-${le.prompt_tokens}-${le.completion_tokens}-${i}`
                           const isOpen = expandedLedgerKey === rowKey
                           const detailObj = ledgerDetailCache[rowKey]
+                          const call = describeCall(le.tag)
                           return (
                             <div key={rowKey} style={{ marginBottom: isOpen ? 8 : 2 }}>
                               <div
@@ -1187,8 +1260,10 @@ export default function App() {
                               >
                                 <span style={{ color: '#38bdf8', marginRight: 6 }}>{isOpen ? '▼' : '▶'}</span>
                                 <span style={{ color: '#64748b' }}>{le.timestamp.slice(11, 19)}</span>{' '}
+                                <span style={{ color: '#e5e7eb', fontWeight: 600 }}>{call.task}</span>{' '}
+                                <span style={{ color: '#fbbf24' }}>{le.run_id || 'run not recorded'}</span>{' '}
+                                <span style={{ color: '#a78bfa' }}>[{call.step}]</span>{' '}
                                 <span style={{ color: '#38bdf8' }}>{le.model}</span>{' '}
-                                <span style={{ color: '#a78bfa' }}>[{le.tag}]</span>{' '}
                                 <span>{le.prompt_tokens}→{le.completion_tokens} tok</span>{' '}
                                 {le.reasoning_tokens && le.reasoning_tokens > 0 ? (
                                   <span style={{ color: '#c084fc', fontWeight: 600 }}>(think: {le.reasoning_tokens}) </span>
@@ -1258,11 +1333,31 @@ export default function App() {
                         <span>Criterion Verdicts ({activeEval.verdicts.filter((v) => v.passed).length}/{activeEval.verdicts.length} PASS)</span>
                         <code style={{ color: '#94a3b8', fontSize: 11 }}>{activeEval.task_id} · {activeEval.run_id}</code>
                       </div>
+                      {activeEval.diagnosis?.checks && (
+                        <div style={{ border: '1px solid #1e2a3f', borderRadius: 8, padding: 12, marginBottom: 12 }}>
+                          <strong>Where the failed fact checks were lost</strong>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12, marginTop: 10 }}>
+                            {(Object.keys(LOSS) as Array<keyof typeof LOSS>).map((k) => (
+                              <div key={k}>
+                                <span style={{ fontSize: 22, fontWeight: 700, color: LOSS[k].color, marginRight: 8 }}>{activeEval.diagnosis?.counts?.[k] || 0}</span>
+                                <strong>{LOSS[k].name}</strong>
+                                <div style={{ color: '#94a3b8', fontSize: 12 }}>{LOSS[k].what}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <p style={{ color: '#94a3b8', fontSize: 12, margin: '10px 0 0' }}>
+                            Beams saw {activeEval.diagnosis.facts_seen} of {activeEval.diagnosis.facts_total} needed facts.
+                            {activeEval.diagnosis.coverage?.sections ? ` ${activeEval.diagnosis.coverage.sections - (activeEval.diagnosis.coverage.unread?.length || 0)} of ${activeEval.diagnosis.coverage.sections} sections read, ${(activeEval.diagnosis.coverage.links || 0) - (activeEval.diagnosis.coverage.unexamined?.length || 0)} of ${activeEval.diagnosis.coverage.links} links examined.` : ''}
+                            {' '}Uses the answer key, after grading only.
+                          </p>
+                        </div>
+                      )}
                       <table className="data-table">
                         <thead>
                           <tr>
                             <th>ID</th>
                             <th>Result</th>
+                            {activeEval.diagnosis?.checks && <th>Where it was lost</th>}
                             <th>Criterion</th>
                             <th>Reason</th>
                           </tr>
@@ -1272,6 +1367,7 @@ export default function App() {
                             <tr key={v.id}>
                               <td><code>{v.id}</code></td>
                               <td><span className={`badge ${v.passed ? 'small' : 'err'}`}>{v.passed ? 'PASS' : 'FAIL'}</span></td>
+                              {activeEval.diagnosis?.checks && <td style={{ fontSize: 12, minWidth: 230 }}><DiagnosisCell d={activeEval.diagnosis.checks[v.id]} /></td>}
                               <td>{v.title}</td>
                               <td style={{ color: '#94a3b8' }}>{v.reason}</td>
                             </tr>
@@ -1318,7 +1414,7 @@ export default function App() {
                 <>
                   <div className="card">
                     <div className="section-title">
-                      <span>Unified Reasoning + MCP Trajectories (runs/trajectories &amp; runs/mcp)</span>
+                      <span>What the model did, step by step</span>
                       <div className="btn-row">
                         <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#94a3b8' }}>
                           <input
@@ -1346,7 +1442,6 @@ export default function App() {
                         value={selectedRunId}
                         onChange={(e) => {
                           setSelectedRunId(e.target.value)
-                          setExpandedSteps({})
                         }}
                       >
                         {trajectories.length === 0 ? (
@@ -1366,181 +1461,8 @@ export default function App() {
                       </select>
                     </div>
 
-                    {trajectoryDetail && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: 11, color: '#94a3b8', alignItems: 'center' }}>
-                        <span className={`badge ${trajectoryDetail.trajectory_type === 'full_reasoning' ? 'vdr' : 'accent'}`}>
-                          {trajectoryDetail.trajectory_type === 'full_reasoning' ? 'FULL REASONING + MCP' : 'MCP WIRE ONLY'}
-                        </span>
-                        <span>Run: <code>{trajectoryDetail.run_id}</code></span>
-                        {trajectoryDetail.client_name && <span>Client: <strong>{trajectoryDetail.client_name}</strong></span>}
-                        <span>Steps: <strong>{trajectoryDetail.step_count}</strong></span>
-                        {typeof trajectoryDetail.reasoning_steps === 'number' && (
-                          <span>Reasoning/Stages: <strong>{trajectoryDetail.reasoning_steps}</strong></span>
-                        )}
-                        {typeof trajectoryDetail.thinking_tokens === 'number' && trajectoryDetail.thinking_tokens > 0 && (
-                          <span style={{ color: '#c084fc' }}>
-                            Thinking Tokens: <strong>{trajectoryDetail.thinking_tokens.toLocaleString()}</strong>
-                          </span>
-                        )}
-                        {typeof trajectoryDetail.tool_calls === 'number' && (
-                          <span>Tool Calls: <strong>{trajectoryDetail.tool_calls}</strong></span>
-                        )}
-                        <span>Total Tool Latency: <strong>{trajectoryDetail.total_duration_ms.toFixed(1)} ms</strong></span>
-                        <span>Errors: <strong style={{ color: trajectoryDetail.error_count > 0 ? '#f87171' : '#34d399' }}>{trajectoryDetail.error_count}</strong></span>
-                      </div>
-                    )}
                   </div>
-
-                  {trajectoryDetail && (
-                    <div className="card">
-                      <div className="section-title">
-                        <span>Reasoning &amp; Tool Call Timeline ({trajectoryDetail.events.length} events)</span>
-                        <span className="path">{trajectoryDetail.trajectory_file}</span>
-                      </div>
-                      <div className="traj-list">
-                        {trajectoryDetail.events.map((ev) => {
-                          const kind = ev.kind || 'tool_result'
-                          const isOpen = !!expandedSteps[ev.step]
-                          const rawBody = ev.content || ev.result_text || ev.preview || ev.result_preview || ''
-                          let thinkingText = ev.thinking || ''
-                          let bodyText = rawBody
-                          if (!thinkingText && kind === 'assistant' && /<think>/i.test(rawBody)) {
-                            const matches = Array.from(rawBody.matchAll(/<think>([\s\S]*?)<\/think>/gi))
-                            if (matches.length > 0) {
-                              thinkingText = matches.map((m) => m[1].trim()).filter(Boolean).join('\n\n')
-                              bodyText = rawBody.replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
-                            }
-                          }
-                          const thinkToks =
-                            ev.thinking_tokens && ev.thinking_tokens > 0
-                              ? ev.thinking_tokens
-                              : thinkingText
-                              ? Math.max(1, Math.ceil(thinkingText.length / 4))
-                              : 0
-                          const previewText =
-                            kind === 'tool_result'
-                              ? JSON.stringify(ev.args || {}).slice(0, 110)
-                              : kind === 'compaction'
-                              ? (ev.preview || bodyText).replace(/\s+/g, ' ').slice(0, 130)
-                              : (bodyText || thinkingText).replace(/\s+/g, ' ').slice(0, 130)
-                          const kindBadgeClass =
-                            kind === 'stage'
-                              ? 'vdr'
-                              : kind === 'assistant'
-                              ? 'accent'
-                              : kind === 'error'
-                              ? 'err'
-                              : kind === 'user' || kind === 'compaction'
-                              ? 'warn'
-                              : 'small'
-                          const kindLabel =
-                            kind === 'tool_result'
-                              ? `${ev.source === 'mcp' ? 'MCP' : 'TOOL'}: ${ev.tool}`
-                              : kind === 'stage'
-                              ? `STAGE: ${ev.tool}`
-                              : kind === 'compaction'
-                              ? 'COMPACTION'
-                              : kind.toUpperCase()
-                          return (
-                            <div key={ev.step} className={`traj-step kind-${kind} ${ev.is_error ? 'err' : ''}`}>
-                              <button className="traj-step-head" onClick={() => toggleStep(ev.step)}>
-                                <span className="traj-step-left">
-                                  <span className="badge accent">#{ev.step}</span>
-                                  <span className={`badge ${kindBadgeClass}`}>{kindLabel}</span>
-                                  <span className="traj-args-preview">{previewText}</span>
-                                </span>
-                                <span className="traj-step-right">
-                                  {thinkToks > 0 && (
-                                    <span className="badge vdr" title="Chain-of-thought thinking tokens">
-                                      think {thinkToks} tok
-                                    </span>
-                                  )}
-                                  {ev.prompt_tokens ? (
-                                    <span style={{ color: '#94a3b8', fontSize: 11 }}>
-                                      {ev.prompt_tokens}→{ev.completion_tokens ?? 0} tok
-                                    </span>
-                                  ) : null}
-                                  {kind === 'tool_result' && (
-                                    <span className={`badge ${ev.is_error ? 'err' : 'small'}`}>
-                                      {ev.is_error ? 'ERROR' : ev.status || 'OK'}
-                                    </span>
-                                  )}
-                                  {ev.duration_ms > 0 && (
-                                    <span style={{ color: '#94a3b8', fontSize: 11 }}>{ev.duration_ms.toFixed(1)}ms</span>
-                                  )}
-                                  <span style={{ color: '#64748b', fontSize: 11 }}>{ev.ts}</span>
-                                  <span style={{ color: '#38bdf8', fontSize: 11 }}>{isOpen ? '▲' : '▼'}</span>
-                                </span>
-                              </button>
-                              {isOpen && (
-                                <div className="traj-step-body">
-                                  {thinkingText && (
-                                    <details
-                                      style={{
-                                        marginBottom: 10,
-                                        background: '#111022',
-                                        border: '1px solid #4c1d95',
-                                        borderRadius: 6,
-                                        padding: '8px 10px',
-                                      }}
-                                    >
-                                      <summary
-                                        style={{
-                                          cursor: 'pointer',
-                                          fontSize: 11,
-                                          fontWeight: 600,
-                                          color: '#c084fc',
-                                          userSelect: 'none',
-                                        }}
-                                      >
-                                        Thinking Process ({thinkToks.toLocaleString()} tokens) — click to expand
-                                      </summary>
-                                      <pre
-                                        className="manifest-pre"
-                                        style={{
-                                          marginTop: 8,
-                                          maxHeight: 280,
-                                          overflowY: 'auto',
-                                          color: '#d8b4fe',
-                                          borderColor: '#3b0764',
-                                        }}
-                                      >
-                                        {thinkingText}
-                                      </pre>
-                                    </details>
-                                  )}
-                                  {kind === 'tool_result' && (
-                                    <>
-                                      <div className="traj-sub-label">
-                                        Arguments ({ev.source || 'tool'}{ev.req_id ? ` · req_id=${String(ev.req_id)}` : ''})
-                                      </div>
-                                      <pre className="manifest-pre" style={{ marginBottom: 10 }}>
-                                        {JSON.stringify(ev.args || {}, null, 2)}
-                                      </pre>
-                                    </>
-                                  )}
-                                  <div className="traj-sub-label">
-                                    {kind === 'assistant'
-                                      ? 'Agent Reasoning / Reply'
-                                      : kind === 'compaction'
-                                      ? 'Post-Compaction Context Window (What Survived)'
-                                      : kind === 'stage'
-                                      ? 'Pipeline Stage Output'
-                                      : kind === 'user'
-                                      ? 'User / Task Prompt'
-                                      : `Tool Result (${(ev.result_bytes || bodyText.length).toLocaleString()} bytes)`}
-                                  </div>
-                                  <pre className="manifest-pre" style={{ maxHeight: 320, overflowY: 'auto' }}>
-                                    {bodyText}
-                                  </pre>
-                                </div>
-                              )}
-                            </div>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  )}
+                  {trajectoryDetail && <Trace key={trajectoryDetail.run_id} run={trajectoryDetail} />}
                 </>
               )}
 

@@ -1,0 +1,121 @@
+# Local infrastructure for contract-graphrag (phase 1).
+# Run from the repository root:
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d
+# Based on the docker-compose files of github.com/Hyland/OpenArch,
+# with persistent volumes and Neo4j + Postgres added.
+
+services:
+  # --- OpenArch: API on :8080 (Swagger at /swagger-ui/index.html, admin/password)
+  openarch-app:
+    image: ghcr.io/hyland/openarch-app-jvm:${OPENARCH_VERSION:-latest}
+    container_name: openarch-app
+    hostname: openarch-app
+    depends_on:
+      opensearch:
+        condition: service_healthy
+      mongodb-init:
+        condition: service_completed_successfully
+    environment:
+      OPENSEARCH_ADDRESSLIST: "http://opensearch:9200"
+      NUXEO_MONGODB_SERVER: mongo:27017
+      NUXEO_MONGODB_DBNAME: openarch
+    ports:
+      - "8080:8080"
+    volumes:
+      # Uploaded files (contract PDFs, embeddings Parquet) are kept under
+      # this folder (in .../nxserver/data/binaries); without a volume they
+      # would be lost whenever the container is re-created, while MongoDB
+      # and OpenSearch would still point to them. The folder is mounted at
+      # this level because it already exists in the image, owned by the
+      # OpenArch user, so the new volume gets the right owner.
+      - openarch-data:/deployments/nxserver/data
+
+  # --- MongoDB: document records (metadata, permissions, file references)
+  mongodb:
+    image: mongo:7.0.39
+    hostname: mongo
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+
+  # One-off container that turns MongoDB into a single-node replica set
+  # (OpenArch needs it for transactions), then exits.
+  mongodb-init:
+    image: mongo:7.0.39
+    depends_on:
+      - mongodb
+    restart: "no"
+    command:
+      - /bin/sh
+      - -c
+      - |-
+        for i in $$(seq 60); do
+          mongosh --host mongo:27017 --quiet --eval 'db.runCommand({ping:1}).ok' | grep -q 1 && break
+          sleep 1
+        done
+        mongosh --host mongo:27017 --quiet --eval 'try { rs.status().ok; } catch (error) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "mongo:27017"}]}); }'
+
+  # --- OpenSearch: search engine (chunks, vectors, keyword and vector search)
+  opensearch:
+    image: opensearchproject/opensearch:2.19.6
+    hostname: opensearch
+    environment:
+      - "discovery.type=single-node"
+      - "cluster.routing.allocation.disk.threshold_enabled=false"
+      - "plugins.security.disabled=true"
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - "OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_ADMIN_PASSWORD:-Dev-only-Pass1!}"
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # --- OpenSearch Dashboards: web panel to inspect the search index, :5601
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.19.6
+    ports:
+      - "5601:5601"
+    environment:
+      - 'OPENSEARCH_HOSTS=["http://opensearch:9200"]'
+      - "DISABLE_SECURITY_DASHBOARDS_PLUGIN=true"
+    depends_on:
+      opensearch:
+        condition: service_healthy
+
+  # --- Neo4j: knowledge graph. Browser on :7474, Bolt (driver) on :7687
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:-change-me-123}"
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j-data:/data
+
+  # --- Postgres: conversation memory (LangGraph checkpointer)
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: graphrag
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-change-me-123}"
+      POSTGRES_DB: graphrag
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  openarch-data:
+  mongodb-data:
+  opensearch-data:
+  neo4j-data:
+  postgres-data:

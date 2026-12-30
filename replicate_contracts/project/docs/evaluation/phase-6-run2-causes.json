@@ -1,0 +1,110 @@
+{
+  "graphrag": {
+    "agreement_date:lejuholdingsltd_03_12_2014-ex-10.34-internet channel cooperation agreement": {
+      "cause": "retrieval",
+      "note": "Fix A worked here: the hint sent the agent to search_chunks. The search did not return the passage with the date, so it answered 'not stated explicitly'; plain RAG missed it the same way in this run."
+    },
+    "count_party_clause:excite:Revenue/Profit Sharing": {
+      "cause": "extraction",
+      "note": "The graph also has a Revenue/Profit Sharing clause in the Vitamin Shoppe agreement, which CUAD does not mark (3 instead of 2)."
+    },
+    "parties_with_clause:Warranty Duration": {
+      "cause": "extraction",
+      "note": "Fix B brought Cardlytics back (both Bank of America and Cardlytics are now named); the VerticalNet-Converge agreement still has no Warranty Duration clause in the graph."
+    },
+    "contracts_of_party:bank of america n a": {
+      "cause": "tool",
+      "note": "The count (4) is right, but two documents share the title 'Software License, Customization and Maintenance Agreement', so the agent listed one title twice and the customization schedule under it."
+    },
+    "parties_with_clause:Irrevocable Or Perpetual License": {
+      "cause": "extraction",
+      "note": "The Cardlytics agreement was extracted again for fix B and this time came back without its Irrevocable Or Perpetual License clause (LLM noise): Bank of America and Cardlytics are missing."
+    },
+    "parties_with_clause:No-Solicit Of Customers": {
+      "cause": "extraction",
+      "note": "The graph also has a No-Solicit Of Customers clause in the CyberShop agreement, which CUAD does not mark."
+    },
+    "count_party_clause:premier nutrition:Volume Restriction": {
+      "cause": "extraction",
+      "note": "The graph has a Volume Restriction clause in a Bellring amendment, which CUAD does not mark (1 instead of 0)."
+    },
+    "parties_with_clause:Competitive Restriction Exception": {
+      "cause": "extraction",
+      "note": "The clause was not extracted from the e-centives and NetGrocer agreements."
+    },
+    "parties_with_clause:Unlimited/All-You-Can-Eat-License": {
+      "cause": "extraction",
+      "note": "The clause was not extracted from the VerticalNet-Converge maintenance agreement, the only contract CUAD marks."
+    }
+  },
+  "rag": {
+    "agreement_date:lejuholdingsltd_03_12_2014-ex-10.34-internet channel cooperation agreement": {
+      "cause": "retrieval",
+      "note": "Right in run 1; this time the search did not return the passage with the date."
+    },
+    "agreement_date:cardlyticsinc_20180112_s-1_ex-10.16_11002987_ex-10.16_maintenance agreement1": {
+      "cause": "retrieval",
+      "note": "Right in run 1; this time the search returned the agreement and a schedule with the same title, and the answer gave both dates."
+    },
+    "contracts_of_party:federated investment management": {
+      "cause": "retrieval",
+      "note": "Found 2 of the 4 documents ('at least two')."
+    },
+    "count_by_law:New York": {
+      "cause": "retrieval",
+      "note": "Right in run 1; this time it counted 3 contracts from the passages found instead of 2."
+    },
+    "count_party_clause:excite:Revenue/Profit Sharing": {
+      "cause": "retrieval",
+      "note": "Counted 4 from passages that mention payments, without a way to tell which are revenue sharing in which contract."
+    },
+    "parties_with_clause:Warranty Duration": {
+      "cause": "retrieval",
+      "note": "Listed the defined terms of the passages found ('Licensee and Licensor', 'Excite and Sponsor') instead of the parties."
+    },
+    "contracts_of_party:bank of america n a": {
+      "cause": "retrieval",
+      "note": "Found the main agreement only; the three schedules are separate documents."
+    },
+    "parties_with_clause:Irrevocable Or Perpetual License": {
+      "cause": "retrieval",
+      "note": "Found 2 of the 3 contracts and named parties by their defined terms ('Supplier', 'VNE')."
+    },
+    "count_party_clause:federated advisory services:Insurance": {
+      "cause": "retrieval",
+      "note": "Counted a passage that is not an insurance clause."
+    },
+    "count_by_law:Pennsylvania": {
+      "cause": "error",
+      "note": "No answer: an OpenAI connection error during the run."
+    },
+    "contracts_of_party:excite": {
+      "cause": "retrieval",
+      "note": "Missed the Vitamin Shoppe agreement and added the e-centives co-branding agreement, whose title mentions Excite@Home."
+    },
+    "contracts_of_party:beijing yisheng leju information services": {
+      "cause": "retrieval",
+      "note": "Right in run 1; this time 'at least 3' from the passages found, not the full list."
+    },
+    "parties_with_clause:No-Solicit Of Customers": {
+      "cause": "retrieval",
+      "note": "Found a CyberShop passage, missed the e-centives agreement."
+    },
+    "count_party_clause:premier nutrition:Volume Restriction": {
+      "cause": "retrieval",
+      "note": "Counted a purchase order passage as a volume restriction."
+    },
+    "parties_with_clause:Competitive Restriction Exception": {
+      "cause": "retrieval",
+      "note": "The search found no passage it read as an exception."
+    },
+    "count_party_clause:federated advisory services:Audit Rights": {
+      "cause": "retrieval",
+      "note": "Right in run 1; this time it counted 5 contracts from passages that mention records or books instead of 1."
+    },
+    "parties_with_clause:Unlimited/All-You-Can-Eat-License": {
+      "cause": "retrieval",
+      "note": "The search found no passage it read as an unlimited license."
+    }
+  }
+}

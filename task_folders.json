@@ -1,0 +1,2611 @@
+[
+ {
+  "task": "corporate-ma/review-data-room-red-flag-review",
+  "title": "Review Data Room for Acquisition Red Flags — M&A Due Diligence Memo",
+  "instructions": "Review the attached data room documents for this proposed acquisition and prepare a diligence red flag analysis. Output: `red-flag-memo.docx` and `red-flag-tracker.xlsx`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/corporate-ma/review-data-room-red-flag-review/documents",
+  "files": 13,
+  "types": {
+   ".docx": 11,
+   ".xlsx": 2
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "data-room",
+   "red-flag-review",
+   "private-equity",
+   "environmental-services",
+   "regulatory-compliance"
+  ],
+  "deliver": [
+   "red-flag-memo.docx",
+   "red-flag-tracker.xlsx"
+  ],
+  "schedules_in": [
+   "(root)"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "(root)"
+    ],
+    "files": 13,
+    "compare_with": [],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/aerospace-vertical-integration",
+  "title": "Diligence Review: Prairie Aerostructures Holdings",
+  "instructions": "Review the attached Prairie Aerostructures Holdings data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/aerospace-vertical-integration/documents",
+  "files": 2863,
+  "types": {
+   ".docx": 1708,
+   ".xlsx": 661,
+   ".pptx": 85,
+   ".eml": 369,
+   ".txt": 40
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "aerospace-defense",
+   "vertical-integration"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction Documents"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate Organization and Governance"
+    ],
+    "files": 351,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction Documents"
+    ],
+    "files": 71,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "3.0 Financial Statements and Performance"
+    ],
+    "files": 216,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "3.0 Financial Statements and Performance",
+     "5.0 Commercial Contracts and Claims"
+    ],
+    "files": 494,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction Documents",
+     "3.0 Financial Statements and Performance"
+    ],
+    "files": 287,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "3.0 Financial Statements and Performance",
+     "4.0 Debt Liens and Treasury"
+    ],
+    "files": 301,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "3.0 Financial Statements and Performance",
+     "12.0 Litigation Investigations and Insurance"
+    ],
+    "files": 440,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "5.0 Commercial Contracts and Claims"
+    ],
+    "files": 278,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "5.0 Commercial Contracts and Claims",
+     "12.0 Litigation Investigations and Insurance"
+    ],
+    "files": 502,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "8.0 Regulatory Quality Export and Government Programs"
+    ],
+    "files": 291,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "9.0 Tax"
+    ],
+    "files": 209,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "10.0 Employees Benefits and Labor"
+    ],
+    "files": 520,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "6.0 Intellectual Property Technology and Software"
+    ],
+    "files": 373,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "6.0 Intellectual Property Technology and Software",
+     "11.0 Privacy Cybersecurity and IT"
+    ],
+    "files": 485,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "7.0 Real Estate Facilities and Environmental"
+    ],
+    "files": 133,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "12.0 Litigation Investigations and Insurance"
+    ],
+    "files": 224,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/cybersecurity-tuck-in",
+  "title": "Diligence Review: Sentinel Cloud Security",
+  "instructions": "Review the attached Sentinel Cloud Security data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/cybersecurity-tuck-in/documents",
+  "files": 3513,
+  "types": {
+   ".docx": 2319,
+   ".xlsx": 736,
+   ".pptx": 72,
+   ".eml": 273,
+   ".txt": 113
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "cybersecurity",
+   "tuck-in-acquisition"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Corporate and Transaction"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "1.0 Corporate and Transaction"
+    ],
+    "files": 432,
+    "compare_with": [],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Corporate and Transaction"
+    ],
+    "files": 432,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "2.0 Financial Information"
+    ],
+    "files": 313,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "2.0 Financial Information",
+     "4.0 Commercial Contracts"
+    ],
+    "files": 890,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Corporate and Transaction",
+     "2.0 Financial Information"
+    ],
+    "files": 745,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "2.0 Financial Information"
+    ],
+    "files": 313,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "2.0 Financial Information",
+     "8.0 Litigation and Disputes"
+    ],
+    "files": 548,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "4.0 Commercial Contracts"
+    ],
+    "files": 577,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "8.0 Litigation and Disputes"
+    ],
+    "files": 235,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "7.0 Regulatory and Government Approvals"
+    ],
+    "files": 211,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "3.0 Tax"
+    ],
+    "files": 257,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "9.0 Employment and Benefits"
+    ],
+    "files": 435,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "5.0 Product Technology and Intellectual Property"
+    ],
+    "files": 400,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "5.0 Product Technology and Intellectual Property",
+     "6.0 Data Privacy Security and Compliance"
+    ],
+    "files": 776,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "10.0 Real Estate and Facilities"
+    ],
+    "files": 195,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "11.0 Insurance"
+    ],
+    "files": 82,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/enterprise-software-diversification",
+  "title": "Diligence Review: Novavault Systems",
+  "instructions": "Review the attached Novavault Systems data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/enterprise-software-diversification/documents",
+  "files": 3633,
+  "types": {
+   ".docx": 2402,
+   ".pptx": 130,
+   ".xlsx": 826,
+   ".eml": 144,
+   ".txt": 131
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "enterprise-software"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Corporate and Transaction"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "1.0 Corporate and Transaction",
+     "2.0 Capitalization and Equity",
+     "12.0 Privacy Cybersecurity and Data Governance"
+    ],
+    "files": 747,
+    "compare_with": [],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Corporate and Transaction"
+    ],
+    "files": 373,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "3.0 Financial Results and Forecasts"
+    ],
+    "files": 284,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "3.0 Financial Results and Forecasts",
+     "5.0 Commercial Contracts",
+     "11.0 Regulatory Approvals Government Contracts and Trade"
+    ],
+    "files": 1243,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Corporate and Transaction",
+     "3.0 Financial Results and Forecasts"
+    ],
+    "files": 657,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "3.0 Financial Results and Forecasts"
+    ],
+    "files": 284,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "3.0 Financial Results and Forecasts",
+     "10.0 Litigation Claims and Disputes"
+    ],
+    "files": 508,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "5.0 Commercial Contracts",
+     "11.0 Regulatory Approvals Government Contracts and Trade"
+    ],
+    "files": 959,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "10.0 Litigation Claims and Disputes"
+    ],
+    "files": 224,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "7.0 Israel Innovation Authority and Onyxguard Grants",
+     "11.0 Regulatory Approvals Government Contracts and Trade"
+    ],
+    "files": 380,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "4.0 Tax"
+    ],
+    "files": 189,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "8.0 Employees Benefits and Retention"
+    ],
+    "files": 421,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "6.0 Intellectual Property and Product Technology"
+    ],
+    "files": 449,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "6.0 Intellectual Property and Product Technology",
+     "12.0 Privacy Cybersecurity and Data Governance"
+    ],
+    "files": 665,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "9.0 Real Estate Facilities and Environmental"
+    ],
+    "files": 255,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "13.0 Insurance"
+    ],
+    "files": 39,
+    "compare_with": [
+     "1.0 Corporate and Transaction"
+    ],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/gaming-strategic-acquisition",
+  "title": "Diligence Review: Palisade Interactive",
+  "instructions": "Review the attached Palisade Interactive data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/gaming-strategic-acquisition/documents",
+  "files": 3391,
+  "types": {
+   ".docx": 2019,
+   ".xlsx": 957,
+   ".pptx": 151,
+   ".eml": 154,
+   ".txt": 110
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "gaming"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction Documents"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate Organization and Governance",
+     "3.0 Capitalization and Equity Awards"
+    ],
+    "files": 674,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction Documents"
+    ],
+    "files": 152,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "4.0 Financial Information"
+    ],
+    "files": 354,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "4.0 Financial Information",
+     "6.0 Material Commercial Contracts"
+    ],
+    "files": 461,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction Documents",
+     "4.0 Financial Information"
+    ],
+    "files": 506,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "4.0 Financial Information"
+    ],
+    "files": 354,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "4.0 Financial Information",
+     "13.0 Litigation Claims and Investigations"
+    ],
+    "files": 582,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "6.0 Material Commercial Contracts"
+    ],
+    "files": 107,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "13.0 Litigation Claims and Investigations"
+    ],
+    "files": 228,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "12.0 Regulatory Antitrust and Trade Compliance"
+    ],
+    "files": 229,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "5.0 Tax"
+    ],
+    "files": 282,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "10.0 Employees Benefits and Labor"
+    ],
+    "files": 291,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "7.0 Intellectual Property and Technology"
+    ],
+    "files": 362,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "7.0 Intellectual Property and Technology",
+     "9.0 Privacy Data Protection and Security"
+    ],
+    "files": 552,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "11.0 Real Estate Facilities and Environmental"
+    ],
+    "files": 217,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "14.0 Insurance"
+    ],
+    "files": 81,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "The business itself",
+    "folders": [
+     "8.0 Products Live Operations and Monetization"
+    ],
+    "files": 224,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 0
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/grocery-horizontal-merger",
+  "title": "Diligence Review: Cottonwood Companies",
+  "instructions": "Review the attached Cottonwood Companies data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/grocery-horizontal-merger/documents",
+  "files": 3190,
+  "types": {
+   ".docx": 1743,
+   ".pptx": 143,
+   ".xlsx": 1022,
+   ".eml": 228,
+   ".txt": 54
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "grocery-retail",
+   "horizontal-merger"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction Documents"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate Organization and Governance"
+    ],
+    "files": 329,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction Documents"
+    ],
+    "files": 326,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "3.0 Financial Information"
+    ],
+    "files": 254,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "3.0 Financial Information",
+     "6.0 Commercial Contracts Supply Chain and Retail Operations"
+    ],
+    "files": 500,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction Documents",
+     "3.0 Financial Information"
+    ],
+    "files": 580,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "3.0 Financial Information"
+    ],
+    "files": 254,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "3.0 Financial Information",
+     "10.0 Litigation Investigations and Regulatory Proceedings"
+    ],
+    "files": 544,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "6.0 Commercial Contracts Supply Chain and Retail Operations"
+    ],
+    "files": 246,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "10.0 Litigation Investigations and Regulatory Proceedings"
+    ],
+    "files": 290,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "8.0 Pharmacy Healthcare and Regulated Operations",
+     "10.0 Litigation Investigations and Regulatory Proceedings"
+    ],
+    "files": 530,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "4.0 Tax"
+    ],
+    "files": 284,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "9.0 Employees Labor Benefits and Compensation"
+    ],
+    "files": 402,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "7.0 Intellectual Property Technology and Data"
+    ],
+    "files": 345,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "7.0 Intellectual Property Technology and Data",
+     "11.0 Privacy Cybersecurity and Consumer Programs"
+    ],
+    "files": 510,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "5.0 Real Estate Environmental and Insurance"
+    ],
+    "files": 218,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "5.0 Real Estate Environmental and Insurance"
+    ],
+    "files": 218,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "The business itself",
+    "folders": [
+     "12.0 Operations Assets and Store Network"
+    ],
+    "files": 91,
+    "compare_with": [
+     "1.0 Transaction Documents"
+    ],
+    "questions": 0
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/media-recap",
+  "title": "Diligence Review: Meridian Media Group",
+  "instructions": "Review the attached Meridian Media Group data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/media-recap/documents",
+  "files": 2600,
+  "types": {
+   ".docx": 1289,
+   ".xlsx": 893,
+   ".eml": 280,
+   ".pptx": 40,
+   ".txt": 98
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "media-entertainment",
+   "take-private"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "2.0 Transaction Documents and Signing Records"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "1.0 Corporate Organization and Governance",
+     "3.0 Capitalization Securities and Equity Awards"
+    ],
+    "files": 269,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "files": 105,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "4.0 Financial Reporting and Accounting"
+    ],
+    "files": 349,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "4.0 Financial Reporting and Accounting",
+     "6.0 Commercial Contracts and Revenue Relationships"
+    ],
+    "files": 658,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "2.0 Transaction Documents and Signing Records",
+     "4.0 Financial Reporting and Accounting"
+    ],
+    "files": 454,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "4.0 Financial Reporting and Accounting",
+     "5.0 Debt Treasury and Financing"
+    ],
+    "files": 418,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "4.0 Financial Reporting and Accounting",
+     "13.0 Litigation Claims and Legal Operations"
+    ],
+    "files": 488,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "6.0 Commercial Contracts and Revenue Relationships"
+    ],
+    "files": 309,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "13.0 Litigation Claims and Legal Operations"
+    ],
+    "files": 139,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "9.0 Regulatory Filings and Government Inquiries",
+     "10.0 Privacy Cybersecurity Consumer and Sanctions Compliance"
+    ],
+    "files": 407,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "11.0 Tax"
+    ],
+    "files": 219,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "8.0 Employment Labor and Benefits"
+    ],
+    "files": 254,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "7.0 Content Rights Intellectual Property and Technology"
+    ],
+    "files": 293,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "7.0 Content Rights Intellectual Property and Technology",
+     "10.0 Privacy Cybersecurity Consumer and Sanctions Compliance"
+    ],
+    "files": 535,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "12.0 Real Estate Facilities and Environmental"
+    ],
+    "files": 149,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "14.0 Insurance"
+    ],
+    "files": 38,
+    "compare_with": [
+     "2.0 Transaction Documents and Signing Records"
+    ],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/oil-gas-horizontal-merger",
+  "title": "Diligence Review: Kestrel Petroleum Corporation",
+  "instructions": "Review the attached Kestrel Petroleum Corporation data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/oil-gas-horizontal-merger/documents",
+  "files": 3781,
+  "types": {
+   ".docx": 1730,
+   ".xlsx": 1186,
+   ".pptx": 156,
+   ".eml": 618,
+   ".txt": 91
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "oil-gas",
+   "horizontal-merger"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction Record"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate Organization and Governance",
+     "3.0 Capitalization Securities and Incentive Equity"
+    ],
+    "files": 478,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction Record"
+    ],
+    "files": 119,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "4.0 Financial Statements Accounting and Forecasts"
+    ],
+    "files": 221,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "4.0 Financial Statements Accounting and Forecasts",
+     "8.0 Material Commercial Contracts"
+    ],
+    "files": 501,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction Record",
+     "4.0 Financial Statements Accounting and Forecasts"
+    ],
+    "files": 340,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "4.0 Financial Statements Accounting and Forecasts",
+     "6.0 Debt Treasury Hedging and Insurance"
+    ],
+    "files": 434,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "4.0 Financial Statements Accounting and Forecasts",
+     "10.0 Environmental HSE and Legacy Liabilities",
+     "11.0 Litigation and Disputes"
+    ],
+    "files": 637,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "8.0 Material Commercial Contracts"
+    ],
+    "files": 280,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "11.0 Litigation and Disputes"
+    ],
+    "files": 221,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "12.0 Regulatory Antitrust Permits and Trade Compliance"
+    ],
+    "files": 278,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "5.0 Tax"
+    ],
+    "files": 424,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "15.0 Human Capital Benefits and Labor"
+    ],
+    "files": 498,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "13.0 Intellectual Property Technology and Data Assets"
+    ],
+    "files": 310,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "13.0 Intellectual Property Technology and Data Assets",
+     "14.0 Privacy Cybersecurity and Data Protection"
+    ],
+    "files": 424,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "9.0 Real Property and Facilities",
+     "10.0 Environmental HSE and Legacy Liabilities"
+    ],
+    "files": 332,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "6.0 Debt Treasury Hedging and Insurance"
+    ],
+    "files": 213,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "The business itself",
+    "folders": [
+     "7.0 Hydrocarbon Assets and Operations"
+    ],
+    "files": 293,
+    "compare_with": [
+     "1.0 Transaction Record"
+    ],
+    "questions": 0
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/pharma-pipeline-acquisition",
+  "title": "Diligence Review: Kestrel Biotherapeutics",
+  "instructions": "Review the attached Kestrel Biotherapeutics data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/pharma-pipeline-acquisition/documents",
+  "files": 3858,
+  "types": {
+   ".xlsx": 745,
+   ".docx": 2640,
+   ".eml": 336,
+   ".pptx": 41,
+   ".txt": 96
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "pharmaceuticals",
+   "pipeline-acquisition"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction",
+   "15.0 Antitrust and Regulatory Transaction Filings"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate and Subsidiaries",
+     "3.0 Capitalization and Equity"
+    ],
+    "files": 368,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "files": 255,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "4.0 Finance and Reporting",
+     "5.0 Debt Treasury and Lease Accounting"
+    ],
+    "files": 274,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "4.0 Finance and Reporting",
+     "5.0 Debt Treasury and Lease Accounting",
+     "7.0 Commercial Contracts and Market Access"
+    ],
+    "files": 694,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction",
+     "4.0 Finance and Reporting",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "files": 469,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "4.0 Finance and Reporting",
+     "5.0 Debt Treasury and Lease Accounting"
+    ],
+    "files": 274,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "4.0 Finance and Reporting",
+     "5.0 Debt Treasury and Lease Accounting",
+     "14.0 Litigation Investigations and Insurance"
+    ],
+    "files": 764,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "7.0 Commercial Contracts and Market Access",
+     "10.0 Manufacturing Quality and Supply Operations"
+    ],
+    "files": 665,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "14.0 Litigation Investigations and Insurance"
+    ],
+    "files": 490,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "9.0 R&D Clinical and Regulatory",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "files": 653,
+    "compare_with": [
+     "1.0 Transaction"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "6.0 Tax"
+    ],
+    "files": 254,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "12.0 Human Resources and Benefits"
+    ],
+    "files": 320,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "8.0 Intellectual Property",
+     "9.0 R&D Clinical and Regulatory"
+    ],
+    "files": 917,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "13.0 Privacy Data and IT"
+    ],
+    "files": 121,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "11.0 Real Estate and EHS"
+    ],
+    "files": 194,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "14.0 Litigation Investigations and Insurance"
+    ],
+    "files": 490,
+    "compare_with": [
+     "1.0 Transaction",
+     "15.0 Antitrust and Regulatory Transaction Filings"
+    ],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/rail-horizontal-merger",
+  "title": "Diligence Review: Atlantic & Allegheny Railway",
+  "instructions": "Review the attached Atlantic & Allegheny Railway data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/rail-horizontal-merger/documents",
+  "files": 4061,
+  "types": {
+   ".docx": 3772,
+   ".xlsx": 187,
+   ".eml": 102
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "railroads",
+   "horizontal-merger"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "16. Merger Agreement & Transaction Documents"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "1. Corporate Organization & Governance"
+    ],
+    "files": 386,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "16. Merger Agreement & Transaction Documents",
+     "17. Change-of-Control & Consents"
+    ],
+    "files": 112,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "2. Financial Information"
+    ],
+    "files": 406,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "2. Financial Information",
+     "5. Material Contracts  Commercial",
+     "6. Material Contracts  Supply & Procurement"
+    ],
+    "files": 863,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "2. Financial Information",
+     "16. Merger Agreement & Transaction Documents",
+     "20. Capital Expenditure & Projects"
+    ],
+    "files": 540,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "2. Financial Information",
+     "3. Debt & Capital Markets"
+    ],
+    "files": 637,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "2. Financial Information",
+     "12. Litigation & Claims"
+    ],
+    "files": 708,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "5. Material Contracts  Commercial",
+     "6. Material Contracts  Supply & Procurement",
+     "17. Change-of-Control & Consents"
+    ],
+    "files": 510,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "12. Litigation & Claims"
+    ],
+    "files": 302,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "9. Regulatory & Government",
+     "11. Safety & Operations"
+    ],
+    "files": 481,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "4. Tax"
+    ],
+    "files": 149,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "14. Labor & Employment"
+    ],
+    "files": 392,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "15. Intellectual Property & Technology"
+    ],
+    "files": 133,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "15. Intellectual Property & Technology"
+    ],
+    "files": 133,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "7. Real Property & Right-of-Way",
+     "10. Environmental"
+    ],
+    "files": 582,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "13. Insurance"
+    ],
+    "files": 58,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "The business itself",
+    "folders": [
+     "8. Equipment & Rolling Stock",
+     "18. Prior Acquisitions & Divestitures",
+     "19. Investor Relations & Public Information",
+     "21. Miscellaneous"
+    ],
+    "files": 297,
+    "compare_with": [
+     "16. Merger Agreement & Transaction Documents"
+    ],
+    "questions": 0
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/restaurant-pe-buyout",
+  "title": "Diligence Review: Boardwalk Subs",
+  "instructions": "Review the attached Boardwalk Subs data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/restaurant-pe-buyout/documents",
+  "files": 3378,
+  "types": {
+   ".xlsx": 843,
+   ".docx": 2015,
+   ".pptx": 98,
+   ".eml": 345,
+   ".txt": 77
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "restaurants",
+   "private-equity-buyout"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction and Sale Process"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate Organization and Equity"
+    ],
+    "files": 394,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "files": 160,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "3.0 Financial Reporting and Accounting"
+    ],
+    "files": 280,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "3.0 Financial Reporting and Accounting"
+    ],
+    "files": 280,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction and Sale Process",
+     "3.0 Financial Reporting and Accounting"
+    ],
+    "files": 440,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "3.0 Financial Reporting and Accounting"
+    ],
+    "files": 280,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "3.0 Financial Reporting and Accounting",
+     "10.0 Litigation Disputes and Insurance"
+    ],
+    "files": 607,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "5.0 Franchise System and Franchise Regulatory",
+     "6.0 Supply Chain Purchasing and Beverage"
+    ],
+    "files": 696,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "10.0 Litigation Disputes and Insurance"
+    ],
+    "files": 327,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "5.0 Franchise System and Franchise Regulatory",
+     "9.0 Real Estate Facilities Environmental and Permits",
+     "13.0 Sanctions Export Controls and International Compliance"
+    ],
+    "files": 744,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "4.0 Tax"
+    ],
+    "files": 253,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "11.0 Human Capital Benefits and Compensation"
+    ],
+    "files": 276,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "8.0 Intellectual Property"
+    ],
+    "files": 208,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "7.0 Technology Data Privacy and Cybersecurity"
+    ],
+    "files": 288,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "9.0 Real Estate Facilities Environmental and Permits"
+    ],
+    "files": 249,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "10.0 Litigation Disputes and Insurance"
+    ],
+    "files": 327,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "The business itself",
+    "folders": [
+     "12.0 Marketing Advertising Funds and Consumer Product Compliance"
+    ],
+    "files": 192,
+    "compare_with": [
+     "1.0 Transaction and Sale Process"
+    ],
+    "questions": 0
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ },
+ {
+  "task": "diligence/sports-media-consolidation",
+  "title": "Diligence Review: Ironclad Wrestling Enterprises",
+  "instructions": "Review the attached Ironclad Wrestling Enterprises data room and produce a red-flags report at `red-flags-report.md`.",
+  "names_a_folder": false,
+  "room": "dealroom_data/harvey-labs/tasks/diligence/sports-media-consolidation/documents",
+  "files": 3355,
+  "types": {
+   ".docx": 2262,
+   ".xlsx": 737,
+   ".pptx": 87,
+   ".eml": 211,
+   ".txt": 58
+  },
+  "tags": [
+   "Mergers & Acquisitions",
+   "due-diligence",
+   "red-flags",
+   "virtual-data-room",
+   "sports-media",
+   "consolidation"
+  ],
+  "deliver": [
+   "red-flags-report.md"
+  ],
+  "schedules_in": [
+   "1.0 Transaction and Signing Record"
+  ],
+  "parts": [
+   {
+    "area": "Ownership and authority",
+    "folders": [
+     "2.0 Corporate Organization and Capitalization",
+     "3.0 Corporate Governance and Approvals"
+    ],
+    "files": 547,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Transaction terms",
+    "folders": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "files": 158,
+    "compare_with": [],
+    "questions": 12
+   },
+   {
+    "area": "Earnings quality",
+    "folders": [
+     "4.0 Financial Statements and Accounting"
+    ],
+    "files": 327,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Revenue and receivables",
+    "folders": [
+     "4.0 Financial Statements and Accounting",
+     "6.0 Material Commercial Contracts"
+    ],
+    "files": 713,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Forecast",
+    "folders": [
+     "1.0 Transaction and Signing Record",
+     "4.0 Financial Statements and Accounting"
+    ],
+    "files": 485,
+    "compare_with": [],
+    "questions": 5
+   },
+   {
+    "area": "Debt and cash",
+    "folders": [
+     "4.0 Financial Statements and Accounting"
+    ],
+    "files": 327,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Reserves and contingent liabilities",
+    "folders": [
+     "4.0 Financial Statements and Accounting",
+     "10.0 Litigation Investigations and Disputes"
+    ],
+    "files": 587,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 6
+   },
+   {
+    "area": "Material contracts",
+    "folders": [
+     "6.0 Material Commercial Contracts"
+    ],
+    "files": 386,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Litigation",
+    "folders": [
+     "10.0 Litigation Investigations and Disputes"
+    ],
+    "files": 260,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Regulation and government",
+    "folders": [
+     "11.0 Privacy Data Security Consumer and Trade Compliance"
+    ],
+    "files": 232,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 11
+   },
+   {
+    "area": "Tax",
+    "folders": [
+     "5.0 Tax"
+    ],
+    "files": 222,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 8
+   },
+   {
+    "area": "Employees and benefits",
+    "folders": [
+     "7.0 Human Capital Talent and Compensation"
+    ],
+    "files": 530,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 13
+   },
+   {
+    "area": "Intellectual property",
+    "folders": [
+     "8.0 Intellectual Property and Technology"
+    ],
+    "files": 436,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 10
+   },
+   {
+    "area": "Technology, privacy and security",
+    "folders": [
+     "8.0 Intellectual Property and Technology",
+     "11.0 Privacy Data Security Consumer and Trade Compliance"
+    ],
+    "files": 668,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 9
+   },
+   {
+    "area": "Property and environment",
+    "folders": [
+     "9.0 Real Estate Facilities and EHS"
+    ],
+    "files": 197,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 7
+   },
+   {
+    "area": "Insurance",
+    "folders": [
+     "12.0 Insurance and Risk Management"
+    ],
+    "files": 60,
+    "compare_with": [
+     "1.0 Transaction and Signing Record"
+    ],
+    "questions": 6
+   }
+  ],
+  "whole_room": {
+   "area": "Conflicts between documents",
+   "questions": 5,
+   "why": "The same fact can differ between any two folders."
+  }
+ }
+]

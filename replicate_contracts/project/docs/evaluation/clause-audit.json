@@ -1,0 +1,338 @@
+{
+  "about": "Blind audit of the first evaluation's clauses (phase 3, Task 6b). label: 'extra' = extracted, not in CUAD; 'control' = extracted and in CUAD. Judges: three independent LLM agents (Claude) that saw only the category, its CUAD question, the quote and its chunk, never the label or the contract. Passages are left out here; contract and quote find them in the CUAD text.",
+  "items": [
+    {
+      "id": "A00",
+      "contract": "LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement",
+      "category": "Non-Disparagement",
+      "label": "extra",
+      "quote": "neither Party will originate any press release concerning the relationship between the Parties or the transactions described in this Agreement without the prior written consent of the other Party",
+      "verdict": "no",
+      "reason": "It only requires consent before a 'press release concerning the relationship'; it says nothing about disparaging the other party."
+    },
+    {
+      "id": "A01",
+      "contract": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+      "category": "Termination For Convenience",
+      "label": "extra",
+      "quote": "Either party may terminate the Agreement without penalty upon thirty (30) days' written notice",
+      "verdict": "no",
+      "reason": "The quote cuts off the condition: termination on 30 days' notice is allowed only 'if regulations or applicable laws ... impede or prohibit said party from performing', so it is conditional, not without cause."
+    },
+    {
+      "id": "A02",
+      "contract": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+      "category": "Exclusivity",
+      "label": "extra",
+      "quote": "Except as expressly stated herein, this Agreement is not exclusive as to either party, and, subject to the express provisions of this Agreement, each party will have the right to conduct any other business in which it may now or hereafter be engaged.",
+      "verdict": "no",
+      "reason": "'this Agreement is not exclusive as to either party' and each party may 'conduct any other business' disclaims exclusivity rather than imposing it."
+    },
+    {
+      "id": "A03",
+      "contract": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement2",
+      "category": "Third Party Beneficiary",
+      "label": "extra",
+      "quote": "This Termination Agreement shall be binding upon and inure to the benefit of the parties hereto and their respective successors and assigns.",
+      "verdict": "no",
+      "reason": "'inure to the benefit of the parties hereto and their respective successors and assigns' only names the parties and their successors, not any non-contracting beneficiary."
+    },
+    {
+      "id": "A04",
+      "contract": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+      "category": "Third Party Beneficiary",
+      "label": "extra",
+      "quote": "All damages or other compensation of any kind recovered in any action, suit or proceeding undertaken under this Article V, or from any settlement or compromise thereof, shall be for the benefit of the Licensor, provided, however, that any compensation granted or awarded in light of any losses incurred by Licensee shall be for the benefit of the Licensee after Licensor's reasonable expenses for taking such action, suit or proceeding have been paid.",
+      "verdict": "no",
+      "reason": "Recoveries are 'for the benefit of the Licensor' or 'the Licensee', and both are contracting parties."
+    },
+    {
+      "id": "A05",
+      "contract": "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement",
+      "category": "Termination For Convenience",
+      "label": "control",
+      "quote": "This Agreement may also be terminated by either party upon ninety (90) days written notice.",
+      "verdict": "yes",
+      "reason": "'may also be terminated by either party upon ninety (90) days written notice' allows termination by notice alone, with no cause required."
+    },
+    {
+      "id": "A06",
+      "contract": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement1",
+      "category": "Post-Termination Services",
+      "label": "control",
+      "quote": "Each Party shall return the Confidential Information, along with all materials derived therefrom, to the disclosing Party upon demand or, destroy them and provide verification of destruction upon the termination of this Agreement at the request of the disclosing Party.",
+      "verdict": "yes",
+      "reason": "'destroy them and provide verification of destruction upon the termination of this Agreement' is an obligation that applies after termination."
+    },
+    {
+      "id": "A07",
+      "contract": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+      "category": "Exclusivity",
+      "label": "extra",
+      "quote": "Application Provider will not feature non-Excite@Home Community Products on the Co-Branded Application without the written permission of Excite@Home.",
+      "verdict": "yes",
+      "reason": "'will not feature non-Excite@Home Community Products ... without the written permission of Excite@Home' bars the provider from working with competing third-party products."
+    },
+    {
+      "id": "A08",
+      "contract": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement1",
+      "category": "Termination For Convenience",
+      "label": "extra",
+      "quote": "the other Party shall have the right to terminate this Agreement by giving written notice to take effect immediately.",
+      "verdict": "no",
+      "reason": "The right to terminate 'by giving written notice to take effect immediately' arises only after insolvency or bankruptcy events that make the party 'in breach', so it is termination for cause."
+    },
+    {
+      "id": "A09",
+      "contract": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+      "category": "Third Party Beneficiary",
+      "label": "control",
+      "quote": "Except as expressly set forth in this Agreement and with the exception of the Affiliates of Bank of America, the Parties do not intend the benefits of this Agreement to inure to any third party, and nothing contained herein shall be construed as creating any right, claim or cause of action in favor of any such other third party, against either of the Parties hereto.",
+      "verdict": "yes",
+      "reason": "'with the exception of the Affiliates of Bank of America' carves out non-contracting affiliates as intended beneficiaries who can hold rights against the parties."
+    },
+    {
+      "id": "A10",
+      "contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+      "category": "Price Restrictions",
+      "label": "extra",
+      "quote": "The advertising policies (including rates and procedures) applicable to VerticalNet's sale of advertising for the Neoforma Sites will be established by Neoforma (the \"Neoforma Advertising Policies\").",
+      "verdict": "unclear",
+      "reason": "Neoforma sets the 'rates' for its own ad inventory that VerticalNet sells as agent, so it is unclear that any party's power to raise or reduce prices is restricted."
+    },
+    {
+      "id": "A11",
+      "contract": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+      "category": "Post-Termination Services",
+      "label": "extra",
+      "quote": "all payment obligations under Section 5 that pertain to Services provided or otherwise accrue prior to the effective date of expiration or termination of this Agreement shall survive such expiration or termination.",
+      "verdict": "yes",
+      "reason": "'all payment obligations ... shall survive such expiration or termination' is a post-termination payment obligation."
+    },
+    {
+      "id": "A12",
+      "contract": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+      "category": "Price Restrictions",
+      "label": "extra",
+      "quote": "Fees for services, other than Maintenance Services listed in SCHEDULE A, B and D or an Order are subject to the standard of measurement\n\nor evaluation applicable to the commercial production and sale of similar Products and services provided by Supplier under this Agreement (\"Industry Benchmarking\") at any time at Bank of America's option, and may be reduced based on the results.",
+      "verdict": "yes",
+      "reason": "Service fees are 'subject to ... Industry Benchmarking ... and may be reduced based on the results', which constrains the supplier's pricing."
+    },
+    {
+      "id": "A13",
+      "contract": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+      "category": "Non-Disparagement",
+      "label": "extra",
+      "quote": "Licensee shall not knowingly (a) use the Licensed Domain Names in any manner that tarnishes, degrades, disparages or reflects adversely on Licensor or Licensor's business or reputation",
+      "verdict": "yes",
+      "reason": "Licensee 'shall not knowingly ... use the Licensed Domain Names in any manner that ... disparages ... Licensor or Licensor's business or reputation'."
+    },
+    {
+      "id": "A14",
+      "contract": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+      "category": "Termination For Convenience",
+      "label": "extra",
+      "quote": "the Party not directly affected by the Force Majeure Event may terminate this Agreement with regard to any relevant Master Purchase Commitments or Purchase Orders.",
+      "verdict": "no",
+      "reason": "Termination is triggered by a 'Force Majeure Event', not available at will on notice."
+    },
+    {
+      "id": "A15",
+      "contract": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+      "category": "Exclusivity",
+      "label": "extra",
+      "quote": "Such Master Purchase Commitments and any Purchase Orders issued against such Commitments shall be subject exclusively to the terms and conditions of this Agreement.",
+      "verdict": "no",
+      "reason": "'subject exclusively to the terms and conditions of this Agreement' is an order-of-precedence clause, not an exclusive dealing commitment."
+    },
+    {
+      "id": "A16",
+      "contract": "LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT",
+      "category": "Non-Disparagement",
+      "label": "extra",
+      "quote": "none of the Parties may make any public announcement or statement regarding this Agreement or any relationship with this Agreement.",
+      "verdict": "no",
+      "reason": "This bans any 'public announcement or statement regarding this Agreement' without consent, which is a publicity or confidentiality term, not a ban on disparagement."
+    },
+    {
+      "id": "A17",
+      "contract": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+      "category": "Price Restrictions",
+      "label": "extra",
+      "quote": "PNC will not issue any Purchase Orders, nor be required to issue any Purchase Orders to Supplier until PNC and Supplier have agreed on required Ingredient Specifications and any associated price and/or term adjustment.",
+      "verdict": "no",
+      "reason": "The sentence only conditions issuing 'Purchase Orders' on agreement after a specification change; it restricts ordering, not either party's ability to raise or reduce prices."
+    },
+    {
+      "id": "A18",
+      "contract": "NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP AGREEMENT",
+      "category": "Post-Termination Services",
+      "label": "extra",
+      "quote": "All payments that would be due pursuant to Sections 5(b) - (d) up to the date of any termination or expiration of this Agreement will be payable in full within thirty (30) days following such termination or expiration.",
+      "verdict": "yes",
+      "reason": "'payable in full within thirty (30) days following such termination or expiration' is a post-termination payment commitment."
+    },
+    {
+      "id": "A19",
+      "contract": "GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT",
+      "category": "Exclusivity",
+      "label": "extra",
+      "quote": "Client will be promoted in the Excite Shopping Channel and the WebCrawler Shopping Channel",
+      "verdict": "no",
+      "reason": "'Client will be promoted in the Excite Shopping Channel' describes promotional placements with no exclusivity or restriction on third parties."
+    },
+    {
+      "id": "A20",
+      "contract": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+      "category": "Exclusivity",
+      "label": "control",
+      "quote": "Licensor hereby grants to Licensee, and Licensee hereby accepts from Licensor, an exclusive, non-transferable (except as set forth in Section 10.7) and non-sublicensable (except as provided in Section 2.1(c)) license to use the Licensed Domain Names in connection with the Business during the Term.",
+      "verdict": "yes",
+      "reason": "An 'exclusive ... license to use the Licensed Domain Names' implicitly stops the licensor from licensing the same rights to third parties during the Term."
+    },
+    {
+      "id": "A21",
+      "contract": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+      "category": "Price Restrictions",
+      "label": "extra",
+      "quote": "The parties shall establish by mutual agreement prices for the sale of Untargeted Offers for display in the Co-Branded Application.",
+      "verdict": "unclear",
+      "reason": "Prices are 'established by mutual agreement', which implicitly stops unilateral pricing, but no express restriction on raising or reducing prices is stated."
+    },
+    {
+      "id": "A22",
+      "contract": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+      "category": "Third Party Beneficiary",
+      "label": "extra",
+      "quote": "Nothing in this Agreement is intended\nto confer benefits, rights or remedies unto any person or entity other than the\nparties and their permitted successors and assigns.",
+      "verdict": "no",
+      "reason": "'Nothing in this Agreement is intended to confer benefits ... other than the parties' is an express disclaimer of third-party beneficiaries."
+    },
+    {
+      "id": "A23",
+      "contract": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_POWEROF",
+      "category": "Post-Termination Services",
+      "label": "extra",
+      "quote": "The obligations of the Adviser under this paragraph shall survive the termination of this Limited Power of Attorney with respect to actions taken by FASC on behalf of the Adviser during the term of this Limited Power of Attorney.",
+      "verdict": "yes",
+      "reason": "'The obligations of the Adviser under this paragraph shall survive the termination' keeps the indemnity obligation in force after termination."
+    },
+    {
+      "id": "A24",
+      "contract": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+      "category": "Price Restrictions",
+      "label": "extra",
+      "quote": "such fees shall be commercially reasonable and (ii) such fees shall not exceed the fees charged by Licensor to unaffiliated third parties for use of the Licensed Content, taking into account any other consideration received by Licensor (including, but not limited to, discounted services offerings from the third party).",
+      "verdict": "yes",
+      "reason": "Any fees 'shall not exceed the fees charged by Licensor to unaffiliated third parties', which is an explicit price cap."
+    },
+    {
+      "id": "A25",
+      "contract": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+      "category": "Post-Termination Services",
+      "label": "control",
+      "quote": "Upon termination (but not expiration) of this Agreement for any reason, Licensee shall be entitled to use the Licensed Domain Names and Licensed Content for a limited period of time, not to exceed ninety (90) days, during which it shall diligently work to transition to another solution.",
+      "verdict": "yes",
+      "reason": "'for a limited period of time, not to exceed ninety (90) days, during which it shall diligently work to transition' is a post-termination transition/wind-down."
+    },
+    {
+      "id": "A26",
+      "contract": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+      "category": "Termination For Convenience",
+      "label": "extra",
+      "quote": "Licensor may terminate this Agreement at any time",
+      "verdict": "no",
+      "reason": "'Licensor may terminate this Agreement at any time' continues 'in the event that the Licensee is in material default or breach', so it is termination for breach."
+    },
+    {
+      "id": "A27",
+      "contract": "LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement",
+      "category": "Post-Termination Services",
+      "label": "extra",
+      "quote": "In the event this Agreement is terminated in accordance with Section 7.1 [DEFINITIONS], LeadersOnline shall make a payment of all amounts of LeadersOnline- VerticalNet Revenues received through the date of termination, up to the amount of the Guaranteed Amount",
+      "verdict": "yes",
+      "reason": "'In the event this Agreement is terminated ... LeadersOnline shall make a payment' is a payment obligation triggered by termination."
+    },
+    {
+      "id": "A28",
+      "contract": "LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT",
+      "category": "Termination For Convenience",
+      "label": "extra",
+      "quote": "The Parties decide not to extend it upon its expiry;",
+      "verdict": "no",
+      "reason": "'The Parties decide not to extend it upon its expiry' is a joint non-renewal at expiry, not a unilateral right to terminate early on notice."
+    },
+    {
+      "id": "A29",
+      "contract": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+      "category": "Third Party Beneficiary",
+      "label": "extra",
+      "quote": "Nothing in this Agreement is intended to confer benefits, rights or remedies unto any person or entity other than the parties and their successors and permitted assigns.",
+      "verdict": "no",
+      "reason": "'Nothing in this Agreement is intended to confer benefits ... other than the parties' disclaims any third-party beneficiary."
+    },
+    {
+      "id": "A30",
+      "contract": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+      "category": "Post-Termination Services",
+      "label": "extra",
+      "quote": "In the event of such a termination, Supplier shall continue performance of any nonterminated portion of the Purchase Order, or any nonterminated Purchase Orders, and the quantity of Ingredient ordered and so terminated shall be deducted against any relevant Master Purchase Commitment.",
+      "verdict": "no",
+      "reason": "It concerns terminating a 'Purchase Order in whole or in part' and continuing the 'nonterminated portion', not obligations after the Agreement terminates or expires."
+    },
+    {
+      "id": "A31",
+      "contract": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+      "category": "Non-Disparagement",
+      "label": "extra",
+      "quote": "Licensee shall not knowingly (a) use the Licensed Domain Names in any manner that tarnishes, degrades, disparages or reflects adversely on Licensor or Licensor's business or reputation",
+      "verdict": "yes",
+      "reason": "Same clause as A13: Licensee shall not use the domains in a manner that 'disparages or reflects adversely on Licensor'."
+    },
+    {
+      "id": "A32",
+      "contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+      "category": "Third Party Beneficiary",
+      "label": "extra",
+      "quote": "Nothing in this Agreement is intended to confer benefits, rights or remedies unto any person or entity other than the Parties and their permitted successors and assigns.",
+      "verdict": "no",
+      "reason": "'NO THIRD PARTY BENEFICIARIES. Nothing in this Agreement is intended to confer benefits ... other than the Parties' is a disclaimer."
+    },
+    {
+      "id": "A33",
+      "contract": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+      "category": "Exclusivity",
+      "label": "control",
+      "quote": "During the Term hereof and for a period of six (6) months following the termination of this Agreement or the discontinuation of any of the Company Products, (i) the Reseller shall have the exclusive right to commission for any Registered Referrals, (ii) the Company shall not market, promote, sell, or distribute Company Products or solicit or procure orders for the Company Products, or for any product(s) or service(s) similar to the Company Products, in the Territory other than through the Reseller and pursuant to this Agreement, except with the prior written consent of the Reseller, and (iii) without limitation to the foregoing, the Company shall not, directly or through other parties (whether agents, representatives, intermediaries, resellers or other parties), market, promote, sell, distribute, solicit or procure orders to any existing or prospective customer of the Reseller.",
+      "verdict": "yes",
+      "reason": "'the Company shall not market, promote, sell, or distribute Company Products ... in the Territory other than through the Reseller' is an exclusive dealing commitment that also runs for six months after termination."
+    },
+    {
+      "id": "A34",
+      "contract": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+      "category": "Termination For Convenience",
+      "label": "control",
+      "quote": "Either Party may terminate this agreement for non-cause with a sixty (60) written notice.",
+      "verdict": "yes",
+      "reason": "'Either Party may terminate this agreement for non-cause with a sixty (60) written notice' is express termination without cause."
+    },
+    {
+      "id": "A35",
+      "contract": "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement",
+      "category": "Exclusivity",
+      "label": "extra",
+      "quote": "Bravatek agrees to serve as a non-exclusive project sales lead finder for COMPANY.",
+      "verdict": "no",
+      "reason": "'serve as a non-exclusive project sales lead finder' states the relationship is non-exclusive."
+    },
+    {
+      "id": "A36",
+      "contract": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+      "category": "Non-Disparagement",
+      "label": "extra",
+      "quote": "Each of the parties acknowledge that the disclaimers and limitations set forth in this Section 6 are an essential element of this Agreement between the parties and that the parties would not have entered into this Agreement without such disclaimers and limitations.",
+      "verdict": "no",
+      "reason": "It only states that 'the disclaimers and limitations ... are an essential element'; it has nothing to do with disparagement."
+    }
+  ]
+}

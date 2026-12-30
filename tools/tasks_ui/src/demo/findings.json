@@ -1,0 +1,188 @@
+[
+ {
+  "issue_id": "RF-00",
+  "title": "Adjusted EBITDA Add-Backs and Change-of-Control Severance Discrepancy",
+  "status": "confirmed_red_flag",
+  "category": "Financial/Valuation",
+  "severity": "High",
+  "summary": "The adjusted EBITDA figures presented in the Confidential Information Memorandum ($22.8 million) and the detailed EBITDA Bridge & Adjustments schedule ($23.8 million) differ by $1.0 million. This discrepancy is attributed to management's inclusion of non-qualifying add-backs under the Credit Agreement definition, including normalization adjustments to owner and officer compensation and one-time cost savings. Additionally, the Change-of-Control severance obligation of $3.775 million is not classified as a seller transaction expense or buyer-borne cost in the LOI or data package, creating a potential liability exposure for the buyer.",
+  "financial_exposure": "$4.775 million (includes $1.0 million EBITDA discrepancy and $3.775 million CoC severance obligation)",
+  "exposure_usd": 4775000.0,
+  "support_docs": [
+   "credit-agreement-summary.docx",
+   "qoe-data-request-response.xlsx",
+   "confidential-information-memorandum.docx",
+   "executed-loi.docx"
+  ],
+  "verified_quotes": [
+   {
+    "doc_id": "credit-agreement-summary.docx",
+    "location": "Section 38",
+    "quote": "The Credit Agreement expressly provides that the following items shall not be added back or otherwise included in the calculation of Consolidated EBITDA: (i) management fees, consulting fees, or transaction-related fees paid to equity holders; (ii) one-time cost savings, synergies, or restructuring adjustments; (iii) add-backs for discontinued operations or service line wind-downs; (iv) normalization adjustments to owner or officer compensation; and (v) any adjustments not in accordance with GAAP."
+   },
+   {
+    "doc_id": "qoe-data-request-response.xlsx",
+    "location": "Sheet: EBITDA Bridge & Adjustments | R21",
+    "quote": "Per management, the Confidential Information Memorandum references adjusted EBITDA of $22,800 ($000s) = $22.8M. The schedule above shows adjusted EBITDA of $23,800 ($000s) = $23.8M, a difference of $1,000 ($000s) = $1.0M."
+   },
+   {
+    "doc_id": "qoe-data-request-response.xlsx",
+    "location": "Sheet: Executive Compensation | R12",
+    "quote": "All five employment agreements define 'Change of Control' to include a stock sale of greater than 50% of outstanding equity. The proposed 100% stock acquisition by Sycamore Capital would trigger all five CoC severance payments totaling $3,775.0 ($000s) = $3,775,000."
+   }
+  ],
+  "recommended_action": "Clarify the classification of the $3.775 million Change-of-Control severance obligation in the LOI and include a specific indemnification clause or escrow holdback to address the $1.0 million EBITDA discrepancy and the CoC severance liability.",
+  "open_questions": "Is the $1.0 million EBITDA discrepancy attributable to non-qualifying add-backs? Has the LOI been updated to address the CoC severance obligation classification?"
+ },
+ {
+  "issue_id": "RF-00",
+  "title": "Untransferred Permit and Environmental Liability Exposure",
+  "status": "confirmed_red_flag",
+  "category": "Environmental/Regulatory",
+  "severity": "High",
+  "summary": "The Utah Division of Waste Management Permit No. UTH-0441 for the Salt Lake City transfer station, originally issued to Pinnacle Waste Solutions, LLC, has not been formally transferred to Ridgeline Environmental Services, Inc. (RES). RES is currently operating under Pinnacle's permit, which raises regulatory compliance concerns and potential liability exposure. This untransferred permit is highlighted in the real-property-lease-schedule.docx and referenced in the Environmental Permit Schedule (Data Room Item 2.07). Additionally, the lease for the facility contains a consent-to-assignment/change-of-control clause requiring landlord approval, which could delay or complicate the transfer process. The facility supports approximately $16.2 million in annual revenue, and any disruption could significantly impact operations and revenue. The lack of formal permit transfer could also trigger regulatory scrutiny or enforcement actions.",
+  "financial_exposure": "Approximately $16.2 million in annual revenue at risk due to potential disruption of operations at the Salt Lake City transfer station.",
+  "exposure_usd": 16200000.0,
+  "support_docs": [
+   "real-property-lease-schedule.docx",
+   "org-chart-equity-structure.docx",
+   "customer-contract-summary.xlsx"
+  ],
+  "verified_quotes": [
+   {
+    "doc_id": "real-property-lease-schedule.docx",
+    "location": "Section 4.2",
+    "quote": "Hazardous Waste Permit Cross-Reference. The Utah Division of Waste Management Permit No. UTH-0441 for the Salt Lake City transfer station was originally issued to Pinnacle Waste Solutions, LLC and has not been formally transferred to RES. The Company is currently operating the facility under Pinnacle's permit."
+   },
+   {
+    "doc_id": "org-chart-equity-structure.docx",
+    "location": "Section 4.4",
+    "quote": "Certain permits and licenses originally issued to Pinnacle Waste Solutions, LLC are in the process of being transferred to RES. See Environmental Permit Schedule (Data Room Document 3.1) for current status of all permits, including those originally issued to Pinnacle."
+   },
+   {
+    "doc_id": "customer-contract-summary.xlsx",
+    "location": "Row 86",
+    "quote": "Disruption to this facility could affect ~$16.2M of annual revenue."
+   }
+  ],
+  "recommended_action": "Require RES to formally transfer the Utah Division of Waste Management Permit No. UTH-0441 to RES prior to closing, and obtain landlord approval for the change-of-control clause in the lease. Include this as a closing condition and consider an escrow holdback to cover potential liabilities arising from the untransferred permit.",
+  "open_questions": "What is the current status of the permit transfer process? Has RES obtained any preliminary approvals from the landlord or regulatory authorities for the transfer? Are there any known regulatory or compliance risks associated with operating under Pinnacle's permit?"
+ },
+ {
+  "issue_id": "RF-00",
+  "title": "Discrepancy in EBITDA Add-Backs and Credit Agreement Compliance",
+  "status": "confirmed_red_flag",
+  "category": "Financial/Valuation",
+  "severity": "High",
+  "summary": "The Credit Agreement defines Consolidated EBITDA with strict limitations on add-backs, excluding several items included in management's adjusted EBITDA. Specifically, the $5.4 million in add-backs used to derive the $22.8 million adjusted EBITDA figure include non-qualifying items such as litigation settlement costs ($1.2 million), owner compensation normalization ($950,000), ERP implementation costs ($650,000), Pinnacle acquisition-related expenses ($800,000), and asbestos abatement wind-down costs ($1.8 million). Only up to $500,000 of these could qualify as non-recurring extraordinary charges under the Credit Agreement. This discrepancy results in a materially higher leverage ratio when using the bank's definition of EBITDA (2.10x) compared to the management-adjusted EBITDA (1.62x to 1.70x). This misalignment could misrepresent covenant compliance and financial health to the acquirer.",
+  "financial_exposure": "$5.4 million in non-qualifying EBITDA add-backs; leverage ratio discrepancy of up to 0.5x (1.62x vs. 2.10x)",
+  "exposure_usd": 5400000.0,
+  "support_docs": [
+   "credit-agreement-summary.docx"
+  ],
+  "verified_quotes": [
+   {
+    "doc_id": "credit-agreement-summary.docx",
+    "location": "Section 4. Definition of EBITDA (Bank Definition)",
+    "quote": "Consolidated EBITDA is defined in Section 1.01 of the Credit Agreement as consolidated net income of the Borrower and its subsidiaries, determined in accordance with GAAP, plus, to the extent deducted in calculating consolidated net income: (a) interest expense, (b) income tax expense, (c) depreciation and amortization expense, (d) non-cash stock-based compensation expense, and (e) non-recurring, extraordinary losses or charges in an aggregate amount not to exceed $500,000 in any fiscal year."
+   },
+   {
+    "doc_id": "credit-agreement-summary.docx",
+    "location": "Section 4. Definition of EBITDA (Bank Definition)",
+    "quote": "Management's adjusted EBITDA of $22.8 million (as presented in the Confidential Information Memorandum) or $23.8 million (per the detailed adjustment schedule) includes approximately $5.4 million in adjustments that do not qualify under the Credit Agreement definition."
+   }
+  ],
+  "recommended_action": "Revise the EBITDA calculation methodology in the transaction documentation to align with the Credit Agreement's definition of Consolidated EBITDA. Require the seller to provide a reconciliation of management-adjusted EBITDA to the bank-defined EBITDA, and include a covenant compliance certification in the closing deliverables. Consider a holdback or indemnity for potential covenant breaches or restatements arising from the use of non-qualifying add-backs.",
+  "open_questions": "Should the acquirer request a third-party audit of the EBITDA add-backs to confirm compliance with the Credit Agreement's definition? Are there any material liabilities or obligations related to the excluded add-backs that should be further investigated?"
+ },
+ {
+  "issue_id": "RF-00",
+  "title": "Unaccrued Environmental Remediation Liability at Grand Junction Facility",
+  "status": "confirmed_red_flag",
+  "category": "Environmental/Regulatory",
+  "severity": "High",
+  "summary": "The environmental-permit-schedule.docx discloses a 2019 Phase II ESA identifying subsurface contamination at the Grand Junction facility, with estimated remediation costs of $1.8 million to $2.6 million. As of September 30, 2024, the Company has accrued $3.2 million on its balance sheet for environmental remediation obligations across all facilities. However, the accrued amount may not fully cover the Grand Junction site's remediation costs, particularly if the contamination plume has expanded since the 2019 assessment. The litigation-regulatory-summary.docx is referenced for further details on the CDPHE administrative proceeding, but no specific accrual or reserve for this matter is explicitly stated in the retrieved documents. This discrepancy raises concerns about the adequacy of the Company’s environmental liability reserves.",
+  "financial_exposure": "The estimated remediation cost range for the Grand Junction site is $1.8 million to $2.6 million. If the Company has not separately accrued for this site, the unaccrued liability could represent a material understatement of environmental obligations.",
+  "exposure_usd": 1800000.0,
+  "support_docs": [
+   "environmental-permit-schedule.docx",
+   "litigation-regulatory-summary.docx"
+  ],
+  "verified_quotes": [
+   {
+    "doc_id": "environmental-permit-schedule.docx",
+    "location": "Compliance History Notes",
+    "quote": "The estimated remediation cost range identified in the 2019 Phase II ESA was $1.8 million to $2.6 million."
+   },
+   {
+    "doc_id": "environmental-permit-schedule.docx",
+    "location": "Facility Ownership and Environmental Condition",
+    "quote": "As of September 30, 2024, the Company has accrued $3.2 million on its balance sheet for environmental remediation obligations across all facilities."
+   }
+  ],
+  "recommended_action": "Request a detailed reserve schedule for environmental remediation obligations, including site-specific accruals for the Grand Junction facility. Consider requiring an updated Phase II ESA for the Grand Junction site and a reserve adjustment based on the findings. Include a closing condition requiring the Company to provide a reserve certification and an updated environmental site assessment for the Grand Junction facility.",
+  "open_questions": "Has the Company separately accrued for the Grand Junction site's remediation costs? Has the contamination plume expanded since the 2019 assessment? What is the current status of the CDPHE administrative proceeding and any potential penalties?"
+ },
+ {
+  "issue_id": "RF-00",
+  "title": "Change-of-Control Severance Obligations and Classification Uncertainty",
+  "status": "confirmed_red_flag",
+  "category": "Employment/Labor",
+  "severity": "High",
+  "summary": "The employment agreements for five executives (Derek Calloway, Jason Calloway, Patricia Engel, Kurt Dillon, and Sandra Oakes) contain change-of-control severance obligations totaling $3,775,000. These obligations are triggered by the proposed 100% stock acquisition by Sycamore Capital. However, the LOI and data package do not clarify whether these payments are classified as seller transaction expenses or buyer-borne costs. This ambiguity could lead to unexpected financial exposure for either party at closing.",
+  "financial_exposure": "Up to $3,775,000 in change-of-control severance obligations",
+  "exposure_usd": 3775000.0,
+  "support_docs": [
+   "employment-agreements-summary.docx",
+   "qoe-data-request-response.xlsx",
+   "executed-loi.docx"
+  ],
+  "verified_quotes": [
+   {
+    "doc_id": "employment-agreements-summary.docx",
+    "location": "Section 8",
+    "quote": "Aggregate Change-of-Control Severance Summary: Derek Calloway (CEO) | $1,312,500 | Single trigger — payable at closing; Jason Calloway (COO) | $1,312,500 | Single trigger — payable at closing; Patricia Engel (CFO) | $425,000 | Double trigger; Kurt Dillon (VP Ops) | $375,000 | Double trigger; Sandra Oakes (VP BD) | $350,000 | Double trigger; Total | $3,775,000."
+   },
+   {
+    "doc_id": "qoe-data-request-response.xlsx",
+    "location": "Executive Compensation | R12",
+    "quote": "Total Change-of-Control Severance Obligation: $3,775.0 ($000s) = $3,775,000. Classification of these payments (seller transaction expense vs. buyer-borne cost) has not been addressed in the LOI or this data package."
+   }
+  ],
+  "recommended_action": "Clarify in the definitive agreement whether the change-of-control severance obligations are classified as seller transaction expenses or buyer-borne costs. If not resolved, consider including a specific closing condition requiring the parties to agree on the classification and allocate the responsibility accordingly.",
+  "open_questions": "What is the intended classification of the change-of-control severance obligations (seller transaction expense or buyer-borne cost)? Has the buyer's counsel reviewed the employment agreements to confirm the triggering conditions and payment obligations?"
+ },
+ {
+  "issue_id": "RF-00",
+  "title": "Insurance Exclusion for Gradual Contamination and Change-of-Control Coverage Gap",
+  "status": "confirmed_red_flag",
+  "category": "Environmental/Regulatory",
+  "severity": "High",
+  "summary": "The insurance-program-summary.docx explicitly excludes coverage for pollution conditions arising from gradual contamination at owned or operated facilities, including the Grand Junction headquarters. This exclusion applies to historical contamination, subsurface soil contamination, and groundwater contamination that developed over a period exceeding 72 hours. Additionally, the policy is a claims-made policy with a 60-day reporting window post-policy expiration, and an optional 36-month extended reporting period (tail) available for an additional premium. The umbrella policy does not provide excess coverage over the Pollution Legal Liability (PLL) policy, and the PLL policy is the sole coverage for pollution-related claims. The change-of-control clause in the insurance program requires prompt notification to the carrier to ensure continuity of coverage for existing operations and liabilities. However, new or expanded operations or exposures acquired as a result of the transaction may not be automatically covered and may require policy endorsement or separate underwriting. The proposed acquisition of 100% of the equity of RES by Sycamore Capital Partners, LP would trigger the change-of-control clause under the credit agreement and may require policy endorsements or additional underwriting to ensure coverage for new or expanded operations.",
+  "financial_exposure": "The potential financial exposure from the exclusion of gradual contamination coverage is significant, as it could leave the company vulnerable to substantial liabilities related to historical contamination. The exact dollar amount of these liabilities is not quantified in the provided documents, but the exclusion could result in uncovered costs for remediation, regulatory fines, and legal defense. Additionally, the change-of-control clause may require additional premiums for extended reporting periods or policy endorsements, which could increase the overall cost of insurance.",
+  "exposure_usd": null,
+  "support_docs": [
+   "insurance-program-summary.docx",
+   "credit-agreement-summary.docx"
+  ],
+  "verified_quotes": [
+   {
+    "doc_id": "insurance-program-summary.docx",
+    "location": "Section 4: Pollution Legal Liability",
+    "quote": "The policy explicitly excludes coverage for any pollution condition at an owned or operated facility of the Named Insured that constitutes a gradual release, migration, or discharge of contaminants, including but not limited to conditions arising from historical contamination, subsurface soil contamination, or groundwater contamination that developed or commenced over a period exceeding 72 hours, regardless of when such condition is first discovered."
+   },
+   {
+    "doc_id": "insurance-program-summary.docx",
+    "location": "Section 8: Change of Control / Assignment Provisions",
+    "quote": "In the event of a change of control, the insurance policies will continue for the remainder of the current policy period for operations and liabilities existing as of the date of the change of control. However, new or expanded operations, facilities, or exposures acquired as a result of the transaction may not be automatically covered and may require policy endorsement or separate underwriting."
+   },
+   {
+    "doc_id": "credit-agreement-summary.docx",
+    "location": "Application to Proposed Transaction",
+    "quote": "The Change of Control definition would be triggered by the proposed acquisition of 100% of the outstanding equity of RES by Sycamore Capital Partners, LP. The proposed transaction contemplates the acquisition of all outstanding equity interests from Derek Calloway (32.5%), Jason Calloway (32.5%), and the Calloway Family Trust (35%), such that Sycamore would acquire 100% of the equity interests in the Borrower. This would trigger clause (c) of the Change of Control definition (acquisition of 50% or more by a person or group) and clause (a) (the Calloway fami"
+   }
+  ],
+  "recommended_action": "The recommended action is to obtain policy endorsements or additional underwriting to ensure coverage for new or expanded operations and exposures resulting from the change of control. Additionally, the company should consider purchasing an extended reporting period (tail) for the pollution legal liability policy to cover any pollution conditions that may arise from historical contamination. The company should also conduct a thorough environmental assessment to identify any potential contamination issues and ensure that appropriate remediation measures are in place.",
+  "open_questions": "The exact dollar amount of potential liabilities related to historical contamination is not quantified in the provided documents. Further assessment is needed to determine the extent of these liabilities and the cost of remediation. Additionally, the company should confirm with the insurance carrier whether the proposed acquisition will require policy endorsements or additional underwriting to ensure coverage for new or expanded operations."
+ }
+]

@@ -1,0 +1,68 @@
+{
+  "graphrag": {
+    "agreement_date:lejuholdingsltd_03_12_2014-ex-10.34-internet channel cooperation agreement": {
+      "cause": "agent", "note": "The graph has no agreement date for this contract; the agent read get_contract_details, took the empty field as the answer and never searched the text, which states April 29, 2010."},
+    "agreement_date:cardlyticsinc_20180112_s-1_ex-10.16_11002987_ex-10.16_maintenance agreement1": {
+      "cause": "agent", "note": "Answered from the filter_contracts quote ('entered into as of the Effective Date') without searching the text for the date itself."},
+    "expiration_date:netgrocerinc_07_31_1998-ex-10.15-sponsorship agreement": {
+      "cause": "agent", "note": "The graph has no expiration date (phase 3 expiration recall is 25%); the agent took the null field as the answer instead of searching the term clause."},
+    "contracts_of_party:federated investment management": {
+      "cause": "extraction", "note": "The limited power of attorney's graph lacks Federated Investment Management as a party, so the filter misses that document."},
+    "count_party_clause:excite:Revenue/Profit Sharing": {
+      "cause": "extraction", "note": "The graph also has a Revenue/Profit Sharing clause in the Vitamin Shoppe agreement, which CUAD does not mark (3 instead of 2)."},
+    "parties_with_clause:Warranty Duration": {
+      "cause": "extraction", "note": "The clause was not extracted from the Cardlytics agreement (kept only in a schedule) nor from the VerticalNet-Converge agreement; Cardlytics is also missing as a party of its main agreement."},
+    "contracts_of_party:bank of america n a": {
+      "cause": "tool", "note": "The count (4) is right, but two documents share the title 'Software License, Customization and Maintenance Agreement', so the agent listed one title twice and the customization schedule under it."},
+    "parties_with_clause:Irrevocable Or Perpetual License": {
+      "cause": "extraction", "note": "Cardlytics is missing as a party of its main agreement, and the VerticalNet maintenance agreement names 'VerticalNet Enterprises' where CUAD has 'Vertical Enterprises (VerticalNet Solutions)'."},
+    "count_party_clause:cardlytics:Affiliate License-Licensee": {
+      "cause": "extraction", "note": "The clause is in the graph, but its contract lacks Cardlytics as a party (the preamble calls it 'Supplier'), so a filter on Cardlytics counts 0."},
+    "parties_with_clause:No-Solicit Of Customers": {
+      "cause": "extraction", "note": "The graph also has a No-Solicit Of Customers clause in the CyberShop agreement, which CUAD does not mark."},
+    "count_party_clause:premier nutrition:Volume Restriction": {
+      "cause": "extraction", "note": "The graph has a Volume Restriction clause in a Bellring amendment, which CUAD does not mark (1 instead of 0)."},
+    "parties_with_clause:Competitive Restriction Exception": {
+      "cause": "extraction", "note": "The clause was not extracted from the e-centives and NetGrocer agreements."},
+    "contracts_of_party:bravatek solutions": {
+      "cause": "extraction", "note": "The reseller agreement's graph has only i3 Integrative Creative Solutions as a party: Bravatek, the reseller agreement's other party, is missing."},
+    "parties_with_clause:Unlimited/All-You-Can-Eat-License": {
+      "cause": "extraction", "note": "The clause was not extracted from the VerticalNet-Converge maintenance agreement, the only contract CUAD marks."}
+  },
+  "rag": {
+    "expiration_date:leadersonlineinc_20000427_s-1a_ex-10.8_4991089_ex-10.8_co-branding agreement": {
+      "cause": "retrieval", "note": "The passages found mention the renewal notice but not the end of the initial term."},
+    "contracts_of_party:federated investment management": {
+      "cause": "retrieval", "note": "Found 2 of the 4 documents ('at least two')."},
+    "count_party_clause:excite:Revenue/Profit Sharing": {
+      "cause": "retrieval", "note": "Counted 4 from passages that mention payments, without a way to tell which are revenue sharing in which contract."},
+    "parties_with_clause:Warranty Duration": {
+      "cause": "retrieval", "note": "Listed the defined terms of the passages found ('Licensee and Licensor', 'Excite and Sponsor') instead of the parties."},
+    "contracts_of_party:bank of america n a": {
+      "cause": "retrieval", "note": "Found the main agreement only; the three schedules are separate documents."},
+    "count_by_law:North Carolina": {
+      "cause": "retrieval", "note": "Ten searches; counted 2 contracts where CUAD marks 1."},
+    "count_party_clause:federated advisory services:Insurance": {
+      "cause": "retrieval", "note": "Counted a passage that is not an insurance clause."},
+    "parties_with_clause:Irrevocable Or Perpetual License": {
+      "cause": "retrieval", "note": "Found 2 of the 3 contracts and named parties by their defined terms ('Supplier', 'VNE')."},
+    "contracts_of_party:excite": {
+      "cause": "retrieval", "note": "Missed the Vitamin Shoppe agreement and added the e-centives co-branding agreement, whose title mentions Excite@Home."},
+    "count_by_law:Pennsylvania": {
+      "cause": "retrieval", "note": "Found 6 of the 8 contracts."},
+    "count_party_clause:cardlytics:Affiliate License-Licensee": {
+      "cause": "retrieval", "note": "Counted 2 from passages about affiliates; CUAD marks 1."},
+    "parties_with_clause:No-Solicit Of Customers": {
+      "cause": "retrieval", "note": "Found a CyberShop passage, missed the e-centives agreement."},
+    "count_party_clause:premier nutrition:Volume Restriction": {
+      "cause": "retrieval", "note": "Counted a purchase order passage as a volume restriction."},
+    "parties_with_clause:Competitive Restriction Exception": {
+      "cause": "retrieval", "note": "The search found no passage it read as an exception."},
+    "contracts_of_party:bravatek solutions": {
+      "cause": "retrieval", "note": "Found the two strategic alliance agreements, not the reseller agreement."},
+    "count_by_law:Texas": {
+      "cause": "retrieval", "note": "Found 1 of the 2 contracts."},
+    "parties_with_clause:Unlimited/All-You-Can-Eat-License": {
+      "cause": "retrieval", "note": "The search found no passage it read as an unlimited license."}
+  }
+}

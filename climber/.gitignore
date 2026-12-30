@@ -1,0 +1,5 @@
+data/*.npz
+runs/
+ui/node_modules/
+__pycache__/
+_to_delete/

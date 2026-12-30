@@ -46,7 +46,7 @@ class TestStrategyRouter(unittest.TestCase):
             self.assertEqual(prof.top_folder_count, 2)
             self.assertEqual(prof.xlsx_count, 1)
 
-    def test_balanced_spreadsheet_vdr_with_high_concurrency_selects_beam_search(self) -> None:
+    def test_large_vdr_selects_matter_dossier_audit(self) -> None:
         prof = CorpusProfile(
             documents_dir="/tmp/vdr",
             doc_count=2600,
@@ -60,10 +60,10 @@ class TestStrategyRouter(unittest.TestCase):
             folder_gini=0.18,
         )
         rec = recommend_strategy(prof, budget_usd=10.0, concurrency=12)
-        self.assertEqual(rec.strategy, "beam_search")
-        self.assertIn("beam_width", rec.recommended_params)
+        self.assertEqual(rec.strategy, "matter_dossier_audit")
+        self.assertEqual(rec.recommended_params["max_canonical_matters"], 45)
 
-    def test_skewed_email_heavy_or_tight_budget_vdr_selects_mcts(self) -> None:
+    def test_tight_budget_vdr_caps_canonical_matters(self) -> None:
         prof = CorpusProfile(
             documents_dir="/tmp/vdr",
             doc_count=3100,
@@ -77,10 +77,10 @@ class TestStrategyRouter(unittest.TestCase):
             folder_gini=0.48,
         )
         rec = recommend_strategy(prof, budget_usd=2.0, concurrency=6)
-        self.assertEqual(rec.strategy, "mcts")
-        self.assertIn("mcts_rollouts", rec.recommended_params)
+        self.assertEqual(rec.strategy, "matter_dossier_audit")
+        self.assertEqual(rec.recommended_params["max_canonical_matters"], 28)
 
-    def test_very_large_mixed_vdr_selects_hybrid(self) -> None:
+    def test_very_large_vdr_increases_canonical_matters(self) -> None:
         prof = CorpusProfile(
             documents_dir="/tmp/vdr",
             doc_count=3800,
@@ -94,9 +94,8 @@ class TestStrategyRouter(unittest.TestCase):
             folder_gini=0.30,
         )
         rec = recommend_strategy(prof, budget_usd=15.0, concurrency=6)
-        self.assertEqual(rec.strategy, "hybrid_beam_mcts")
-        self.assertIn("beam_width", rec.recommended_params)
-        self.assertIn("mcts_rollouts", rec.recommended_params)
+        self.assertEqual(rec.strategy, "matter_dossier_audit")
+        self.assertEqual(rec.recommended_params["max_canonical_matters"], 50)
 
 
 if __name__ == "__main__":

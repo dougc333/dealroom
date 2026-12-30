@@ -1,0 +1,68 @@
+# Neo4j: the knowledge graph. A StatefulSet with its own volume.
+apiVersion: v1
+kind: Service
+metadata:
+  name: neo4j
+spec:
+  selector:
+    app: neo4j
+  ports:
+    - name: bolt
+      port: 7687
+    - name: browser
+      port: 7474
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: neo4j
+spec:
+  serviceName: neo4j
+  replicas: 1
+  selector:
+    matchLabels:
+      app: neo4j
+  template:
+    metadata:
+      labels:
+        app: neo4j
+    spec:
+      # Kubernetes adds variables like NEO4J_PORT_7687_TCP_PORT for the
+      # Service named neo4j; the image would read them as Neo4j settings
+      # and stop ("Unrecognized setting"). Services are found by name instead.
+      enableServiceLinks: false
+      containers:
+        - name: neo4j
+          image: neo4j:5
+          env:
+            # Not named NEO4J_*: the image turns those into Neo4j settings
+            # and stops on an unknown one.
+            - name: GRAPH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: contract-graphrag-secrets
+                  key: NEO4J_PASSWORD
+            - name: NEO4J_AUTH
+              value: "neo4j/$(GRAPH_PASSWORD)"
+            # Fixed memory, so Neo4j does not size itself from the whole node.
+            - name: NEO4J_server_memory_heap_max__size
+              value: 512m
+            - name: NEO4J_server_memory_pagecache_size
+              value: 256m
+          ports:
+            - containerPort: 7687
+            - containerPort: 7474
+          resources:
+            requests:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
