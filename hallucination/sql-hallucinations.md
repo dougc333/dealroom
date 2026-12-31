@@ -70,7 +70,15 @@ A real run, `runs/run-20261222-060523-be0f`:
 | 2 | `adjustment_category = 'Add-Backs'` | **0 rows, no error** |
 | 3 | `SELECT DISTINCT adjustment_category` | 11 real values |
 
-It ended well, because the agent chose to do step 3. It could have reported "there are no add-backs". There are five, 5,400 in total.
+It did not end well. The agent did step 3, but then wrote that the *earlier finding* had used "Add-Backs" as a category, and listed that as its first critical gap. The earlier findings only say "EBITDA Add-Backs" in their titles. The category was the agent's own invention.
+
+![Trace steps 9 to 14, with row_count 0](traces/trace-sql-zero-rows.png)
+
+In the same summary (`traj-20261222-061636-4ba04e`, line 14) it says it cross-checked `customer-contract-summary.xlsx`, confirmed something via `environmental-permit-schedule.docx` and verified `insurance-program-summary.docx`. The trace has three tool calls, all SQL on `qoe-data-request-response.xlsx`. It opened none of those files.
+
+![The final summary, with the checks it claims](traces/trace-claimed-checks.png)
+
+**Proposed:** compare the files a report says it checked with the files the agent opened.
 
 **Proposed:** when a query with a filter returns 0 rows, add the real values of the filtered column to the result.
 
