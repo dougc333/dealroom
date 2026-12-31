@@ -2,7 +2,12 @@ had claude add crosslinks to excel .xslx
 
 ## Prerequisites
 
-- Python 3 (the servers use only the standard library)
+- Python 3. Most servers use only the standard library. The search, review and hill climber apps need the packages in `requirements.txt`:
+
+  ```bash
+  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+  ```
+
 - Node.js 18 or newer, with `npm` on your `PATH`
 
 Run every command below from the repository root (the folder that contains this README).

@@ -142,7 +142,7 @@ def begin(job, do):
     def go():
         try: do(job, ai); status = "done"
         except guide.Failed as e: status = "stopped" if JOB["stop"] else "failed"; job["error"] = "" if JOB["stop"] else str(e)
-        except ImportError as e: status = "failed"; job["error"] = f"Semantic search needs numpy. Start the site with a Python that has it, for example /Users/dc/geha/.venv/bin/python. ({e})"
+        except ImportError as e: status = "failed"; job["error"] = f"Semantic search needs numpy. Install requirements.txt into /Users/dc/dealroom/.venv, then start the site again. ({e})"
         except Exception as e: status = "failed"; job["error"] = f"{type(e).__name__}: {e}"
         tally(job, ai)
         if job["kind"] == "run" and job["rows"]: RUNS.mkdir(exist_ok=True); (RUNS / (job["id"] + ".json")).write_text(json.dumps({**job, "status": status}))
