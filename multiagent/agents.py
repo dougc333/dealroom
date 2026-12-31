@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import re
 import time
-from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Collection, Dict, List, Optional, Sequence, Set, Tuple
 
 from multiagent.corpus import VDRRepository, verify_quote_exact
 from multiagent.llm import BudgetLimitReached, ScriptedModel, extract_json_dict
@@ -458,11 +458,25 @@ def _ground_quotes(
     return verified
 
 
-def _compact_specialist_messages(messages: List[ChatMessage], max_chars: int = 48000) -> List[ChatMessage]:
-    """Keep system + brief + latest turns verbatim while compacting older tool outputs to fit 24K ctx."""
+_PINNED_FILES = "\n\nREAL FILES SEEN SO FAR (use only these exact doc_ids, or `search_vdr` for others): "
+
+
+def _compact_specialist_messages(
+    messages: List[ChatMessage], max_chars: int = 48000, doc_ids: Collection[str] = ()
+) -> List[ChatMessage]:
+    """Keep system + brief + latest turns verbatim while compacting older tool outputs to fit 24K ctx.
+
+    The `doc_ids` that the cuts remove are added to the brief, the latest first, in at most a quarter of `max_chars`.
+    Without them the model makes up file names.
+    """
     total = sum(len(m.get("content", "")) for m in messages)
     if total <= max_chars or len(messages) <= 4:
         return messages
+    before = "\n".join(m.get("content", "") for m in messages)
+    seen = sorted((d for d in doc_ids if d in before), key=before.rfind, reverse=True)
+    in_tools = "\n".join(m.get("content", "") for m in messages[2:])
+    room = min(max_chars // 4, len(_PINNED_FILES) + sum(len(d) + 2 for d in seen if d in in_tools))
+    max_chars -= room
     out: List[ChatMessage] = [dict(m) for m in messages]
     # First pass: compact older tool observations between brief (idx 1) and last 2 messages
     for i in range(2, max(2, len(out) - 2)):
@@ -482,6 +496,16 @@ def _compact_specialist_messages(messages: List[ChatMessage], max_chars: int = 4
         if last_u >= 2 and len(out[last_u].get("content", "")) > 1200:
             keep = max(1200, len(out[last_u]["content"]) - excess - 200)
             out[last_u]["content"] = out[last_u]["content"][:keep] + "\n... [truncated for context budget]"
+    after = "\n".join(m.get("content", "") for m in out)
+    pinned, left = "", room - len(_PINNED_FILES)
+    for d in seen:
+        if d not in after:
+            if len(d) + 2 > left:
+                break
+            pinned += (", " if pinned else "") + d
+            left -= len(d) + 2
+    if pinned:
+        out[1]["content"] += _PINNED_FILES + pinned
     return out
 
 
@@ -564,7 +588,7 @@ def run_workstream_specialist(
                 }
             )
         try:
-            call_msgs = _compact_specialist_messages(messages)
+            call_msgs = _compact_specialist_messages(messages, doc_ids=repo.docs_by_id)
             raw = specialist_model(call_msgs)
         except BudgetLimitReached:
             stopped = "budget_limit"
@@ -652,9 +676,17 @@ def run_workstream_specialist(
 
             opened_all = docs_opened + excels_opened
             grounded_docs = _ground_doc_list(obj.get("support_docs"), seen_docs, repo)
-            if not grounded_docs and opened_all:
-                grounded_docs = list(dict.fromkeys(opened_all[-3:]))
             verified_q = _ground_quotes(obj.get("quotes"), grounded_docs + opened_all, repo)
+            # No real file was cited: a word-for-word quote from an opened file is proof too, but nothing else is.
+            grounded_docs = grounded_docs or list(dict.fromkeys(q["doc_id"] for q in verified_q))
+            if title and not grounded_docs:
+                cited = obj.get("support_docs")
+                cited = [str(d).strip().strip("`") for d in cited if str(d or "").strip()] if isinstance(cited, list) else []
+                why = " ".join(repo.unknown_file(d) for d in cited[:3]) or "`support_docs` is empty."
+                obs = f"NOT RECORDED: `{title}` cites no real file. {why} Cite a file you opened, with an exact quote, or drop this finding."
+                steps.append(AgentStepLog(turn, action, {"title": title, "docs": 0, "verified_quotes": 0}, obs[:220]))
+                messages.append({"role": "user", "content": obs})
+                continue
 
             exp_txt = str(obj.get("financial_exposure") or "").strip()
             exp_usd = _parse_usd(obj.get("exposure_usd"), exp_txt)

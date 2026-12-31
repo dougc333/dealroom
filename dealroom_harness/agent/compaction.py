@@ -26,15 +26,23 @@ _FILENAME_RE = re.compile(
 )
 
 
-def _extract_pinned_filenames(messages: Sequence[Message]) -> List[str]:
-    """Every exact VDR file name in the messages, the last one mentioned first."""
+def _extract_pinned_filenames(messages: Sequence[Message], files: Optional[FileNumbers] = None) -> List[str]:
+    """Every exact VDR file name in the messages, the last one mentioned first.
+
+    The pattern can't read names with spaces, brackets and the like. Those are looked up in `files`, the real list.
+    """
+    odd = [n for n in files.names() if not _FILENAME_RE.fullmatch(n)] if files else []
     last: Dict[str, str] = {}
     for m in messages:
-        for match in _FILENAME_RE.finditer(str(m.get("content") or "")):
-            low = match.group(1).lower()
+        text = str(m.get("content") or "")
+        low_text = text.lower()
+        found = [(match.start(), match.group(1)) for match in _FILENAME_RE.finditer(text)]
+        found += [(at, text[at:at + len(n)]) for n in odd if (at := low_text.rfind(n)) >= 0]
+        for _, name in sorted(found):
+            low = name.lower()
             if low != "task.json":
                 last.pop(low, None)
-                last[low] = match.group(1)
+                last[low] = name
     return list(last.values())[::-1]
 
 
@@ -44,7 +52,7 @@ def _pinned_line(messages: Sequence[Message], max_tokens: int, files: Optional[F
     Names come first, the latest first. When `max_tokens` is reached, the rest is kept by number, "12-57, 90", so no file is lost.
     Without `files` (no data room on disk) there are no numbers: then it says how many names were left out.
     """
-    names = _extract_pinned_filenames(messages)
+    names = _extract_pinned_filenames(messages, files)
     if files is None:
         kept = _fit(names, max_tokens - count_tokens(PINNED_FILES_HEADER) - 12)
         left = len(names) - len(kept)
