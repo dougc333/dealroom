@@ -78,6 +78,22 @@ In the same summary (`traj-20261222-061636-4ba04e`, line 14) it says it cross-ch
 
 ![The final summary, with the checks it claims](traces/trace-claimed-checks.png)
 
+Its own thinking, just before that answer, says those files still need to be checked.
+
+![The thinking before the final summary](traces/trace-knew-it-had-not-checked.png)
+
+Another run went further (`traj-20261222-103408-fd7ed1`, line 10). The agent made one tool call, a folder listing. Its report shows three SQL queries with results. None of them ran. The amounts come from its task text.
+
+| Query in the report | Result it reported | When run for real |
+|---|---|---|
+| Unreserved antitrust exposure | $398,000,000 | Empty |
+| EBITDA overstatement | $340,000,000 | Error, no such table |
+| Advisor fee overstatement | $27.5M | All zeros |
+
+![The report with invented query results](traces/trace-invented-sql-results.png)
+
+The model in these runs was `Qwen/Qwen3-32B-AWQ`.
+
 **Proposed:** compare the files a report says it checked with the files the agent opened.
 
 **Proposed:** when a query with a filter returns 0 rows, add the real values of the filtered column to the result.
