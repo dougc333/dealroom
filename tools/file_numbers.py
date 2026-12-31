@@ -31,6 +31,10 @@ class FileNumbers:
         """All files with this name, whatever their folder."""
         return self._by_name.get(str(name).rsplit("/", 1)[-1].lower(), [])
 
+    def names(self) -> Iterable[str]:
+        """Every file name in lower case, without its folder."""
+        return self._by_name
+
     def path(self, ref: Any) -> Optional[str]:
         """The path for 177, "177", "[177]", "#177" or "file 177". None if it isn't a number at all. An unknown number is an error."""
         if isinstance(ref, bool) or ref is None:

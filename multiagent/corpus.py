@@ -6,6 +6,7 @@ Zero imports from `dealroom_harness`, `tools`, or `review-app` — pure Python 3
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import difflib
 import email
 from email import policy
 import math
@@ -592,11 +593,28 @@ class VDRRepository:
                 break
         return hits
 
+    def closest(self, name: str, n: int = 5) -> List[str]:
+        """The real doc_ids most like `name`: by spelling of the file name, then by the words they share."""
+        low = str(name).rsplit("/", 1)[-1].lower()
+        by_name: Dict[str, List[str]] = {}
+        for did in self.docs_by_id:
+            by_name.setdefault(did.rsplit("/", 1)[-1].lower(), []).append(did)
+        words = set(re.findall(r"[a-z]{4,}|\d{4}", low.rsplit(".", 1)[0]))
+        shared = {x: sum(w in x for w in words) for x in by_name}
+        near = difflib.get_close_matches(low, by_name, n=n, cutoff=0.6)
+        near += [x for x in sorted(by_name, key=lambda x: (-shared[x], x)) if shared[x] and x not in near]
+        return [did for x in near[:n] for did in by_name[x]][:n]
+
+    def unknown_file(self, name: str) -> str:
+        near = self.closest(name)
+        hint = "Closest real files: " + ", ".join(f"`{d}`" for d in near) + "." if near else "Use `search_vdr` to find real files."
+        return f"ERROR: Unknown doc_id `{name}`. {hint} A name that isn't in the room says nothing about the deal: don't report it as missing."
+
     def read_window(self, doc_id: str, *, start_line: int = 1, max_lines: Optional[int] = None) -> str:
         """Read a bounded line window of `doc_id`."""
         doc = self.docs_by_id.get(doc_id)
         if doc is None:
-            return f"ERROR: Unknown doc_id `{doc_id}`."
+            return self.unknown_file(doc_id)
         span = max_lines or self.config.doc_window_lines
         total = max(1, len(doc.lines))
         s = max(1, min(start_line, total))
@@ -611,7 +629,7 @@ class VDRRepository:
         """Programmatically inspect an `.xlsx` workbook: sheets, headers, summary rows & Python sums."""
         doc = self.docs_by_id.get(doc_id)
         if doc is None:
-            return f"ERROR: Unknown doc_id `{doc_id}`."
+            return self.unknown_file(doc_id)
         disk_path = self.documents_dir / doc.rel_path
         sheets = doc.sheets
         if not sheets and disk_path.is_file() and doc.ext == ".xlsx":

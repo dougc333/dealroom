@@ -19,6 +19,7 @@ from dealroom_harness.agent.tools import MemorySession
 from dealroom_harness.llm import ScriptedLM
 from dealroom_harness.tokens import count_message_tokens
 from dealroom_harness.types import AgentConfig
+from tools.file_numbers import FileNumbers
 
 DOCS = Path(__file__).resolve().parent.parent / "dealroom_data/harvey-labs/tasks/corporate-ma/review-data-room-red-flag-review/documents"
 REAL = sorted(p.name for p in DOCS.iterdir() if p.is_file() and not p.name.startswith("."))
@@ -59,6 +60,22 @@ class Step1Compaction(unittest.TestCase):
             for earlier in (False, True):
                 with self.subTest(earlier=earlier):
                     self.assertEqual(names_in(self.shrink(1_646, earlier)), [])
+
+
+class NamesThePatternCannotRead(unittest.TestCase):
+    ODD = ["Audited Financials 2019.xlsx", "Lease (final).docx", "R&D - Übersicht, v2.pdf"]
+
+    def test_they_survive_every_compaction(self) -> None:
+        files = FileNumbers([f"Finance/{n}" for n in self.ODD] + ["Finance/plain-name.pdf", "Finance/never seen.docx"])
+        msgs = [{"role": "system", "content": "You are an attorney."}, {"role": "user", "content": "Files: " + "; ".join(self.ODD) + "; plain-name.pdf"},
+                {"role": "assistant", "content": "I look."}, {"role": "user", "content": "Go on."}]
+        for _ in range(3):
+            msgs = msgs[:-1] + [{"role": "user", "content": "Clause text. " * 6000}, msgs[-1]]
+            msgs = compact_messages(msgs, 2_000, ScriptedLM(["A summary that forgot every file name."]), "Go on.", files=files)
+            text = "\n".join(m["content"] for m in msgs)
+            self.assertEqual([n for n in [*self.ODD, "plain-name.pdf"] if n not in text], [])
+            self.assertNotIn("never seen", text)
+            self.assertLessEqual(count_message_tokens(msgs), 2_000)
 
 
 class Agent(unittest.TestCase):
