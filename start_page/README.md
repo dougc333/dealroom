@@ -27,7 +27,7 @@ python3 /Users/dc/dealroom/start_page/server.py
 - Folder: search_app
 
 ```bash
-P=python3; $P -c 'import numpy' 2>/dev/null || P=/Users/dc/geha/.venv/bin/python; exec $P /Users/dc/dealroom/search_app/server.py
+P=/Users/dc/dealroom/.venv/bin/python; [ -x $P ] || P=python3; exec $P /Users/dc/dealroom/search_app/server.py
 ```
 
 ### Tasks dashboard
@@ -47,7 +47,7 @@ cd /Users/dc/dealroom && python3 tools/tasks_server.py --port 8770
 - Folder: review-app
 
 ```bash
-cd /Users/dc/dealroom; P=python3; $P -c 'import rapidfuzz, pymupdf, numpy' 2>/dev/null || P=/Users/dc/geha/.venv/bin/python; exec $P review-app/server.py
+cd /Users/dc/dealroom; P=/Users/dc/dealroom/.venv/bin/python; [ -x $P ] || P=python3; exec $P review-app/server.py
 ```
 
 ### Spreadsheet workbench
@@ -80,6 +80,16 @@ cd /Users/dc/dealroom && python3 tools/bm25_server.py --port 8768
 python3 /Users/dc/dealroom/colab_app/server.py
 ```
 
+### Hill climber
+
+- Address: http://127.0.0.1:8774
+- What it's for: Watch hill climbing find better search settings, on dev rooms and test rooms.
+- Folder: climber
+
+```bash
+P=/Users/dc/dealroom/.venv/bin/python; [ -x $P ] || P=python3; exec $P /Users/dc/dealroom/climber/server.py
+```
+
 ## Plain web pages
 
 ### Beam search and MCTS, one example
@@ -102,16 +112,6 @@ python3 -m http.server 8773 --bind 127.0.0.1 --directory /Users/dc/dealroom/docs
 
 ```bash
 python3 /Users/dc/united/start_page/server.py
-```
-
-### GEHA sites
-
-- Address: http://127.0.0.1:8550
-- What it's for: The start page of the geha project.
-- Folder: /Users/dc/geha/start_page
-
-```bash
-python3 /Users/dc/geha/start_page/server.py
 ```
 
 ## Stopping a site

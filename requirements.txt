@@ -1,0 +1,9 @@
+# Python packages for the search, review and hill climber apps:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+numpy
+pymupdf
+rapidfuzz
+pyyaml
+snowballstemmer
+python-docx
+python-pptx
