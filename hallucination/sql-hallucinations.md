@@ -12,6 +12,8 @@ Checked on December 31, 2026, at commit `c5010b9`, on `qoe-data-request-response
 | Sums a sheet that has total rows | **A number that is too big** | High |
 | Result longer than the limit | The first rows, with no sign that more exist | Medium |
 
+To see each one, run `python3 hallucination/show_sql_bugs.py`. The list of all hallucinations is in issue #58.
+
 ## Who is affected
 
 `dealroom_harness` and `harness` both use `query_sql()` in `tools/xlsx_tools.py`. `multiagent` has no SQL.
